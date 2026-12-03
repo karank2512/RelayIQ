@@ -1,0 +1,18 @@
+{
+  "collected_from": "data/heldout_eval_set.json",
+  "snapshot": "heldout_snapshot_20261203.json",
+  "rows": 84,
+  "api_calls": 0,
+  "api_calls_note": "hand-curated; no bulk collector run; SEC names/HQ verified against EDGAR tickers+submissions on 2026-12-03 for the rows noted in _curation",
+  "endpoints": [
+    "https://www.sec.gov/files/company_tickers.json (verified live)",
+    "https://data.sec.gov/submissions/CIK*.json (verified live for a subset)",
+    "https://www.wikidata.org/w/api.php (verified live for a subset)"
+  ],
+  "note": "hand-curated snapshot of free public registry data; evals replay this file offline",
+  "licences": {
+    "sec": "US government public data (sec.gov terms)",
+    "gleif": "GLEIF public data (api.gleif.org terms)",
+    "wikidata": "CC0 1.0"
+  }
+}
