@@ -175,7 +175,7 @@ class SnapshotProvider(ProviderAdapter):
         if ch is not None:
             entry["basis"] = why.replace("bound: ", "")
             entry["facts_used"] = sorted(used)  # only these are listed in the emitted provenance
-            entry.update({k: ch[k] for k in ("cik", "lei") if k in ch})
+            entry.update({k: ch[k] for k in ("cik", "lei", "id") if k in ch})
             if ch.get("_hq_withheld"):
                 entry["hq_withheld"] = ch["_hq_withheld"]
         self.binding_log[name] = entry

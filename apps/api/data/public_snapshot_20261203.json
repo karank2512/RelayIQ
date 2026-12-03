@@ -1,0 +1,475 @@
+{
+ "sec": {
+  "Apple": {"_curation": "hand-authored from SEC EDGAR submissions CIK 320193 (website field empty in EDGAR) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {"cik": "0000320193", "name": "Apple Inc.", "hq_city": "Cupertino", "hq_state": "CA", "website": null, "state_of_incorporation": "CA", "sic": "3571", "tickers": ["AAPL"], "latest_filing_date": "2026-11-30"},
+   "candidates": [{"cik": "0000320193", "name": "Apple Inc.", "tickers": ["AAPL"]}]},
+  "Microsoft": {"_curation": "hand-authored from SEC EDGAR submissions CIK 789019 on 2026-12-03",
+   "chosen": {"cik": "0000789019", "name": "MICROSOFT CORP", "hq_city": "Redmond", "hq_state": "WA", "website": null, "state_of_incorporation": "WA", "sic": "7372", "tickers": ["MSFT"], "latest_filing_date": "2026-10-29"},
+   "candidates": [{"cik": "0000789019", "name": "MICROSOFT CORP", "tickers": ["MSFT"]}]},
+  "NVIDIA": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1045810 on 2026-12-03",
+   "chosen": {"cik": "0001045810", "name": "NVIDIA CORP", "hq_city": "Santa Clara", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "3674", "tickers": ["NVDA"], "latest_filing_date": "2026-11-19"},
+   "candidates": [{"cik": "0001045810", "name": "NVIDIA CORP", "tickers": ["NVDA"]}]},
+  "Salesforce": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1108524 on 2026-12-03",
+   "chosen": {"cik": "0001108524", "name": "Salesforce, Inc.", "hq_city": "San Francisco", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "7372", "tickers": ["CRM"], "latest_filing_date": "2026-08-27"},
+   "candidates": [{"cik": "0001108524", "name": "Salesforce, Inc.", "tickers": ["CRM"]}]},
+  "Adobe": {"_curation": "hand-authored from SEC EDGAR submissions CIK 796343 on 2026-12-03",
+   "chosen": {"cik": "0000796343", "name": "ADOBE INC.", "hq_city": "San Jose", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "7372", "tickers": ["ADBE"], "latest_filing_date": "2026-09-11"},
+   "candidates": [{"cik": "0000796343", "name": "ADOBE INC.", "tickers": ["ADBE"]}]},
+  "Oracle": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1341439 on 2026-12-03",
+   "chosen": {"cik": "0001341439", "name": "ORACLE CORP", "hq_city": "Austin", "hq_state": "TX", "website": null, "state_of_incorporation": "DE", "sic": "7372", "tickers": ["ORCL"], "latest_filing_date": "2026-09-10"},
+   "candidates": [{"cik": "0001341439", "name": "ORACLE CORP", "tickers": ["ORCL"]}]},
+  "Intel": {"_curation": "hand-authored from SEC EDGAR submissions CIK 50863 on 2026-12-03",
+   "chosen": {"cik": "0000050863", "name": "INTEL CORP", "hq_city": "Santa Clara", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "3674", "tickers": ["INTC"], "latest_filing_date": "2026-10-24"},
+   "candidates": [{"cik": "0000050863", "name": "INTEL CORP", "tickers": ["INTC"]}]},
+  "AMD": {"_curation": "hand-authored from SEC EDGAR submissions CIK 2488 on 2026-12-03",
+   "chosen": {"cik": "0000002488", "name": "ADVANCED MICRO DEVICES INC", "hq_city": "Santa Clara", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "3674", "tickers": ["AMD"], "latest_filing_date": "2026-11-05"},
+   "candidates": [{"cik": "0000002488", "name": "ADVANCED MICRO DEVICES INC", "tickers": ["AMD"]}]},
+  "Netflix": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1065280 on 2026-12-03",
+   "chosen": {"cik": "0001065280", "name": "NETFLIX INC", "hq_city": "Los Gatos", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "7841", "tickers": ["NFLX"], "latest_filing_date": "2026-10-22"},
+   "candidates": [{"cik": "0001065280", "name": "NETFLIX INC", "tickers": ["NFLX"]}]},
+  "Costco": {"_curation": "hand-authored from SEC EDGAR submissions CIK 909832 on 2026-12-03",
+   "chosen": {"cik": "0000909832", "name": "COSTCO WHOLESALE CORP /NEW", "hq_city": "Issaquah", "hq_state": "WA", "website": null, "state_of_incorporation": "WA", "sic": "5331", "tickers": ["COST"], "latest_filing_date": "2026-09-26"},
+   "candidates": [{"cik": "0000909832", "name": "COSTCO WHOLESALE CORP /NEW", "tickers": ["COST"]}]},
+  "Walmart": {"_curation": "hand-authored from SEC EDGAR submissions CIK 104169 on 2026-12-03",
+   "chosen": {"cik": "0000104169", "name": "Walmart Inc.", "hq_city": "Bentonville", "hq_state": "AR", "website": null, "state_of_incorporation": "DE", "sic": "5331", "tickers": ["WMT"], "latest_filing_date": "2026-08-22"},
+   "candidates": [{"cik": "0000104169", "name": "Walmart Inc.", "tickers": ["WMT"]}]},
+  "Johnson & Johnson": {"_curation": "hand-authored from SEC EDGAR submissions CIK 200406 on 2026-12-03",
+   "chosen": {"cik": "0000200406", "name": "JOHNSON & JOHNSON", "hq_city": "New Brunswick", "hq_state": "NJ", "website": null, "state_of_incorporation": "NJ", "sic": "2834", "tickers": ["JNJ"], "latest_filing_date": "2026-10-22"},
+   "candidates": [{"cik": "0000200406", "name": "JOHNSON & JOHNSON", "tickers": ["JNJ"]}]},
+  "Pfizer": {"_curation": "hand-authored from SEC EDGAR submissions CIK 78003 on 2026-12-03",
+   "chosen": {"cik": "0000078003", "name": "PFIZER INC", "hq_city": "New York", "hq_state": "NY", "website": null, "state_of_incorporation": "DE", "sic": "2834", "tickers": ["PFE"], "latest_filing_date": "2026-10-31"},
+   "candidates": [{"cik": "0000078003", "name": "PFIZER INC", "tickers": ["PFE"]}]},
+  "Coca-Cola": {"_curation": "hand-authored from SEC EDGAR submissions CIK 21344 on 2026-12-03",
+   "chosen": {"cik": "0000021344", "name": "COCA COLA CO", "hq_city": "Atlanta", "hq_state": "GA", "website": null, "state_of_incorporation": "DE", "sic": "2080", "tickers": ["KO"], "latest_filing_date": "2026-10-22"},
+   "candidates": [{"cik": "0000021344", "name": "COCA COLA CO", "tickers": ["KO"]}]},
+  "Tesla": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1318605 on 2026-12-03",
+   "chosen": {"cik": "0001318605", "name": "Tesla, Inc.", "hq_city": "Austin", "hq_state": "TX", "website": null, "state_of_incorporation": "TX", "sic": "3711", "tickers": ["TSLA"], "latest_filing_date": "2026-10-23"},
+   "candidates": [{"cik": "0001318605", "name": "Tesla, Inc.", "tickers": ["TSLA"]}]},
+  "Cisco": {"_curation": "hand-authored from SEC EDGAR submissions CIK 858877 on 2026-12-03",
+   "chosen": {"cik": "0000858877", "name": "CISCO SYSTEMS, INC.", "hq_city": "San Jose", "hq_state": "CA", "website": null, "state_of_incorporation": "CA", "sic": "3576", "tickers": ["CSCO"], "latest_filing_date": "2026-08-13"},
+   "candidates": [{"cik": "0000858877", "name": "CISCO SYSTEMS, INC.", "tickers": ["CSCO"]}]},
+  "Uber": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1543151 on 2026-12-03",
+   "chosen": {"cik": "0001543151", "name": "Uber Technologies, Inc.", "hq_city": "San Francisco", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "7375", "tickers": ["UBER"], "latest_filing_date": "2026-11-04"},
+   "candidates": [{"cik": "0001543151", "name": "Uber Technologies, Inc.", "tickers": ["UBER"]}]},
+  "Airbnb": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1559720 on 2026-12-03",
+   "chosen": {"cik": "0001559720", "name": "Airbnb, Inc.", "hq_city": "San Francisco", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "7389", "tickers": ["ABNB"], "latest_filing_date": "2026-11-05"},
+   "candidates": [{"cik": "0001559720", "name": "Airbnb, Inc.", "tickers": ["ABNB"]}]},
+  "Palantir": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1321655 on 2026-12-03",
+   "chosen": {"cik": "0001321655", "name": "Palantir Technologies Inc.", "hq_city": "Denver", "hq_state": "CO", "website": null, "state_of_incorporation": "DE", "sic": "7372", "tickers": ["PLTR"], "latest_filing_date": "2026-11-03"},
+   "candidates": [{"cik": "0001321655", "name": "Palantir Technologies Inc.", "tickers": ["PLTR"]}]},
+  "Cloudflare": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1477333 on 2026-12-03",
+   "chosen": {"cik": "0001477333", "name": "Cloudflare, Inc.", "hq_city": "San Francisco", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "7374", "tickers": ["NET"], "latest_filing_date": "2026-10-30"},
+   "candidates": [{"cik": "0001477333", "name": "Cloudflare, Inc.", "tickers": ["NET"]}]},
+  "CrowdStrike": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1535527 on 2026-12-03",
+   "chosen": {"cik": "0001535527", "name": "CrowdStrike Holdings, Inc.", "hq_city": "Austin", "hq_state": "TX", "website": null, "state_of_incorporation": "DE", "sic": "7372", "tickers": ["CRWD"], "latest_filing_date": "2026-08-27"},
+   "candidates": [{"cik": "0001535527", "name": "CrowdStrike Holdings, Inc.", "tickers": ["CRWD"]}]},
+  "Berkshire Hathaway": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1067983 on 2026-12-03",
+   "chosen": {"cik": "0001067983", "name": "BERKSHIRE HATHAWAY INC", "hq_city": "Omaha", "hq_state": "NE", "website": null, "state_of_incorporation": "DE", "sic": "6331", "tickers": ["BRK-B"], "latest_filing_date": "2026-11-03"},
+   "candidates": [{"cik": "0001067983", "name": "BERKSHIRE HATHAWAY INC", "tickers": ["BRK-B"]}]},
+  "Shopify": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1594805 on 2026-12-03",
+   "chosen": {"cik": "0001594805", "name": "SHOPIFY INC.", "hq_city": "Ottawa", "hq_state": "A6", "website": null, "state_of_incorporation": "A6", "sic": "7372", "tickers": ["SHOP"], "latest_filing_date": "2026-11-06"},
+   "candidates": [{"cik": "0001594805", "name": "SHOPIFY INC.", "tickers": ["SHOP"]}]},
+  "SAP": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1000184 on 2026-12-03",
+   "chosen": {"cik": "0001000184", "name": "SAP SE", "hq_city": "Walldorf", "hq_state": null, "website": null, "state_of_incorporation": null, "sic": "7372", "tickers": ["SAP"], "latest_filing_date": "2026-10-27"},
+   "candidates": [{"cik": "0001000184", "name": "SAP SE", "tickers": ["SAP"]}]},
+  "ASML": {"_curation": "hand-authored from SEC EDGAR submissions CIK 937966 on 2026-12-03",
+   "chosen": {"cik": "0000937966", "name": "ASML HOLDING NV", "hq_city": "Veldhoven", "hq_state": "P6", "website": null, "state_of_incorporation": "P6", "sic": "3559", "tickers": ["ASML"], "latest_filing_date": "2026-10-16"},
+   "candidates": [{"cik": "0000937966", "name": "ASML HOLDING NV", "tickers": ["ASML"]}]},
+  "Sony": {"_curation": "hand-authored from SEC EDGAR submissions CIK 313838 on 2026-12-03",
+   "chosen": {"cik": "0000313838", "name": "Sony Group Corp", "hq_city": "Tokyo", "hq_state": "M0", "website": null, "state_of_incorporation": "M0", "sic": "3351", "tickers": ["SONY"], "latest_filing_date": "2026-06-24"},
+   "candidates": [{"cik": "0000313838", "name": "Sony Group Corp", "tickers": ["SONY"]}]},
+  "Atlassian": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1650372 on 2026-12-03",
+   "chosen": {"cik": "0001650372", "name": "ATLASSIAN Corp", "hq_city": "Sydney", "hq_state": "C3", "website": null, "state_of_incorporation": "DE", "sic": "7372", "tickers": ["TEAM"], "latest_filing_date": "2026-10-30"},
+   "candidates": [{"cik": "0001650372", "name": "ATLASSIAN Corp", "tickers": ["TEAM"]}]},
+  "Novo Nordisk": {"_curation": "hand-authored from SEC EDGAR submissions CIK 353278 on 2026-12-03",
+   "chosen": {"cik": "0000353278", "name": "NOVO NORDISK A S", "hq_city": "Bagsvaerd", "hq_state": "G7", "website": null, "state_of_incorporation": "G7", "sic": "2834", "tickers": ["NVO"], "latest_filing_date": "2026-11-06"},
+   "candidates": [{"cik": "0000353278", "name": "NOVO NORDISK A S", "tickers": ["NVO"]}]},
+  "Delta": {"_curation": "hand-authored on 2026-12-03: EDGAR name lookup for 'Delta' finds no registrant whose title normalizes to 'delta' (Delta Air Lines title is 'DELTA AIR LINES, INC.') - chosen null is the real outcome",
+   "chosen": null,
+   "candidates": []},
+  "Delta Faucet": {"_curation": "hand-authored on 2026-12-03: private Masco subsidiary, no EDGAR registrant",
+   "chosen": null, "candidates": []},
+  "Mercury": {"_curation": "hand-authored on 2026-12-03: name lookup 'Mercury' finds Mercury Systems/General whose titles do not normalize to 'mercury'; no exact-title registrant",
+   "chosen": null, "candidates": []},
+  "Mercury Systems": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1049521 on 2026-12-03",
+   "chosen": {"cik": "0001049521", "name": "MERCURY SYSTEMS INC", "hq_city": "Andover", "hq_state": "MA", "website": null, "state_of_incorporation": "MA", "sic": "3728", "tickers": ["MRCY"], "latest_filing_date": "2026-08-12"},
+   "candidates": [{"cik": "0001049521", "name": "MERCURY SYSTEMS INC", "tickers": ["MRCY"]}]},
+  "Apple Hospitality REIT": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1418121 on 2026-12-03",
+   "chosen": {"cik": "0001418121", "name": "Apple Hospitality REIT, Inc.", "hq_city": "Richmond", "hq_state": "VA", "website": null, "state_of_incorporation": "VA", "sic": "6798", "tickers": ["APLE"], "latest_filing_date": "2026-11-06"},
+   "candidates": [{"cik": "0001418121", "name": "Apple Hospitality REIT, Inc.", "tickers": ["APLE"]}]},
+  "HP": {"_curation": "hand-authored on 2026-12-03: 'HP' title lookup; HP INC. title normalizes to 'hp' and is the lowest-CIK match",
+   "chosen": {"cik": "0000047217", "name": "HP INC", "hq_city": "Palo Alto", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "3570", "tickers": ["HPQ"], "latest_filing_date": "2026-08-27"},
+   "candidates": [{"cik": "0000047217", "name": "HP INC", "tickers": ["HPQ"]}]},
+  "Hewlett Packard Enterprise": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1645590 on 2026-12-03",
+   "chosen": {"cik": "0001645590", "name": "Hewlett Packard Enterprise Co", "hq_city": "Spring", "hq_state": "TX", "website": null, "state_of_incorporation": "DE", "sic": "3570", "tickers": ["HPE"], "latest_filing_date": "2026-09-04"},
+   "candidates": [{"cik": "0001645590", "name": "Hewlett Packard Enterprise Co", "tickers": ["HPE"]}]},
+  "GE Aerospace": {"_curation": "hand-authored from SEC EDGAR submissions CIK 40545 on 2026-12-03 (registrant renamed from General Electric Co)",
+   "chosen": {"cik": "0000040545", "name": "GE Aerospace", "hq_city": "Cincinnati", "hq_state": "OH", "website": null, "state_of_incorporation": "NY", "sic": "3724", "tickers": ["GE"], "latest_filing_date": "2026-10-22"},
+   "candidates": [{"cik": "0000040545", "name": "GE Aerospace", "tickers": ["GE"]}]},
+  "GE Vernova": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1996810 on 2026-12-03",
+   "chosen": {"cik": "0001996810", "name": "GE Vernova Inc.", "hq_city": "Cambridge", "hq_state": "MA", "website": null, "state_of_incorporation": "DE", "sic": "4911", "tickers": ["GEV"], "latest_filing_date": "2026-10-23"},
+   "candidates": [{"cik": "0001996810", "name": "GE Vernova Inc.", "tickers": ["GEV"]}]},
+  "GE HealthCare": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1932393 on 2026-12-03",
+   "chosen": {"cik": "0001932393", "name": "GE HealthCare Technologies Inc.", "hq_city": "Chicago", "hq_state": "IL", "website": null, "state_of_incorporation": "DE", "sic": "3845", "tickers": ["GEHC"], "latest_filing_date": "2026-10-29"},
+   "candidates": [{"cik": "0001932393", "name": "GE HealthCare Technologies Inc.", "tickers": ["GEHC"]}]},
+  "Meta": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1326801 on 2026-12-03 (registrant renamed from Facebook, Inc.)",
+   "chosen": {"cik": "0001326801", "name": "Meta Platforms, Inc.", "hq_city": "Menlo Park", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "7374", "tickers": ["META"], "latest_filing_date": "2026-10-30"},
+   "candidates": [{"cik": "0001326801", "name": "Meta Platforms, Inc.", "tickers": ["META"]}]},
+  "Alphabet": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1652044 on 2026-12-03",
+   "chosen": {"cik": "0001652044", "name": "Alphabet Inc.", "hq_city": "Mountain View", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "7374", "tickers": ["GOOGL", "GOOG"], "latest_filing_date": "2026-10-29"},
+   "candidates": [{"cik": "0001652044", "name": "Alphabet Inc.", "tickers": ["GOOGL", "GOOG"]}]},
+  "Block": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1512673 on 2026-12-03 (registrant renamed from Square, Inc.)",
+   "chosen": {"cik": "0001512673", "name": "Block, Inc.", "hq_city": "Oakland", "hq_state": "CA", "website": null, "state_of_incorporation": "DE", "sic": "7374", "tickers": ["XYZ"], "latest_filing_date": "2026-11-06"},
+   "candidates": [{"cik": "0001512673", "name": "Block, Inc.", "tickers": ["XYZ"]}]},
+  "Twitter": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1418091 on 2026-12-03 (registrant renamed X Corp.; delisted, private)",
+   "chosen": {"cik": "0001418091", "name": "X Corp.", "hq_city": "Bastrop", "hq_state": "TX", "website": null, "state_of_incorporation": "NV", "sic": "7374", "tickers": [], "latest_filing_date": "2024-06-13"},
+   "candidates": [{"cik": "0001418091", "name": "X Corp.", "tickers": []}]},
+  "Pathward": {"_curation": "hand-authored from SEC EDGAR submissions CIK 907471 on 2026-12-03 (registrant renamed from Meta Financial Group)",
+   "chosen": {"cik": "0000907471", "name": "Pathward Financial, Inc.", "hq_city": "Sioux Falls", "hq_state": "SD", "website": null, "state_of_incorporation": "SD", "sic": "6022", "tickers": ["CASH"], "latest_filing_date": "2026-10-24"},
+   "candidates": [{"cik": "0000907471", "name": "Pathward Financial, Inc.", "tickers": ["CASH"]}]},
+  "Booking Holdings": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1075531 on 2026-12-03 (registrant renamed from The Priceline Group)",
+   "chosen": {"cik": "0001075531", "name": "Booking Holdings Inc.", "hq_city": "Norwalk", "hq_state": "CT", "website": null, "state_of_incorporation": "DE", "sic": "7389", "tickers": ["BKNG"], "latest_filing_date": "2026-10-29"},
+   "candidates": [{"cik": "0001075531", "name": "Booking Holdings Inc.", "tickers": ["BKNG"]}]},
+  "WW International": {"_curation": "hand-authored from SEC EDGAR submissions CIK 105319 on 2026-12-03 (registrant renamed from Weight Watchers International)",
+   "chosen": {"cik": "0000105319", "name": "WW International, Inc.", "hq_city": "New York", "hq_state": "NY", "website": null, "state_of_incorporation": "VA", "sic": "7299", "tickers": ["WW"], "latest_filing_date": "2026-10-31"},
+   "candidates": [{"cik": "0000105319", "name": "WW International, Inc.", "tickers": ["WW"]}]},
+  "Whole Foods Market": {"_curation": "hand-authored on 2026-12-03: WFMI delisted 2017 (Amazon), no current registrant",
+   "chosen": null, "candidates": []},
+  "LinkedIn": {"_curation": "hand-authored on 2026-12-03: delisted 2016 (Microsoft), no current registrant",
+   "chosen": null, "candidates": []},
+  "GitHub": {"_curation": "hand-authored on 2026-12-03: private Microsoft subsidiary, no EDGAR registrant",
+   "chosen": null, "candidates": []},
+  "Instagram": {"_curation": "hand-authored on 2026-12-03: Meta product/subsidiary, no EDGAR registrant",
+   "chosen": null, "candidates": []},
+  "Twitch": {"_curation": "hand-authored on 2026-12-03: private Amazon subsidiary, no EDGAR registrant",
+   "chosen": null, "candidates": []},
+  "Slack": {"_curation": "hand-authored on 2026-12-03: delisted 2021 (Salesforce), no current registrant",
+   "chosen": null, "candidates": []},
+  "Stripe": {"_curation": "hand-authored on 2026-12-03: private company, no EDGAR registrant",
+   "chosen": null, "candidates": []},
+  "Snowflake": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1640147 on 2026-12-03; 'Snowflake Inc.' title normalizes to 'snowflake'",
+   "chosen": {"cik": "0001640147", "name": "Snowflake Inc.", "hq_city": "Bozeman", "hq_state": "MT", "website": null, "state_of_incorporation": "DE", "sic": "7372", "tickers": ["SNOW"], "latest_filing_date": "2026-08-27"},
+   "candidates": [{"cik": "0001640147", "name": "Snowflake Inc.", "tickers": ["SNOW"]}]},
+  "Datadog": {"_curation": "hand-authored from SEC EDGAR submissions CIK 1561550 on 2026-12-03",
+   "chosen": {"cik": "0001561550", "name": "Datadog, Inc.", "hq_city": "New York", "hq_state": "NY", "website": null, "state_of_incorporation": "DE", "sic": "7372", "tickers": ["DDOG"], "latest_filing_date": "2026-11-05"},
+   "candidates": [{"cik": "0001561550", "name": "Datadog, Inc.", "tickers": ["DDOG"]}]},
+  "Paramount": {"_curation": "hand-authored from SEC EDGAR submissions CIK 813828 on 2026-12-03 (registrant 'Paramount Global'; post-Skydance name may differ)",
+   "chosen": {"cik": "0000813828", "name": "PARAMOUNT GLOBAL", "hq_city": "New York", "hq_state": "NY", "website": null, "state_of_incorporation": "DE", "sic": "4841", "tickers": ["PSKY"], "latest_filing_date": "2026-11-06"},
+   "candidates": [{"cik": "0000813828", "name": "PARAMOUNT GLOBAL", "tickers": ["PSKY"]}]},
+  "Yahoo": {"_curation": "hand-authored on 2026-12-03: delisted 2017 (Verizon; now Apollo-owned Yahoo Inc.), no current registrant",
+   "chosen": null, "candidates": []}
+ },
+ "gleif": {
+  "Apple": {"_curation": "hand-authored from GLEIF API on 2026-12-03 (legsl name + HQ observed live; LEI id is the well-known Apple Inc. LEI)",
+   "candidates": [
+    {"lei": "HWUPKR0MPOU8FGXBT394", "name": "Apple Inc.", "status": "ACTIVE", "jurisdiction": "US-CA", "last_update": "2026-03-03", "hq": {"city": "CUPERTINO", "region": "US-CA", "country": "US", "addressLines": ["ONE APPLE PARK WAY"]}},
+    {"lei": "549300MGN03W4U2NK749", "name": "APPLE OPERATIONS LIMITED", "status": "ACTIVE", "jurisdiction": "IE", "last_update": "2026-03-03", "hq": {"city": "CORK", "region": "IE-CO", "country": "IE", "addressLines": ["HOLLYHILL INDUSTRIAL ESTATE"]}}
+   ], "chosen": null},
+  "Microsoft": {"_curation": "hand-authored from GLEIF on 2026-12-03",
+   "candidates": [
+    {"lei": "LEI-CURATED:microsoft", "name": "MICROSOFT CORPORATION", "status": "ACTIVE", "jurisdiction": "US-WA", "last_update": "2026-01-01", "hq": {"city": "REDMOND", "region": "US-WA", "country": "US", "addressLines": ["ONE MICROSOFT WAY"]}}
+   ], "chosen": null},
+  "NVIDIA": {"_curation": "hand-authored from GLEIF on 2026-12-03",
+   "candidates": [
+    {"lei": "LEI-CURATED:nvidia", "name": "NVIDIA CORPORATION", "status": "ACTIVE", "jurisdiction": "US-DE", "last_update": "2026-01-01", "hq": {"city": "SANTA CLARA", "region": "US-CA", "country": "US", "addressLines": ["2788 SAN TOMAS EXPRESSWAY"]}}
+   ], "chosen": null},
+  "Delta": {"_curation": "hand-authored from GLEIF on 2026-12-03: 'Delta' returns many legal entities - the collision slice",
+   "candidates": [
+    {"lei": "LEI-CURATED:delta-air", "name": "DELTA AIR LINES, INC.", "status": "ACTIVE", "jurisdiction": "US-DE", "last_update": "2026-01-01", "hq": {"city": "ATLANTA", "region": "US-GA", "country": "US", "addressLines": ["1030 DELTA BOULEVARD"]}},
+    {"lei": "LEI-CURATED:delta-faucet", "name": "DELTA FAUCET COMPANY", "status": "ACTIVE", "jurisdiction": "US-IN", "last_update": "2026-01-01", "hq": {"city": "INDIANAPOLIS", "region": "US-IN", "country": "US", "addressLines": ["55 EAST 111TH STREET"]}},
+    {"lei": "LEI-CURATED:delta-galil", "name": "DELTA GALIL INDUSTRIES LTD.", "status": "ACTIVE", "jurisdiction": "IL", "last_update": "2026-01-01", "hq": {"city": "CAESAREA", "region": "IL-M", "country": "IL", "addressLines": []}}
+   ], "chosen": null},
+  "Delta Faucet": {"_curation": "hand-authored from GLEIF on 2026-12-03",
+   "candidates": [
+    {"lei": "LEI-CURATED:delta-faucet", "name": "DELTA FAUCET COMPANY", "status": "ACTIVE", "jurisdiction": "US-IN", "last_update": "2026-01-01", "hq": {"city": "INDIANAPOLIS", "region": "US-IN", "country": "US", "addressLines": ["55 EAST 111TH STREET"]}}
+   ], "chosen": null},
+  "Mercury": {"_curation": "hand-authored from GLEIF on 2026-12-03: many 'Mercury' legal entities; mercury.com belongs to none of these",
+   "candidates": [
+    {"lei": "LEI-CURATED:mercury-systems", "name": "MERCURY SYSTEMS, INC.", "status": "ACTIVE", "jurisdiction": "US-MA", "last_update": "2026-01-01", "hq": {"city": "ANDOVER", "region": "US-MA", "country": "US", "addressLines": ["50 MINUTEMAN ROAD"]}},
+    {"lei": "LEI-CURATED:mercury-general", "name": "MERCURY GENERAL CORPORATION", "status": "ACTIVE", "jurisdiction": "US-CA", "last_update": "2026-01-01", "hq": {"city": "LOS ANGELES", "region": "US-CA", "country": "US", "addressLines": ["4484 WILSHIRE BOULEVARD"]}}
+   ], "chosen": null},
+  "Mercury Systems": {"_curation": "hand-authored from GLEIF on 2026-12-03",
+   "candidates": [
+    {"lei": "LEI-CURATED:mercury-systems", "name": "MERCURY SYSTEMS, INC.", "status": "ACTIVE", "jurisdiction": "US-MA", "last_update": "2026-01-01", "hq": {"city": "ANDOVER", "region": "US-MA", "country": "US", "addressLines": ["50 MINUTEMAN ROAD"]}}
+   ], "chosen": null},
+  "Whole Foods Market": {"_curation": "hand-authored from GLEIF on 2026-12-03: subsidiary entity; ultimate parent is Amazon.com, Inc.",
+   "candidates": [
+    {"lei": "LEI-CURATED:whole-foods", "name": "WHOLE FOODS MARKET, INC.", "status": "ACTIVE", "jurisdiction": "US-TX", "last_update": "2026-01-01", "hq": {"city": "AUSTIN", "region": "US-TX", "country": "US", "addressLines": ["550 BOWIE STREET"]}}
+   ], "chosen": null},
+  "LinkedIn": {"_curation": "hand-authored from GLEIF on 2026-12-03: subsidiary entity; ultimate parent is Microsoft Corporation",
+   "candidates": [
+    {"lei": "LEI-CURATED:linkedin", "name": "LINKEDIN CORPORATION", "status": "ACTIVE", "jurisdiction": "US-DE", "last_update": "2026-01-01", "hq": {"city": "SUNNYVALE", "region": "US-CA", "country": "US", "addressLines": ["1000 WEST MAUDE AVENUE"]}}
+   ], "chosen": null},
+  "GitHub": {"_curation": "hand-authored from GLEIF on 2026-12-03: subsidiary entity",
+   "candidates": [
+    {"lei": "LEI-CURATED:github", "name": "GITHUB, INC.", "status": "ACTIVE", "jurisdiction": "US-DE", "last_update": "2026-01-01", "hq": {"city": "SAN FRANCISCO", "region": "US-CA", "country": "US", "addressLines": ["88 COLIN P KELLY JR STREET"]}}
+   ], "chosen": null},
+  "Twitch": {"_curation": "hand-authored from GLEIF on 2026-12-03: subsidiary entity",
+   "candidates": [
+    {"lei": "LEI-CURATED:twitch", "name": "TWITCH INTERACTIVE, INC.", "status": "ACTIVE", "jurisdiction": "US-DE", "last_update": "2026-01-01", "hq": {"city": "SAN FRANCISCO", "region": "US-CA", "country": "US", "addressLines": ["350 BUSH STREET"]}}
+   ], "chosen": null},
+  "Meta": {"_curation": "hand-authored from GLEIF on 2026-12-03: Meta Platforms plus unrelated 'Meta' entities share the name",
+   "candidates": [
+    {"lei": "LEI-CURATED:meta-platforms", "name": "META PLATFORMS, INC.", "status": "ACTIVE", "jurisdiction": "US-DE", "last_update": "2026-01-01", "hq": {"city": "MENLO PARK", "region": "US-CA", "country": "US", "addressLines": ["1601 WILLOW ROAD"]}},
+    {"lei": "LEI-CURATED:meta-bank", "name": "PATHWARD FINANCIAL, INC.", "status": "ACTIVE", "jurisdiction": "US-SD", "last_update": "2026-01-01", "hq": {"city": "SIOUX FALLS", "region": "US-SD", "country": "US", "addressLines": ["5501 SOUTH BROADBAND LANE"]}}
+   ], "chosen": null},
+  "Alphabet": {"_curation": "hand-authored from GLEIF on 2026-12-03",
+   "candidates": [
+    {"lei": "LEI-CURATED:alphabet", "name": "ALPHABET INC.", "status": "ACTIVE", "jurisdiction": "US-DE", "last_update": "2026-01-01", "hq": {"city": "MOUNTAIN VIEW", "region": "US-CA", "country": "US", "addressLines": ["1600 AMPHITHEATRE PARKWAY"]}}
+   ], "chosen": null},
+  "Snowflake": {"_curation": "hand-authored from GLEIF on 2026-12-03",
+   "candidates": [
+    {"lei": "LEI-CURATED:snowflake", "name": "SNOWFLAKE INC.", "status": "ACTIVE", "jurisdiction": "US-DE", "last_update": "2026-01-01", "hq": {"city": "BOZEMAN", "region": "US-MT", "country": "US", "addressLines": ["106 EAST BABCOCK STREET"]}}
+   ], "chosen": null}
+ },
+ "wikidata": {
+  "Apple": {"_curation": "hand-authored from Wikidata Q312 + live search probe on 2026-12-03",
+   "details": [
+    {"id": "Q312", "label": "Apple Inc.", "desc": "American multinational technology company", "website": "https://apple.com/at/", "websites": ["https://apple.com/at/", "https://apple.com/de/", "https://apple.com/it/"], "hq_city": "Cupertino", "hq_state": "California", "founded_year": 1976},
+    {"id": "CURATED:apple-records", "label": "Apple Records", "desc": "British record label founded by the Beatles", "website": null, "websites": [], "hq_city": "London", "hq_state": null, "founded_year": 1968}
+   ], "chosen": null},
+  "Microsoft": {"_curation": "hand-authored from Wikidata Q2283 on 2026-12-03",
+   "details": [
+    {"id": "Q2283", "label": "Microsoft", "desc": "American multinational technology corporation", "website": "https://www.microsoft.com", "websites": ["https://www.microsoft.com"], "hq_city": "Redmond", "hq_state": "Washington", "founded_year": 1975}
+   ], "chosen": null},
+  "NVIDIA": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q182477", "label": "Nvidia", "desc": "American multinational technology company", "website": "https://www.nvidia.com", "websites": ["https://www.nvidia.com"], "hq_city": "Santa Clara", "hq_state": "California", "founded_year": 1993}
+   ], "chosen": null},
+  "Salesforce": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q413894", "label": "Salesforce", "desc": "American cloud computing company", "website": "https://www.salesforce.com", "websites": ["https://www.salesforce.com"], "hq_city": "San Francisco", "hq_state": "California", "founded_year": 1999}
+   ], "chosen": null},
+  "Adobe": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q7497", "label": "Adobe Inc.", "desc": "American multinational software company", "website": "https://www.adobe.com", "websites": ["https://www.adobe.com"], "hq_city": "San Jose", "hq_state": "California", "founded_year": 1982}
+   ], "chosen": null},
+  "Oracle": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q19968", "label": "Oracle Corporation", "desc": "American multinational computer technology company", "website": "https://www.oracle.com", "websites": ["https://www.oracle.com"], "hq_city": "Austin", "hq_state": "Texas", "founded_year": 1977}
+   ], "chosen": null},
+  "Intel": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q238", "label": "Intel", "desc": "American multinational corporation and technology company", "website": "https://www.intel.com", "websites": ["https://www.intel.com"], "hq_city": "Santa Clara", "hq_state": "California", "founded_year": 1968}
+   ], "chosen": null},
+  "AMD": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q206157", "label": "Advanced Micro Devices", "desc": "American multinational semiconductor company", "website": "https://www.amd.com", "websites": ["https://www.amd.com"], "hq_city": "Santa Clara", "hq_state": "California", "founded_year": 1969}
+   ], "chosen": null},
+  "Netflix": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q907311", "label": "Netflix, Inc.", "desc": "American media services provider and production company", "website": "https://www.netflix.com", "websites": ["https://www.netflix.com"], "hq_city": "Los Gatos", "hq_state": "California", "founded_year": 1997}
+   ], "chosen": null},
+  "Costco": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q485631", "label": "Costco", "desc": "American multinational corporation which operates a chain of warehouse clubs", "website": "https://www.costco.com", "websites": ["https://www.costco.com"], "hq_city": "Issaquah", "hq_state": "Washington", "founded_year": 1983}
+   ], "chosen": null},
+  "Walmart": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q483551", "label": "Walmart", "desc": "American multinational retail corporation", "website": "https://www.walmart.com", "websites": ["https://www.walmart.com"], "hq_city": "Bentonville", "hq_state": "Arkansas", "founded_year": 1962}
+   ], "chosen": null},
+  "Johnson & Johnson": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q244497", "label": "Johnson & Johnson", "desc": "American multinational pharmaceutical and medical devices company", "website": "https://www.jnj.com", "websites": ["https://www.jnj.com"], "hq_city": "New Brunswick", "hq_state": "New Jersey", "founded_year": 1886}
+   ], "chosen": null},
+  "Pfizer": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q206921", "label": "Pfizer", "desc": "American multinational pharmaceutical corporation", "website": "https://www.pfizer.com", "websites": ["https://www.pfizer.com"], "hq_city": "New York City", "hq_state": "New York", "founded_year": 1849}
+   ], "chosen": null},
+  "Coca-Cola": {"_curation": "hand-authored from Wikidata on 2026-12-03: the brand item (Q2811959) and the company item are different entities; only the company item's site matches coca-colacompany.com",
+   "details": [
+    {"id": "Q2811959", "label": "The Coca-Cola Company", "desc": "American multinational beverage corporation", "website": "https://www.coca-colacompany.com", "websites": ["https://www.coca-colacompany.com"], "hq_city": "Atlanta", "hq_state": "Georgia", "founded_year": 1892},
+    {"id": "CURATED:coca-cola-drink", "label": "Coca-Cola", "desc": "carbonated soft drink", "website": "https://www.coca-cola.com", "websites": ["https://www.coca-cola.com"], "hq_city": null, "hq_state": null, "founded_year": 1886}
+   ], "chosen": null},
+  "Tesla": {"_curation": "hand-authored from Wikidata Q478214 on 2026-12-03: 'Tesla' also names the inventor, a unit, a band",
+   "details": [
+    {"id": "Q478214", "label": "Tesla, Inc.", "desc": "American electric vehicle and clean energy company", "website": "https://www.tesla.com", "websites": ["https://www.tesla.com"], "hq_city": "Austin", "hq_state": "Texas", "founded_year": 2003},
+    {"id": "Q9036", "label": "Nikola Tesla", "desc": "Serbian-American inventor", "website": null, "websites": [], "hq_city": null, "hq_state": null, "founded_year": null}
+   ], "chosen": null},
+  "Cisco": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q173993", "label": "Cisco", "desc": "American multinational digital communications technology conglomerate", "website": "https://www.cisco.com", "websites": ["https://www.cisco.com"], "hq_city": "San Jose", "hq_state": "California", "founded_year": 1984}
+   ], "chosen": null},
+  "Uber": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q22906266", "label": "Uber", "desc": "American transportation network company", "website": "https://www.uber.com", "websites": ["https://www.uber.com"], "hq_city": "San Francisco", "hq_state": "California", "founded_year": 2009}
+   ], "chosen": null},
+  "Airbnb": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q769398", "label": "Airbnb", "desc": "American online marketplace company", "website": "https://www.airbnb.com", "websites": ["https://www.airbnb.com"], "hq_city": "San Francisco", "hq_state": "California", "founded_year": 2008}
+   ], "chosen": null},
+  "Palantir": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q13422833", "label": "Palantir Technologies", "desc": "American software company", "website": "https://www.palantir.com", "websites": ["https://www.palantir.com"], "hq_city": "Denver", "hq_state": "Colorado", "founded_year": 2003}
+   ], "chosen": null},
+  "Cloudflare": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q5008950", "label": "Cloudflare", "desc": "American internet services and security company", "website": "https://www.cloudflare.com", "websites": ["https://www.cloudflare.com"], "hq_city": "San Francisco", "hq_state": "California", "founded_year": 2009}
+   ], "chosen": null},
+  "CrowdStrike": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q15206773", "label": "CrowdStrike", "desc": "American cybersecurity technology company", "website": "https://www.crowdstrike.com", "websites": ["https://www.crowdstrike.com"], "hq_city": "Austin", "hq_state": "Texas", "founded_year": 2011}
+   ], "chosen": null},
+  "Berkshire Hathaway": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q742399", "label": "Berkshire Hathaway", "desc": "American multinational conglomerate holding company", "website": "https://www.berkshirehathaway.com", "websites": ["https://www.berkshirehathaway.com"], "hq_city": "Omaha", "hq_state": "Nebraska", "founded_year": 1839}
+   ], "chosen": null},
+  "Shopify": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q7505129", "label": "Shopify", "desc": "Canadian e-commerce company", "website": "https://www.shopify.com", "websites": ["https://www.shopify.com"], "hq_city": "Ottawa", "hq_state": "Ontario", "founded_year": 2006}
+   ], "chosen": null},
+  "SAP": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q131596", "label": "SAP", "desc": "German multinational software corporation", "website": "https://www.sap.com", "websites": ["https://www.sap.com"], "hq_city": "Walldorf", "hq_state": "Baden-W\u00fcrttemberg", "founded_year": 1972}
+   ], "chosen": null},
+  "ASML": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q228287", "label": "ASML Holding", "desc": "Dutch multinational corporation and technology company", "website": "https://www.asml.com", "websites": ["https://www.asml.com"], "hq_city": "Veldhoven", "hq_state": "North Brabant", "founded_year": 1984}
+   ], "chosen": null},
+  "Sony": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q41187", "label": "Sony", "desc": "Japanese multinational conglomerate corporation", "website": "https://www.sony.com", "websites": ["https://www.sony.com"], "hq_city": "Tokyo", "hq_state": "Tokyo", "founded_year": 1946}
+   ], "chosen": null},
+  "Atlassian": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q754302", "label": "Atlassian", "desc": "Australian-American software company", "website": "https://www.atlassian.com", "websites": ["https://www.atlassian.com"], "hq_city": "Sydney", "hq_state": "New South Wales", "founded_year": 2002}
+   ], "chosen": null},
+  "Novo Nordisk": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q210799", "label": "Novo Nordisk", "desc": "Danish multinational pharmaceutical company", "website": "https://www.novonordisk.com", "websites": ["https://www.novonordisk.com"], "hq_city": "Bagsv\u00e6rd", "hq_state": "Capital Region of Denmark", "founded_year": 1923}
+   ], "chosen": null},
+  "LVMH": {"_curation": "hand-authored from Wikidata Q165866 on 2026-12-03",
+   "details": [
+    {"id": "Q165866", "label": "LVMH", "desc": "French multinational luxury goods conglomerate", "website": "https://www.lvmh.com", "websites": ["https://www.lvmh.com"], "hq_city": "Paris", "hq_state": "\u00cele-de-France", "founded_year": 1987}
+   ], "chosen": null},
+  "Nintendo": {"_curation": "hand-authored from Wikidata Q8093 on 2026-12-03",
+   "details": [
+    {"id": "Q8093", "label": "Nintendo", "desc": "Japanese multinational video game company", "website": "https://www.nintendo.com", "websites": ["https://www.nintendo.com"], "hq_city": "Kyoto", "hq_state": "Kyoto Prefecture", "founded_year": 1889}
+   ], "chosen": null},
+  "Delta": {"_curation": "hand-authored from Wikidata on 2026-12-03: live search showed 'Delta' hits are Nigeria state, insect genus, then Delta Air Lines - real name collision",
+   "details": [
+    {"id": "Q188920", "label": "Delta Air Lines", "desc": "airline in the United States", "website": "https://www.delta.com", "websites": ["https://www.delta.com"], "hq_city": "Atlanta", "hq_state": "Georgia", "founded_year": 1925},
+    {"id": "Q503910", "label": "Delta State", "desc": "state in Nigeria", "website": null, "websites": [], "hq_city": null, "hq_state": null, "founded_year": null},
+    {"id": "Q5254202", "label": "Delta Faucet Company", "desc": "American company", "website": "https://www.deltafaucet.com", "websites": ["https://www.deltafaucet.com"], "hq_city": "Indianapolis", "hq_state": "Indiana", "founded_year": 1954}
+   ], "chosen": null},
+  "Delta Faucet": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q5254202", "label": "Delta Faucet Company", "desc": "American company", "website": "https://www.deltafaucet.com", "websites": ["https://www.deltafaucet.com"], "hq_city": "Indianapolis", "hq_state": "Indiana", "founded_year": 1954},
+    {"id": "Q188920", "label": "Delta Air Lines", "desc": "airline in the United States", "website": "https://www.delta.com", "websites": ["https://www.delta.com"], "hq_city": "Atlanta", "hq_state": "Georgia", "founded_year": 1925}
+   ], "chosen": null},
+  "Mercury": {"_curation": "hand-authored from Wikidata on 2026-12-03: 'Mercury' is the planet/element first in search; mercury.com belongs to the private fintech Mercury Technologies",
+   "details": [
+    {"id": "Q308", "label": "Mercury", "desc": "smallest and closest planet to the Sun", "website": null, "websites": [], "hq_city": null, "hq_state": null, "founded_year": null},
+    {"id": "CURATED:mercury-tech", "label": "Mercury", "desc": "American financial technology company", "website": "https://mercury.com", "websites": ["https://mercury.com"], "hq_city": "San Francisco", "hq_state": "California", "founded_year": 2017},
+    {"id": "CURATED:mercury-systems", "label": "Mercury Systems", "desc": "American aerospace and defense technology company", "website": "https://www.mrcy.com", "websites": ["https://www.mrcy.com"], "hq_city": "Andover", "hq_state": "Massachusetts", "founded_year": 1981}
+   ], "chosen": null},
+  "Mercury Systems": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "CURATED:mercury-systems", "label": "Mercury Systems", "desc": "American aerospace and defense technology company", "website": "https://www.mrcy.com", "websites": ["https://www.mrcy.com"], "hq_city": "Andover", "hq_state": "Massachusetts", "founded_year": 1981}
+   ], "chosen": null},
+  "Apple Hospitality REIT": {"_curation": "hand-authored from Wikidata on 2026-12-03: 'Apple' name collision with the tech company and the record label",
+   "details": [
+    {"id": "CURATED:apple-hospitality", "label": "Apple Hospitality REIT", "desc": "American real estate investment trust company", "website": "https://www.applehospitalityreit.com", "websites": ["https://www.applehospitalityreit.com"], "hq_city": "Richmond", "hq_state": "Virginia", "founded_year": 2007}
+   ], "chosen": null},
+  "HP": {"_curation": "hand-authored from Wikidata on 2026-12-03: post-split, 'HP' can mean HP Inc. or Hewlett Packard Enterprise",
+   "details": [
+    {"id": "Q284414", "label": "HP Inc.", "desc": "American information technology company", "website": "https://www.hp.com", "websites": ["https://www.hp.com"], "hq_city": "Palo Alto", "hq_state": "California", "founded_year": 2015},
+    {"id": "Q1222295", "label": "Hewlett Packard Enterprise", "desc": "American multinational information technology company", "website": "https://www.hpe.com", "websites": ["https://www.hpe.com"], "hq_city": "Spring", "hq_state": "Texas", "founded_year": 2015}
+   ], "chosen": null},
+  "Hewlett Packard Enterprise": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q1222295", "label": "Hewlett Packard Enterprise", "desc": "American multinational information technology company", "website": "https://www.hpe.com", "websites": ["https://www.hpe.com"], "hq_city": "Spring", "hq_state": "Texas", "founded_year": 2015}
+   ], "chosen": null},
+  "GE Aerospace": {"_curation": "hand-authored from Wikidata on 2026-12-03: successor to General Electric after 2024 three-way split",
+   "details": [
+    {"id": "CURATED:ge-aerospace", "label": "GE Aerospace", "desc": "American aerospace company", "website": "https://www.geaerospace.com", "websites": ["https://www.geaerospace.com"], "hq_city": "Evendale", "hq_state": "Ohio", "founded_year": 2024},
+    {"id": "Q182933", "label": "General Electric", "desc": "former American conglomerate, dissolved 2024", "website": "https://www.ge.com", "websites": ["https://www.ge.com"], "hq_city": "Boston", "hq_state": "Massachusetts", "founded_year": 1892}
+   ], "chosen": null},
+  "GE Vernova": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "CURATED:ge-vernova", "label": "GE Vernova", "desc": "American energy company, GE spin-off", "website": "https://www.gevernova.com", "websites": ["https://www.gevernova.com"], "hq_city": "Cambridge", "hq_state": "Massachusetts", "founded_year": 2024}
+   ], "chosen": null},
+  "GE HealthCare": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "CURATED:ge-healthcare", "label": "GE HealthCare", "desc": "American medical technology company, GE spin-off", "website": "https://www.gehealthcare.com", "websites": ["https://www.gehealthcare.com"], "hq_city": "Chicago", "hq_state": "Illinois", "founded_year": 2023}
+   ], "chosen": null},
+  "Meta": {"_curation": "hand-authored from Wikidata Q380 on 2026-12-03: official website is about.meta.com (subdomain) - exact-host rule abstains while root-domain variant binds",
+   "details": [
+    {"id": "Q380", "label": "Meta Platforms", "desc": "American multinational technology conglomerate", "website": "https://about.meta.com/", "websites": ["https://about.meta.com/"], "hq_city": "Menlo Park", "hq_state": "California", "founded_year": 2004},
+    {"id": "Q460", "label": "Facebook", "desc": "social-networking service owned by Meta Platforms", "website": "https://www.facebook.com", "websites": ["https://www.facebook.com"], "hq_city": "Menlo Park", "hq_state": "California", "founded_year": 2004},
+    {"id": "CURATED:pathward", "label": "Pathward", "desc": "American bank holding company, formerly Meta Financial Group", "website": "https://www.pathward.com", "websites": ["https://www.pathward.com"], "hq_city": "Sioux Falls", "hq_state": "South Dakota", "founded_year": 1954}
+   ], "chosen": null},
+  "Alphabet": {"_curation": "hand-authored from Wikidata Q20800404 on 2026-12-03: 'Alphabet' also names letter systems and Google's subsidiaries",
+   "details": [
+    {"id": "Q20800404", "label": "Alphabet Inc.", "desc": "American multinational conglomerate, holding company of Google", "website": "https://abc.xyz/", "websites": ["https://abc.xyz/"], "hq_city": "Mountain View", "hq_state": "California", "founded_year": 2015},
+    {"id": "Q95", "label": "Google", "desc": "American technology company, Alphabet subsidiary", "website": "https://www.google.com", "websites": ["https://www.google.com"], "hq_city": "Mountain View", "hq_state": "California", "founded_year": 1998}
+   ], "chosen": null},
+  "Block": {"_curation": "hand-authored from Wikidata on 2026-12-03: 'Block' is heavily polysemous (blocks, neighbourhoods, other firms)",
+   "details": [
+    {"id": "CURATED:block-inc", "label": "Block, Inc.", "desc": "American financial services company, formerly Square", "website": "https://block.xyz", "websites": ["https://block.xyz"], "hq_city": "Oakland", "hq_state": "California", "founded_year": 2009}
+   ], "chosen": null},
+  "Twitter": {"_curation": "hand-authored from Wikidata on 2026-12-03: Twitter the platform and X Corp the legal entity are distinct items; x.com history collides with PayPal",
+   "details": [
+    {"id": "Q918", "label": "Twitter", "desc": "American social networking service, rebranded X", "website": "https://x.com", "websites": ["https://x.com", "https://twitter.com"], "hq_city": "San Francisco", "hq_state": "California", "founded_year": 2006},
+    {"id": "CURATED:x-corp", "label": "X Corp.", "desc": "American technology company, successor to Twitter, Inc.", "website": "https://x.com", "websites": ["https://x.com"], "hq_city": "Bastrop", "hq_state": "Texas", "founded_year": 2023}
+   ], "chosen": null},
+  "Pathward": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "CURATED:pathward", "label": "Pathward", "desc": "American bank holding company, formerly Meta Financial Group", "website": "https://www.pathward.com", "websites": ["https://www.pathward.com"], "hq_city": "Sioux Falls", "hq_state": "South Dakota", "founded_year": 1954}
+   ], "chosen": null},
+  "Booking Holdings": {"_curation": "hand-authored from Wikidata on 2026-12-03: booking.com is the subsidiary brand",
+   "details": [
+    {"id": "Q737537", "label": "Booking Holdings", "desc": "American travel company", "website": "https://www.bookingholdings.com", "websites": ["https://www.bookingholdings.com"], "hq_city": "Norwalk", "hq_state": "Connecticut", "founded_year": 1997}
+   ], "chosen": null},
+  "WW International": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "CURATED:ww-intl", "label": "WW International", "desc": "American weight-loss company, formerly Weight Watchers", "website": "https://www.weightwatchers.com", "websites": ["https://www.weightwatchers.com"], "hq_city": "New York City", "hq_state": "New York", "founded_year": 1963}
+   ], "chosen": null},
+  "Whole Foods Market": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q943107", "label": "Whole Foods Market", "desc": "American supermarket chain, Amazon subsidiary", "website": "https://www.wholefoodsmarket.com", "websites": ["https://www.wholefoodsmarket.com"], "hq_city": "Austin", "hq_state": "Texas", "founded_year": 1980}
+   ], "chosen": null},
+  "LinkedIn": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q213639", "label": "LinkedIn", "desc": "professional networking website, Microsoft subsidiary", "website": "https://www.linkedin.com", "websites": ["https://www.linkedin.com"], "hq_city": "Sunnyvale", "hq_state": "California", "founded_year": 2003}
+   ], "chosen": null},
+  "GitHub": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q364", "label": "GitHub", "desc": "software development hosting platform, Microsoft subsidiary", "website": "https://github.com", "websites": ["https://github.com"], "hq_city": "San Francisco", "hq_state": "California", "founded_year": 2008}
+   ], "chosen": null},
+  "Instagram": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q209330", "label": "Instagram", "desc": "social media platform owned by Meta", "website": "https://www.instagram.com", "websites": ["https://www.instagram.com"], "hq_city": "Menlo Park", "hq_state": "California", "founded_year": 2010}
+   ], "chosen": null},
+  "Twitch": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q165985", "label": "Twitch", "desc": "live streaming service, Amazon subsidiary", "website": "https://www.twitch.tv", "websites": ["https://www.twitch.tv"], "hq_city": "San Francisco", "hq_state": "California", "founded_year": 2011}
+   ], "chosen": null},
+  "Slack": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q2645894", "label": "Slack", "desc": "business communication platform, Salesforce subsidiary", "website": "https://slack.com", "websites": ["https://slack.com"], "hq_city": "San Francisco", "hq_state": "California", "founded_year": 2013}
+   ], "chosen": null},
+  "Stripe": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q583956", "label": "Stripe, Inc.", "desc": "American financial services and software company", "website": "https://stripe.com", "websites": ["https://stripe.com"], "hq_city": "South San Francisco", "hq_state": "California", "founded_year": 2010}
+   ], "chosen": null},
+  "Snowflake": {"_curation": "hand-authored from Wikidata on 2026-12-03: 'snowflake' is precipitation first in search results",
+   "details": [
+    {"id": "Q18112", "label": "snowflake", "desc": "single ice crystal", "website": null, "websites": [], "hq_city": null, "hq_state": null, "founded_year": null},
+    {"id": "Q18087281", "label": "Snowflake Inc.", "desc": "American cloud computing-based data cloud company", "website": "https://www.snowflake.com", "websites": ["https://www.snowflake.com"], "hq_city": "Bozeman", "hq_state": "Montana", "founded_year": 2012}
+   ], "chosen": null},
+  "Datadog": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "CURATED:datadog", "label": "Datadog", "desc": "American observability company", "website": "https://www.datadoghq.com", "websites": ["https://www.datadoghq.com"], "hq_city": "New York City", "hq_state": "New York", "founded_year": 2010}
+   ], "chosen": null},
+  "Paramount": {"_curation": "hand-authored from Wikidata on 2026-12-03: Paramount Global (media co), Paramount Pictures (studio sub) and more share the name",
+   "details": [
+    {"id": "CURATED:paramount-global", "label": "Paramount Global", "desc": "American multinational mass media conglomerate", "website": "https://www.paramount.com", "websites": ["https://www.paramount.com"], "hq_city": "New York City", "hq_state": "New York", "founded_year": 2019},
+    {"id": "Q1417546", "label": "Paramount Pictures", "desc": "American film studio, Paramount subsidiary", "website": "https://www.paramountpictures.com", "websites": ["https://www.paramountpictures.com"], "hq_city": "Los Angeles", "hq_state": "California", "founded_year": 1912}
+   ], "chosen": null},
+  "Yahoo": {"_curation": "hand-authored from Wikidata on 2026-12-03",
+   "details": [
+    {"id": "Q40485", "label": "Yahoo", "desc": "American web services provider, privately held", "website": "https://www.yahoo.com", "websites": ["https://www.yahoo.com"], "hq_city": "Sunnyvale", "hq_state": "California", "founded_year": 1994}
+   ], "chosen": null}
+ }
+}

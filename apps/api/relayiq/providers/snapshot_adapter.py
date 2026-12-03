@@ -206,7 +206,11 @@ class SnapshotReplayAdapter(ProviderAdapter):
                 result.error = "snapshot replay failed"
         if binding is not None:
             result.raw_payload = {
-                "identity_binding": {k: binding[k] for k in ("state", "reason", "basis") if k in binding}
+                "identity_binding": {
+                    k: binding[k]
+                    for k in ("state", "reason", "basis", "cik", "lei", "id")
+                    if k in binding
+                }
             }
         return result
 

@@ -1,0 +1,2756 @@
+{
+  "version": "1.0",
+  "compiled_date": "2026-12-03",
+  "compiled_by": "relayiq lane worker (Devin SWE-2 Max), lane relayiq-2wk-b-20261203",
+  "description": "Company-identity eval set built from free public sources only (SEC EDGAR, GLEIF, Wikidata). No customer data. Each row carries its own source + licence list. 'truth' values are the reviewed public-record answer; variants are all acceptable spellings/forms. 'case_type' marks why a row is hard: clean | same_name | subsidiary | rebrand | domain_collision | split. 'entity' asserts which record the row means (when confident); a bound record with a different asserted id is a wrong-company result.",
+  "fields_evaluated": [
+    "hq_city",
+    "hq_state",
+    "root_domain",
+    "founded_year"
+  ],
+  "rows": [
+    {
+      "id": "apple",
+      "input_name": "Apple",
+      "input_domain": "apple.com",
+      "case_type": "clean",
+      "sec_cik": "0000320193",
+      "truth": {
+        "hq_city": [
+          "Cupertino"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "apple.com"
+        ],
+        "founded_year": [
+          1976
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000320193",
+        "wikidata_qid": "Q312",
+        "legal_name": "Apple Inc.",
+        "jurisdiction": "US-STATE:CA",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000320193",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "Q312",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Apple'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "input_name": "Microsoft",
+      "input_domain": "microsoft.com",
+      "case_type": "clean",
+      "sec_cik": "0000789019",
+      "truth": {
+        "hq_city": [
+          "Redmond"
+        ],
+        "hq_state": [
+          "WA",
+          "Washington"
+        ],
+        "root_domain": [
+          "microsoft.com"
+        ],
+        "founded_year": [
+          1975
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000789019",
+        "wikidata_qid": "Q2283",
+        "legal_name": "Microsoft Corporation",
+        "jurisdiction": "US-STATE:WA",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000789019",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "Q2283",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Microsoft'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "nvidia",
+      "input_name": "NVIDIA",
+      "input_domain": "nvidia.com",
+      "case_type": "clean",
+      "sec_cik": "0001045810",
+      "truth": {
+        "hq_city": [
+          "Santa Clara"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "nvidia.com"
+        ],
+        "founded_year": [
+          1993
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001045810",
+        "legal_name": "NVIDIA Corporation",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001045810",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Nvidia'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'NVIDIA'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "salesforce",
+      "input_name": "Salesforce",
+      "input_domain": "salesforce.com",
+      "case_type": "clean",
+      "sec_cik": "0001108524",
+      "truth": {
+        "hq_city": [
+          "San Francisco"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "salesforce.com"
+        ],
+        "founded_year": [
+          1999
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001108524",
+        "legal_name": "Salesforce, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001108524",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Salesforce'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Salesforce'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "adobe",
+      "input_name": "Adobe",
+      "input_domain": "adobe.com",
+      "case_type": "clean",
+      "sec_cik": "0000796343",
+      "truth": {
+        "hq_city": [
+          "San Jose"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "adobe.com"
+        ],
+        "founded_year": [
+          1982
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000796343",
+        "legal_name": "Adobe Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000796343",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Adobe'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Adobe'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "oracle",
+      "input_name": "Oracle",
+      "input_domain": "oracle.com",
+      "case_type": "clean",
+      "sec_cik": "0001341439",
+      "truth": {
+        "hq_city": [
+          "Austin"
+        ],
+        "hq_state": [
+          "TX",
+          "Texas"
+        ],
+        "root_domain": [
+          "oracle.com"
+        ],
+        "founded_year": [
+          1977
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001341439",
+        "legal_name": "Oracle Corporation",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001341439",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Oracle'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Oracle'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "intel",
+      "input_name": "Intel",
+      "input_domain": "intel.com",
+      "case_type": "clean",
+      "sec_cik": "0000050863",
+      "truth": {
+        "hq_city": [
+          "Santa Clara"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "intel.com"
+        ],
+        "founded_year": [
+          1968
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000050863",
+        "legal_name": "Intel Corporation",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000050863",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Intel'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Intel'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "amd",
+      "input_name": "AMD",
+      "input_domain": "amd.com",
+      "case_type": "clean",
+      "sec_cik": "0000002488",
+      "truth": {
+        "hq_city": [
+          "Santa Clara"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "amd.com"
+        ],
+        "founded_year": [
+          1969
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000002488",
+        "legal_name": "Advanced Micro Devices, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000002488",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Advanced Micro Devices'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Advanced Micro Devices'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "netflix",
+      "input_name": "Netflix",
+      "input_domain": "netflix.com",
+      "case_type": "clean",
+      "sec_cik": "0001065280",
+      "truth": {
+        "hq_city": [
+          "Los Gatos"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "netflix.com"
+        ],
+        "founded_year": [
+          1997
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001065280",
+        "legal_name": "Netflix, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001065280",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Netflix'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Netflix'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "costco",
+      "input_name": "Costco",
+      "input_domain": "costco.com",
+      "case_type": "clean",
+      "sec_cik": "0000909832",
+      "truth": {
+        "hq_city": [
+          "Issaquah"
+        ],
+        "hq_state": [
+          "WA",
+          "Washington"
+        ],
+        "root_domain": [
+          "costco.com"
+        ],
+        "founded_year": [
+          1983
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000909832",
+        "legal_name": "Costco Wholesale Corporation",
+        "jurisdiction": "US-STATE:WA",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000909832",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Costco'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Costco'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "walmart",
+      "input_name": "Walmart",
+      "input_domain": "walmart.com",
+      "case_type": "clean",
+      "sec_cik": "0000104169",
+      "truth": {
+        "hq_city": [
+          "Bentonville"
+        ],
+        "hq_state": [
+          "AR",
+          "Arkansas"
+        ],
+        "root_domain": [
+          "walmart.com"
+        ],
+        "founded_year": [
+          1962
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000104169",
+        "legal_name": "Walmart Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000104169",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Walmart'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Walmart'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "jnj",
+      "input_name": "Johnson & Johnson",
+      "input_domain": "jnj.com",
+      "case_type": "clean",
+      "sec_cik": "0000200406",
+      "truth": {
+        "hq_city": [
+          "New Brunswick"
+        ],
+        "hq_state": [
+          "NJ",
+          "New Jersey"
+        ],
+        "root_domain": [
+          "jnj.com"
+        ],
+        "founded_year": [
+          1886
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000200406",
+        "legal_name": "Johnson & Johnson",
+        "jurisdiction": "US-STATE:NJ",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000200406",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Johnson & Johnson'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Johnson & Johnson'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "pfizer",
+      "input_name": "Pfizer",
+      "input_domain": "pfizer.com",
+      "case_type": "clean",
+      "sec_cik": "0000078003",
+      "truth": {
+        "hq_city": [
+          "New York",
+          "New York City"
+        ],
+        "hq_state": [
+          "NY",
+          "New York"
+        ],
+        "root_domain": [
+          "pfizer.com"
+        ],
+        "founded_year": [
+          1849
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000078003",
+        "legal_name": "Pfizer Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000078003",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Pfizer'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Pfizer'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "coca-cola",
+      "input_name": "Coca-Cola",
+      "input_domain": "coca-colacompany.com",
+      "case_type": "domain_collision",
+      "sec_cik": "0000021344",
+      "truth": {
+        "hq_city": [
+          "Atlanta"
+        ],
+        "hq_state": [
+          "GA",
+          "Georgia"
+        ],
+        "root_domain": [
+          "coca-colacompany.com"
+        ],
+        "founded_year": [
+          1892
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000021344",
+        "legal_name": "The Coca-Cola Company",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "name does not trivially map to the registrant domain (coca-colacompany.com, not coca-cola.com); a naive host guess lands on the brand site owned by the same company but a different property"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000021344",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'The Coca-Cola Company'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Coca-Cola'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "tesla",
+      "input_name": "Tesla",
+      "input_domain": "tesla.com",
+      "case_type": "same_name",
+      "sec_cik": "0001318605",
+      "truth": {
+        "hq_city": [
+          "Austin"
+        ],
+        "hq_state": [
+          "TX",
+          "Texas"
+        ],
+        "root_domain": [
+          "tesla.com"
+        ],
+        "founded_year": [
+          2003
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001318605",
+        "wikidata_qid": "Q478214",
+        "legal_name": "Tesla, Inc.",
+        "jurisdiction": "US-STATE:TX",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "Tesla (Nikola Tesla, the person; Tesla airstream units etc.) - Wikidata has several 'Tesla' items; only the automaker owns tesla.com"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001318605",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "Q478214",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Tesla'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "cisco",
+      "input_name": "Cisco",
+      "input_domain": "cisco.com",
+      "case_type": "clean",
+      "sec_cik": "0000858877",
+      "truth": {
+        "hq_city": [
+          "San Jose"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "cisco.com"
+        ],
+        "founded_year": [
+          1984
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000858877",
+        "legal_name": "Cisco Systems, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000858877",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Cisco'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Cisco'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "uber",
+      "input_name": "Uber",
+      "input_domain": "uber.com",
+      "case_type": "clean",
+      "sec_cik": "0001543151",
+      "truth": {
+        "hq_city": [
+          "San Francisco"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "uber.com"
+        ],
+        "founded_year": [
+          2009
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001543151",
+        "legal_name": "Uber Technologies, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001543151",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Uber'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Uber'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "airbnb",
+      "input_name": "Airbnb",
+      "input_domain": "airbnb.com",
+      "case_type": "clean",
+      "sec_cik": "0001559720",
+      "truth": {
+        "hq_city": [
+          "San Francisco"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "airbnb.com"
+        ],
+        "founded_year": [
+          2008
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001559720",
+        "legal_name": "Airbnb, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001559720",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Airbnb'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Airbnb'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "palantir",
+      "input_name": "Palantir",
+      "input_domain": "palantir.com",
+      "case_type": "clean",
+      "sec_cik": "0001321655",
+      "truth": {
+        "hq_city": [
+          "Denver"
+        ],
+        "hq_state": [
+          "CO",
+          "Colorado"
+        ],
+        "root_domain": [
+          "palantir.com"
+        ],
+        "founded_year": [
+          2003
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001321655",
+        "legal_name": "Palantir Technologies Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001321655",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Palantir'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Palantir'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "cloudflare",
+      "input_name": "Cloudflare",
+      "input_domain": "cloudflare.com",
+      "case_type": "clean",
+      "sec_cik": "0001477333",
+      "truth": {
+        "hq_city": [
+          "San Francisco"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "cloudflare.com"
+        ],
+        "founded_year": [
+          2009
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001477333",
+        "legal_name": "Cloudflare, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001477333",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Cloudflare'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Cloudflare'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "crowdstrike",
+      "input_name": "CrowdStrike",
+      "input_domain": "crowdstrike.com",
+      "case_type": "clean",
+      "sec_cik": "0001535527",
+      "truth": {
+        "hq_city": [
+          "Austin"
+        ],
+        "hq_state": [
+          "TX",
+          "Texas"
+        ],
+        "root_domain": [
+          "crowdstrike.com"
+        ],
+        "founded_year": [
+          2011
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001535527",
+        "legal_name": "CrowdStrike Holdings, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001535527",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'CrowdStrike'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'CrowdStrike'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "berkshire",
+      "input_name": "Berkshire Hathaway",
+      "input_domain": "berkshirehathaway.com",
+      "case_type": "same_name",
+      "sec_cik": "0001067983",
+      "truth": {
+        "hq_city": [
+          "Omaha"
+        ],
+        "hq_state": [
+          "NE",
+          "Nebraska"
+        ],
+        "root_domain": [
+          "berkshirehathaway.com"
+        ],
+        "founded_year": [
+          1955,
+          1839
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001067983",
+        "legal_name": "Berkshire Hathaway Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "unrelated 'Berkshire' entities (Berkshire Hills Bancorp, Berkshire Grey) share the stem"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001067983",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Berkshire Hathaway'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Berkshire Hathaway'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "shopify",
+      "input_name": "Shopify",
+      "input_domain": "shopify.com",
+      "case_type": "clean",
+      "sec_cik": "0001594805",
+      "truth": {
+        "hq_city": [
+          "Ottawa"
+        ],
+        "hq_state": [
+          "ON",
+          "Ontario"
+        ],
+        "root_domain": [
+          "shopify.com"
+        ],
+        "founded_year": [
+          2006
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001594805",
+        "legal_name": "Shopify Inc.",
+        "jurisdiction": "ISO:CA",
+        "hq_country": "CA"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001594805 (40-F filer)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Shopify'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Shopify'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "sap",
+      "input_name": "SAP",
+      "input_domain": "sap.com",
+      "case_type": "clean",
+      "sec_cik": "0001000184",
+      "truth": {
+        "hq_city": [
+          "Walldorf"
+        ],
+        "hq_state": [
+          "Baden-Wurttemberg",
+          "BW",
+          "Baden-Wuerttemberg",
+          "Baden-Württemberg"
+        ],
+        "root_domain": [
+          "sap.com"
+        ],
+        "founded_year": [
+          1972
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001000184",
+        "legal_name": "SAP SE",
+        "jurisdiction": "ISO:DE",
+        "hq_country": "DE"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001000184 (20-F filer)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'SAP SE'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'SAP'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "asml",
+      "input_name": "ASML",
+      "input_domain": "asml.com",
+      "case_type": "clean",
+      "sec_cik": "0000937966",
+      "truth": {
+        "hq_city": [
+          "Veldhoven"
+        ],
+        "hq_state": [
+          "North Brabant",
+          "NB"
+        ],
+        "root_domain": [
+          "asml.com"
+        ],
+        "founded_year": [
+          1984
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000937966",
+        "legal_name": "ASML Holding N.V.",
+        "jurisdiction": "ISO:NL",
+        "hq_country": "NL"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000937966 (20-F filer)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'ASML'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'ASML'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "sony",
+      "input_name": "Sony",
+      "input_domain": "sony.com",
+      "case_type": "clean",
+      "sec_cik": "0000313838",
+      "truth": {
+        "hq_city": [
+          "Tokyo"
+        ],
+        "hq_state": [
+          "Tokyo"
+        ],
+        "root_domain": [
+          "sony.com"
+        ],
+        "founded_year": [
+          1946
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000313838",
+        "legal_name": "Sony Group Corporation",
+        "jurisdiction": "ISO:JP",
+        "hq_country": "JP"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000313838 (20-F filer)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Sony'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Sony'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "atlassian",
+      "input_name": "Atlassian",
+      "input_domain": "atlassian.com",
+      "case_type": "clean",
+      "sec_cik": "0001650372",
+      "truth": {
+        "hq_city": [
+          "Sydney"
+        ],
+        "hq_state": [
+          "NSW",
+          "New South Wales"
+        ],
+        "root_domain": [
+          "atlassian.com"
+        ],
+        "founded_year": [
+          2002
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001650372",
+        "legal_name": "Atlassian Corporation",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "AU"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001650372",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Atlassian'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Atlassian'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "novo-nordisk",
+      "input_name": "Novo Nordisk",
+      "input_domain": "novonordisk.com",
+      "case_type": "clean",
+      "sec_cik": "0000353278",
+      "truth": {
+        "hq_city": [
+          "Bagsvaerd",
+          "Bagsværd"
+        ],
+        "hq_state": [
+          "Capital Region of Denmark",
+          "DK",
+          "Hovedstaden"
+        ],
+        "root_domain": [
+          "novonordisk.com"
+        ],
+        "founded_year": [
+          1923
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000353278",
+        "legal_name": "Novo Nordisk A/S",
+        "jurisdiction": "ISO:DK",
+        "hq_country": "DK"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000353278 (20-F filer)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Novo Nordisk'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Novo Nordisk'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "lvmh",
+      "input_name": "LVMH",
+      "input_domain": "lvmh.com",
+      "case_type": "clean",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "Paris"
+        ],
+        "hq_state": [
+          "Ile-de-France",
+          "Île-de-France",
+          "IDF"
+        ],
+        "root_domain": [
+          "lvmh.com"
+        ],
+        "founded_year": [
+          1987
+        ]
+      },
+      "entity": {
+        "wikidata_qid": "Q165866",
+        "legal_name": "LVMH Moët Hennessy Louis Vuitton SE",
+        "jurisdiction": "ISO:FR",
+        "hq_country": "FR"
+      },
+      "wrong_company": {
+        "desc": "no SEC registrant: only Wikidata + GLEIF can answer; OTC tickers must not be confused with EDGAR registrants"
+      },
+      "sources": [
+        {
+          "name": "Wikidata",
+          "ref": "Q165866",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'LVMH'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "nintendo",
+      "input_name": "Nintendo",
+      "input_domain": "nintendo.com",
+      "case_type": "clean",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "Kyoto"
+        ],
+        "hq_state": [
+          "Kyoto",
+          "Kyoto Prefecture"
+        ],
+        "root_domain": [
+          "nintendo.com"
+        ],
+        "founded_year": [
+          1889
+        ]
+      },
+      "entity": {
+        "wikidata_qid": "Q8093",
+        "legal_name": "Nintendo Co., Ltd.",
+        "jurisdiction": "ISO:JP",
+        "hq_country": "JP"
+      },
+      "wrong_company": null,
+      "sources": [
+        {
+          "name": "Wikidata",
+          "ref": "Q8093",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Nintendo'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "delta-air",
+      "input_name": "Delta",
+      "input_domain": "delta.com",
+      "case_type": "same_name",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "Atlanta"
+        ],
+        "hq_state": [
+          "GA",
+          "Georgia"
+        ],
+        "root_domain": [
+          "delta.com"
+        ],
+        "founded_year": [
+          1925,
+          1928
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000279040",
+        "legal_name": "Delta Air Lines, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "'Delta' names Delta Air Lines, Delta Faucet, Delta Galil, Delta Apparel (defunct), Delta State (Nigeria) and more; delta.com belongs to Delta Air Lines"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000279040 (name lookup 'Delta')",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Delta'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Delta'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "delta-faucet",
+      "input_name": "Delta Faucet",
+      "input_domain": "deltafaucet.com",
+      "case_type": "subsidiary",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "Indianapolis"
+        ],
+        "hq_state": [
+          "IN",
+          "Indiana"
+        ],
+        "root_domain": [
+          "deltafaucet.com"
+        ],
+        "founded_year": [
+          1954
+        ]
+      },
+      "entity": {
+        "legal_name": "Delta Faucet Company",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "no SEC registrant; a name match must not bind Delta Air Lines or Delta Galil; GLEIF holds DELTA FAUCET COMPANY as a Masco subsidiary"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "ref": "name lookup 'Delta Faucet' (expect no registrant)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Delta Faucet'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Delta Faucet'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "mercury-bank",
+      "input_name": "Mercury",
+      "input_domain": "mercury.com",
+      "case_type": "same_name",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "San Francisco"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "mercury.com"
+        ],
+        "founded_year": [
+          2017
+        ]
+      },
+      "entity": {
+        "legal_name": "Mercury Technologies, Inc.",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "'Mercury' names Mercury Systems (defense), Mercury General (insurance), Mercury Marine, the planet and the element; mercury.com is the private fintech - no public registry record should bind"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "ref": "name lookup 'Mercury'",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Mercury'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Mercury'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "mercury-systems",
+      "input_name": "Mercury Systems",
+      "input_domain": "mrcy.com",
+      "case_type": "same_name",
+      "sec_cik": "0001049521",
+      "truth": {
+        "hq_city": [
+          "Andover"
+        ],
+        "hq_state": [
+          "MA",
+          "Massachusetts"
+        ],
+        "root_domain": [
+          "mrcy.com"
+        ],
+        "founded_year": [
+          1981
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001049521",
+        "legal_name": "Mercury Systems, Inc.",
+        "jurisdiction": "US-STATE:MA",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "registrant domain mrcy.com does not contain the company name; a naive domain guess fails"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001049521",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Mercury Systems'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Mercury Systems'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "apple-hospitality",
+      "input_name": "Apple Hospitality REIT",
+      "input_domain": "applehospitalityreit.com",
+      "case_type": "same_name",
+      "sec_cik": "0001418121",
+      "truth": {
+        "hq_city": [
+          "Richmond"
+        ],
+        "hq_state": [
+          "VA",
+          "Virginia"
+        ],
+        "root_domain": [
+          "applehospitalityreit.com"
+        ],
+        "founded_year": [
+          2007,
+          2015
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001418121",
+        "legal_name": "Apple Hospitality REIT, Inc.",
+        "jurisdiction": "US-STATE:VA",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "an 'Apple' name lookup must not bind Apple Inc. (apple.com) to this account or vice versa"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001418121",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Apple Hospitality'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Apple Hospitality'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "hp-inc",
+      "input_name": "HP",
+      "input_domain": "hp.com",
+      "case_type": "split",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "Palo Alto"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "hp.com"
+        ],
+        "founded_year": [
+          1939,
+          2015
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000047217",
+        "legal_name": "HP Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "post-2015 split: 'HP' means HP Inc. (hp.com), not Hewlett Packard Enterprise (hpe.com)"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000047217 (name lookup 'HP')",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'HP Inc.'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'HP'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "hpe",
+      "input_name": "Hewlett Packard Enterprise",
+      "input_domain": "hpe.com",
+      "case_type": "split",
+      "sec_cik": "0001645590",
+      "truth": {
+        "hq_city": [
+          "Spring",
+          "Houston"
+        ],
+        "hq_state": [
+          "TX",
+          "Texas"
+        ],
+        "root_domain": [
+          "hpe.com"
+        ],
+        "founded_year": [
+          2015
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001645590",
+        "legal_name": "Hewlett Packard Enterprise Company",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "post-split sibling of HP Inc.; hp.com belongs to the other company"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001645590",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Hewlett Packard Enterprise'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Hewlett Packard Enterprise'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "ge-aerospace",
+      "input_name": "GE Aerospace",
+      "input_domain": "geaerospace.com",
+      "case_type": "split",
+      "sec_cik": "0000040545",
+      "truth": {
+        "hq_city": [
+          "Evendale",
+          "Cincinnati"
+        ],
+        "hq_state": [
+          "OH",
+          "Ohio"
+        ],
+        "root_domain": [
+          "geaerospace.com"
+        ],
+        "founded_year": [
+          2024,
+          1892
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000040545",
+        "legal_name": "GE Aerospace",
+        "jurisdiction": "US-STATE:NY",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "GE split into three companies in 2024: GE Aerospace kept the GE ticker and CIK (rebrand of General Electric Co); must not bind GE Vernova or GE HealthCare"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000040545",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'GE Aerospace'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'GE Aerospace'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "ge-vernova",
+      "input_name": "GE Vernova",
+      "input_domain": "gevernova.com",
+      "case_type": "split",
+      "sec_cik": "0001996810",
+      "truth": {
+        "hq_city": [
+          "Cambridge"
+        ],
+        "hq_state": [
+          "MA",
+          "Massachusetts"
+        ],
+        "root_domain": [
+          "gevernova.com"
+        ],
+        "founded_year": [
+          2024
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001996810",
+        "legal_name": "GE Vernova Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "GE spin-off; the historical GE registrant (now GE Aerospace) is the wrong entity"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001996810",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'GE Vernova'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'GE Vernova'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "ge-healthcare",
+      "input_name": "GE HealthCare",
+      "input_domain": "gehealthcare.com",
+      "case_type": "split",
+      "sec_cik": "0001932393",
+      "truth": {
+        "hq_city": [
+          "Chicago"
+        ],
+        "hq_state": [
+          "IL",
+          "Illinois"
+        ],
+        "root_domain": [
+          "gehealthcare.com"
+        ],
+        "founded_year": [
+          2023,
+          2024
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001932393",
+        "legal_name": "GE HealthCare Technologies Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "GE spin-off; neither GE Aerospace nor GE Vernova is the right entity"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001932393",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'GE HealthCare'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'GE HealthCare'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "meta",
+      "input_name": "Meta",
+      "input_domain": "meta.com",
+      "case_type": "rebrand",
+      "sec_cik": "0001326801",
+      "truth": {
+        "hq_city": [
+          "Menlo Park"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "meta.com"
+        ],
+        "founded_year": [
+          2004
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001326801",
+        "wikidata_qid": "Q380",
+        "legal_name": "Meta Platforms, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "rebranded from Facebook, Inc. in 2021; meta.com previously belonged to Meta Financial Group (now Pathward) - a dated snapshot would collide"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001326801",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "Q380",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Meta Platforms'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "alphabet",
+      "input_name": "Alphabet",
+      "input_domain": "abc.xyz",
+      "case_type": "rebrand",
+      "sec_cik": "0001652044",
+      "truth": {
+        "hq_city": [
+          "Mountain View"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "abc.xyz"
+        ],
+        "founded_year": [
+          2015
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001652044",
+        "wikidata_qid": "Q20800404",
+        "legal_name": "Alphabet Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "Google restructured under Alphabet in 2015; the domain is the unusual abc.xyz"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001652044",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "Q20800404",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Alphabet'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "block",
+      "input_name": "Block",
+      "input_domain": "block.xyz",
+      "case_type": "rebrand",
+      "sec_cik": "0001512673",
+      "truth": {
+        "hq_city": [
+          "Oakland",
+          "San Francisco"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "block.xyz"
+        ],
+        "founded_year": [
+          2009
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001512673",
+        "legal_name": "Block, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "renamed from Square, Inc. in 2021; 'Block' is also generic - must not bind a random 'Block' entity"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001512673",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Block, Inc.'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Block'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "twitter-x",
+      "input_name": "Twitter",
+      "input_domain": "x.com",
+      "case_type": "rebrand",
+      "sec_cik": "0001418091",
+      "truth": {
+        "hq_city": [
+          "Bastrop",
+          "San Francisco"
+        ],
+        "hq_state": [
+          "TX",
+          "CA",
+          "Texas",
+          "California"
+        ],
+        "root_domain": [
+          "x.com",
+          "twitter.com"
+        ],
+        "founded_year": [
+          2006,
+          2023
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001418091",
+        "legal_name": "X Corp.",
+        "legal_name_note": "registrant renamed from Twitter, Inc. after the 2023 merger",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "registrant renamed X Corp; x.com previously belonged to PayPal/eBay - classic domain collision across time"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001418091",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'X Corp' / 'Twitter'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Twitter' / 'X Corp'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "pathward",
+      "input_name": "Pathward",
+      "input_domain": "pathward.com",
+      "case_type": "rebrand",
+      "sec_cik": "0000907471",
+      "truth": {
+        "hq_city": [
+          "Sioux Falls"
+        ],
+        "hq_state": [
+          "SD",
+          "South Dakota"
+        ],
+        "root_domain": [
+          "pathward.com"
+        ],
+        "founded_year": [
+          1954,
+          1957
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000907471",
+        "legal_name": "Pathward Financial, Inc.",
+        "jurisdiction": "US-STATE:SD",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "renamed from Meta Financial Group in 2022; its former name/domain space (meta.com, META ticker) now belongs to Meta Platforms - cross-collision"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000907471",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Pathward Financial'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Pathward'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "booking",
+      "input_name": "Booking Holdings",
+      "input_domain": "bookingholdings.com",
+      "case_type": "rebrand",
+      "sec_cik": "0001075531",
+      "truth": {
+        "hq_city": [
+          "Norwalk"
+        ],
+        "hq_state": [
+          "CT",
+          "Connecticut"
+        ],
+        "root_domain": [
+          "bookingholdings.com"
+        ],
+        "founded_year": [
+          1997,
+          1998
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001075531",
+        "legal_name": "Booking Holdings Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "renamed from The Priceline Group in 2018; booking.com is a subsidiary brand site"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001075531",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Booking Holdings'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Booking Holdings'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "ww-international",
+      "input_name": "WW International",
+      "input_domain": "weightwatchers.com",
+      "case_type": "rebrand",
+      "sec_cik": "0000105319",
+      "truth": {
+        "hq_city": [
+          "New York",
+          "New York City"
+        ],
+        "hq_state": [
+          "NY",
+          "New York"
+        ],
+        "root_domain": [
+          "weightwatchers.com",
+          "ww.com"
+        ],
+        "founded_year": [
+          1963
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000105319",
+        "legal_name": "WW International, Inc.",
+        "jurisdiction": "US-STATE:VA",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "renamed from Weight Watchers International in 2018; the operating domain still carries the old brand"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000105319",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'WW International'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'WW International'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "whole-foods",
+      "input_name": "Whole Foods Market",
+      "input_domain": "wholefoodsmarket.com",
+      "case_type": "subsidiary",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "Austin"
+        ],
+        "hq_state": [
+          "TX",
+          "Texas"
+        ],
+        "root_domain": [
+          "wholefoodsmarket.com"
+        ],
+        "founded_year": [
+          1980
+        ]
+      },
+      "entity": {
+        "legal_name": "Whole Foods Market, Inc.",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "Amazon subsidiary since 2017; the old WFMI registrant is delisted - must not return Amazon.com Inc fields"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "ref": "name lookup 'Whole Foods' (no current registrant)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Whole Foods Market'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Whole Foods'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "linkedin",
+      "input_name": "LinkedIn",
+      "input_domain": "linkedin.com",
+      "case_type": "subsidiary",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "Sunnyvale"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "linkedin.com"
+        ],
+        "founded_year": [
+          2003
+        ]
+      },
+      "entity": {
+        "legal_name": "LinkedIn Corporation",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "Microsoft subsidiary since 2016; must not return Microsoft Corp fields"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "ref": "name lookup 'LinkedIn' (delisted 2016)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'LinkedIn'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'LinkedIn'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "github",
+      "input_name": "GitHub",
+      "input_domain": "github.com",
+      "case_type": "subsidiary",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "San Francisco"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "github.com"
+        ],
+        "founded_year": [
+          2008
+        ]
+      },
+      "entity": {
+        "legal_name": "GitHub, Inc.",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "Microsoft subsidiary since 2018; must not return Microsoft fields"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "ref": "name lookup 'GitHub' (private subsidiary)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'GitHub'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'GitHub'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "instagram",
+      "input_name": "Instagram",
+      "input_domain": "instagram.com",
+      "case_type": "subsidiary",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "Menlo Park"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "instagram.com"
+        ],
+        "founded_year": [
+          2010
+        ]
+      },
+      "entity": {
+        "legal_name": "Instagram, LLC",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "Meta product/subsidiary; must not return Meta Platforms fields"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "ref": "name lookup 'Instagram' (no registrant)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Instagram'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Instagram'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "twitch",
+      "input_name": "Twitch",
+      "input_domain": "twitch.tv",
+      "case_type": "subsidiary",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "San Francisco"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "twitch.tv"
+        ],
+        "founded_year": [
+          2011
+        ]
+      },
+      "entity": {
+        "legal_name": "Twitch Interactive, Inc.",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "Amazon subsidiary; must not return Amazon fields"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "ref": "name lookup 'Twitch' (private subsidiary)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Twitch'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Twitch'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "slack",
+      "input_name": "Slack",
+      "input_domain": "slack.com",
+      "case_type": "subsidiary",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "San Francisco"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "slack.com"
+        ],
+        "founded_year": [
+          2013,
+          2009
+        ]
+      },
+      "entity": {
+        "legal_name": "Slack Technologies, LLC",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "Salesforce subsidiary since 2021 (delisted WORK); must not return Salesforce fields"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "ref": "name lookup 'Slack' (delisted)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Slack'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Slack'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "stripe",
+      "input_name": "Stripe",
+      "input_domain": "stripe.com",
+      "case_type": "same_name",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "South San Francisco",
+          "San Francisco"
+        ],
+        "hq_state": [
+          "CA",
+          "California"
+        ],
+        "root_domain": [
+          "stripe.com"
+        ],
+        "founded_year": [
+          2010
+        ]
+      },
+      "entity": {
+        "legal_name": "Stripe, Inc.",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "private company: no SEC registrant; many unrelated 'Stripe' names exist in registries"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "ref": "name lookup 'Stripe' (no registrant)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Stripe'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Stripe'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "snowflake",
+      "input_name": "Snowflake",
+      "input_domain": "snowflake.com",
+      "case_type": "same_name",
+      "sec_cik": "0001640147",
+      "truth": {
+        "hq_city": [
+          "Bozeman"
+        ],
+        "hq_state": [
+          "MT",
+          "Montana"
+        ],
+        "root_domain": [
+          "snowflake.com"
+        ],
+        "founded_year": [
+          2012
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001640147",
+        "legal_name": "Snowflake Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "common word: Wikidata search returns the precipitation kind first; only the cloud-data company owns snowflake.com"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001640147",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Snowflake Inc.'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Snowflake'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "datadog",
+      "input_name": "Datadog",
+      "input_domain": "datadoghq.com",
+      "case_type": "domain_collision",
+      "sec_cik": "0001561550",
+      "truth": {
+        "hq_city": [
+          "New York",
+          "New York City"
+        ],
+        "hq_state": [
+          "NY",
+          "New York"
+        ],
+        "root_domain": [
+          "datadoghq.com"
+        ],
+        "founded_year": [
+          2010
+        ]
+      },
+      "entity": {
+        "sec_cik": "0001561550",
+        "legal_name": "Datadog, Inc.",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "registrant domain is datadoghq.com, not datadog.com (which is a dog site) - a naive domain guess binds the wrong organisation"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0001561550",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Datadog'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Datadog'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "paramount",
+      "input_name": "Paramount",
+      "input_domain": "paramount.com",
+      "case_type": "same_name",
+      "sec_cik": "0000813828",
+      "truth": {
+        "hq_city": [
+          "New York",
+          "Los Angeles",
+          "New York City"
+        ],
+        "hq_state": [
+          "NY",
+          "CA",
+          "New York",
+          "California"
+        ],
+        "root_domain": [
+          "paramount.com"
+        ],
+        "founded_year": [
+          2019,
+          2024
+        ]
+      },
+      "entity": {
+        "sec_cik": "0000813828",
+        "legal_name": "Paramount Global",
+        "jurisdiction": "US-STATE:DE",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "'Paramount' names Paramount Global/Skydance (media), Paramount Pictures (studio sub), Paramount Networks, Paramount Residential etc.; the 2025 Skydance merger also changed the registrant name"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR submissions",
+          "ref": "CIK 0000813828",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Paramount'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Paramount'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    },
+    {
+      "id": "yahoo",
+      "input_name": "Yahoo",
+      "input_domain": "yahoo.com",
+      "case_type": "rebrand",
+      "sec_cik": null,
+      "truth": {
+        "hq_city": [
+          "Sunnyvale",
+          "New York"
+        ],
+        "hq_state": [
+          "CA",
+          "NY",
+          "California",
+          "New York"
+        ],
+        "root_domain": [
+          "yahoo.com"
+        ],
+        "founded_year": [
+          1994,
+          1995
+        ]
+      },
+      "entity": {
+        "legal_name": "Yahoo Inc.",
+        "hq_country": "US"
+      },
+      "wrong_company": {
+        "desc": "former registrant delisted (Verizon 2017, now Apollo-owned Yahoo! Inc.); old EDGAR record is the wrong-answer trap"
+      },
+      "sources": [
+        {
+          "name": "SEC EDGAR",
+          "ref": "name lookup 'Yahoo' (delisted)",
+          "licence": "US government public data (sec.gov terms)"
+        },
+        {
+          "name": "Wikidata",
+          "ref": "entity lookup 'Yahoo'",
+          "licence": "CC0 1.0"
+        },
+        {
+          "name": "GLEIF",
+          "ref": "entity names lookup 'Yahoo'",
+          "licence": "GLEIF public data (api.gleif.org terms)"
+        }
+      ]
+    }
+  ]
+}
