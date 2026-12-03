@@ -1,10 +1,10 @@
 """Loader + schema checks for the public-source company eval set.
 
 The eval set is a hand-curated JSON document of public companies and known
-wrong-company traps (same or similar names, subsidiaries, rebrands, splits, domain
-collisions). Every row must carry its source list with a licence per source, a truth
-block of acceptable values, and optional entity assertions used for wrong-company
-checks. Stdlib only.
+wrong-company traps (same or similar names, subsidiaries, rebrands, splits,
+mergers, abbreviations, domain collisions). Every row must carry its source list
+with a licence per source, a truth block of acceptable values, and optional
+entity assertions used for wrong-company checks. Stdlib only.
 """
 
 from __future__ import annotations
@@ -13,7 +13,8 @@ import json
 from pathlib import Path
 
 REQUIRED_ROW_KEYS = {"id", "input_name", "input_domain", "case_type", "truth", "sources"}
-CASE_TYPES = {"clean", "same_name", "subsidiary", "rebrand", "split", "domain_collision"}
+CASE_TYPES = {"clean", "same_name", "subsidiary", "rebrand", "split",
+              "domain_collision", "merged", "abbreviation"}
 TRUTH_FIELDS = {"hq_city", "hq_state", "root_domain", "founded_year"}
 ENTITY_KEYS = {"sec_cik", "gleif_lei", "wikidata_qid", "legal_name",
                "jurisdiction", "hq_country", "legal_name_note"}

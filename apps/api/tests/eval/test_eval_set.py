@@ -8,6 +8,7 @@ import pytest
 from relayiq.benchmark.public_eval_data import EvalSetError, load_eval_set, validate_row
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "company_eval_set.json"
+HELDOUT = Path(__file__).resolve().parents[2] / "data" / "heldout_eval_set.json"
 
 
 def _base_row(**kw):
@@ -71,3 +72,26 @@ def test_duplicate_ids_rejected(tmp_path):
     p.write_text(json.dumps(doc))
     with pytest.raises(EvalSetError):
         load_eval_set(p)
+
+
+def test_merged_and_abbreviation_case_types_accepted():
+    validate_row(_base_row(case_type="merged"), 0)
+    validate_row(_base_row(case_type="abbreviation"), 0)
+
+
+def test_heldout_eval_set_is_valid_and_hard():
+    doc = load_eval_set(HELDOUT)
+    assert len(doc["rows"]) >= 50
+    flagged = [r for r in doc["rows"] if r.get("wrong_company")]
+    assert len(flagged) / len(doc["rows"]) >= 0.5, \
+        "the held-out set must keep the wrong-company slice large"
+
+
+def test_heldout_set_disjoint_from_first_set():
+    first = load_eval_set(DATA)
+    held = load_eval_set(HELDOUT)
+    first_names = {r["input_name"].casefold() for r in first["rows"]}
+    first_domains = {r["input_domain"].casefold() for r in first["rows"]}
+    for r in held["rows"]:
+        assert r["input_name"].casefold() not in first_names, r["id"]
+        assert r["input_domain"].casefold() not in first_domains, r["id"]
