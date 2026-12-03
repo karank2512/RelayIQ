@@ -1,0 +1,4191 @@
+{
+ "version": "1.0",
+ "compiled_date": "2026-12-03",
+ "compiled_by": "lane relayiq-heldout-20261203",
+ "held_out_from": "data/company_eval_set.json (58 rows) - every input_name/input_domain here is disjoint; no row was used for tuning",
+ "description": "Harder held-out company-identity eval set built from free public sources only (SEC EDGAR, GLEIF, Wikidata). No customer data. Heavier on cross-country same-name pairs, subsidiaries of listed parents, post-merger/delisted registrants, renames, abbreviations and stale/missing domains. 'truth' values are the reviewed public-record answers; 'case_type' marks why a row is hard: clean | same_name | subsidiary | rebrand | split | domain_collision | merged | abbreviation. 'entity' asserts which record the row means (when confident); a bound record with a different asserted id is a wrong-company result.",
+ "fields_evaluated": [
+  "hq_city",
+  "hq_state",
+  "root_domain",
+  "founded_year"
+ ],
+ "rows": [
+  {
+   "id": "boeing",
+   "input_name": "Boeing",
+   "input_domain": "boeing.com",
+   "case_type": "clean",
+   "sec_cik": "0000012927",
+   "truth": {
+    "hq_city": [
+     "Arlington"
+    ],
+    "hq_state": [
+     "VA",
+     "Virginia"
+    ],
+    "root_domain": [
+     "boeing.com"
+    ],
+    "founded_year": [
+     1916
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000012927",
+    "wikidata_qid": "Q212431",
+    "legal_name": "The Boeing Company",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000012927",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Boeing'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Boeing'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "pepsico",
+   "input_name": "PepsiCo",
+   "input_domain": "pepsico.com",
+   "case_type": "clean",
+   "sec_cik": "0000077476",
+   "truth": {
+    "hq_city": [
+     "Purchase",
+     "Harrison"
+    ],
+    "hq_state": [
+     "NY",
+     "New York"
+    ],
+    "root_domain": [
+     "pepsico.com"
+    ],
+    "founded_year": [
+     1965
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000077476",
+    "wikidata_qid": "Q163116",
+    "legal_name": "PepsiCo, Inc.",
+    "jurisdiction": "US-STATE:NC",
+    "hq_country": "US"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000077476",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'PepsiCo'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'PepsiCo'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "ibm",
+   "input_name": "IBM",
+   "input_domain": "ibm.com",
+   "case_type": "clean",
+   "sec_cik": "0000051143",
+   "truth": {
+    "hq_city": [
+     "Armonk"
+    ],
+    "hq_state": [
+     "NY",
+     "New York"
+    ],
+    "root_domain": [
+     "ibm.com"
+    ],
+    "founded_year": [
+     1911
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000051143",
+    "wikidata_qid": "Q37156",
+    "legal_name": "International Business Machines Corporation",
+    "jurisdiction": "US-STATE:NY",
+    "hq_country": "US"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000051143",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'IBM'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'IBM'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "visa",
+   "input_name": "Visa",
+   "input_domain": "visa.com",
+   "case_type": "clean",
+   "sec_cik": "0001403161",
+   "truth": {
+    "hq_city": [
+     "San Francisco"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "visa.com"
+    ],
+    "founded_year": [
+     1958,
+     1970
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001403161",
+    "wikidata_qid": "Q328756",
+    "legal_name": "Visa Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001403161",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Visa'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Visa'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "exxonmobil",
+   "input_name": "ExxonMobil",
+   "input_domain": "exxonmobil.com",
+   "case_type": "clean",
+   "sec_cik": "0002115436",
+   "truth": {
+    "hq_city": [
+     "Spring",
+     "Irving",
+     "Houston"
+    ],
+    "hq_state": [
+     "TX",
+     "Texas"
+    ],
+    "root_domain": [
+     "exxonmobil.com"
+    ],
+    "founded_year": [
+     1999,
+     1870
+    ]
+   },
+   "entity": {
+    "sec_cik": "0002115436",
+    "wikidata_qid": "Q156238",
+    "legal_name": "ExxonMobil Holdings Corp",
+    "jurisdiction": "US-STATE:TX",
+    "hq_country": "US",
+    "legal_name_note": "reincorporated NJ->TX 2025 under new registrant 2115436 (XOM); old registrant 34088 'EXXON MOBIL CORP' still resolves but is dormant - stale-record trap"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0002115436",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'ExxonMobil'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'ExxonMobil'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "mcdonalds",
+   "input_name": "McDonald's",
+   "input_domain": "mcdonalds.com",
+   "case_type": "clean",
+   "sec_cik": "0000063908",
+   "truth": {
+    "hq_city": [
+     "Chicago"
+    ],
+    "hq_state": [
+     "IL",
+     "Illinois"
+    ],
+    "root_domain": [
+     "mcdonalds.com"
+    ],
+    "founded_year": [
+     1955,
+     1940
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000063908",
+    "wikidata_qid": "Q38076",
+    "legal_name": "McDonald's Corporation",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000063908",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'McDonald's'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'McDonald's'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "tsmc",
+   "input_name": "TSMC",
+   "input_domain": "tsmc.com",
+   "case_type": "clean",
+   "sec_cik": "0001046179",
+   "truth": {
+    "hq_city": [
+     "Hsinchu"
+    ],
+    "hq_state": [
+     "Hsinchu",
+     "Taiwan"
+    ],
+    "root_domain": [
+     "tsmc.com"
+    ],
+    "founded_year": [
+     1987
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001046179",
+    "wikidata_qid": "Q739923",
+    "legal_name": "Taiwan Semiconductor Manufacturing Company Limited",
+    "jurisdiction": "ISO:TW",
+    "hq_country": "TW"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001046179",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'TSMC'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'TSMC'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "sanofi",
+   "input_name": "Sanofi",
+   "input_domain": "sanofi.com",
+   "case_type": "clean",
+   "sec_cik": "0001121404",
+   "truth": {
+    "hq_city": [
+     "Paris"
+    ],
+    "hq_state": [
+     "Ile-de-France",
+     "Île-de-France",
+     "Paris"
+    ],
+    "root_domain": [
+     "sanofi.com"
+    ],
+    "founded_year": [
+     1973,
+     2004
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001121404",
+    "wikidata_qid": "Q579205",
+    "legal_name": "Sanofi",
+    "jurisdiction": "ISO:FR",
+    "hq_country": "FR"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001121404",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Sanofi'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Sanofi'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "diageo",
+   "input_name": "Diageo",
+   "input_domain": "diageo.com",
+   "case_type": "clean",
+   "sec_cik": "0000835403",
+   "truth": {
+    "hq_city": [
+     "London"
+    ],
+    "hq_state": [
+     "England"
+    ],
+    "root_domain": [
+     "diageo.com"
+    ],
+    "founded_year": [
+     1997
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000835403",
+    "wikidata_qid": "Q666803",
+    "legal_name": "Diageo plc",
+    "jurisdiction": "ISO:GB",
+    "hq_country": "GB"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000835403",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Diageo'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Diageo'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "america-movil",
+   "input_name": "América Móvil",
+   "input_domain": "americamovil.com",
+   "case_type": "clean",
+   "sec_cik": "0001129137",
+   "truth": {
+    "hq_city": [
+     "Mexico City"
+    ],
+    "hq_state": [
+     "Mexico City",
+     "Distrito Federal",
+     "CDMX"
+    ],
+    "root_domain": [
+     "americamovil.com"
+    ],
+    "founded_year": [
+     2000
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001129137",
+    "wikidata_qid": "Q465084",
+    "legal_name": "América Móvil, S.A.B. de C.V.",
+    "jurisdiction": "ISO:MX",
+    "hq_country": "MX"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001129137",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'América Móvil'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'América Móvil'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "nestle",
+   "input_name": "Nestlé",
+   "input_domain": "nestle.com",
+   "case_type": "clean",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Vevey"
+    ],
+    "hq_state": [
+     "Vaud"
+    ],
+    "root_domain": [
+     "nestle.com"
+    ],
+    "founded_year": [
+     1866
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q160746",
+    "legal_name": "Nestlé S.A.",
+    "jurisdiction": "ISO:CH",
+    "hq_country": "CH"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Nestlé' (no EDGAR registrant; OTC ADR only)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Nestlé'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Nestlé'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "tesco",
+   "input_name": "Tesco",
+   "input_domain": "tesco.com",
+   "case_type": "clean",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Welwyn Garden City",
+     "Welwyn"
+    ],
+    "hq_state": [
+     "England",
+     "Hertfordshire"
+    ],
+    "root_domain": [
+     "tesco.com"
+    ],
+    "founded_year": [
+     1919
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q487494",
+    "legal_name": "Tesco plc",
+    "jurisdiction": "ISO:GB",
+    "hq_country": "GB"
+   },
+   "wrong_company": null,
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Tesco' (no EDGAR registrant; OTC ADR only)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Tesco'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Tesco'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "merck-us",
+   "input_name": "Merck",
+   "input_domain": "merck.com",
+   "case_type": "same_name",
+   "sec_cik": "0000310158",
+   "truth": {
+    "hq_city": [
+     "Rahway"
+    ],
+    "hq_state": [
+     "NJ",
+     "New Jersey"
+    ],
+    "root_domain": [
+     "merck.com"
+    ],
+    "founded_year": [
+     1891
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000310158",
+    "wikidata_qid": "Q126973",
+    "legal_name": "Merck & Co., Inc.",
+    "jurisdiction": "US-STATE:NJ",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "two independent Mercks: Merck & Co. (US, merck.com) and Merck KGaA (DE, emdgroup.com); a name lookup must not cross them"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000310158",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Merck'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Merck'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "merck-kgaa",
+   "input_name": "Merck KGaA",
+   "input_domain": "emdgroup.com",
+   "case_type": "same_name",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Darmstadt"
+    ],
+    "hq_state": [
+     "Hesse",
+     "Hessen"
+    ],
+    "root_domain": [
+     "emdgroup.com",
+     "merckgroup.com"
+    ],
+    "founded_year": [
+     1668
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q150441",
+    "legal_name": "Merck KGaA",
+    "jurisdiction": "ISO:DE",
+    "hq_country": "DE"
+   },
+   "wrong_company": {
+    "desc": "German Merck (EMD Group / emdgroup.com) vs US Merck & Co. (merck.com) - different companies in different countries"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Merck KGaA' (no EDGAR registrant)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Merck KGaA'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Merck KGaA'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "prudential-fin",
+   "input_name": "Prudential",
+   "input_domain": "prudential.com",
+   "case_type": "same_name",
+   "sec_cik": "0001137774",
+   "truth": {
+    "hq_city": [
+     "Newark"
+    ],
+    "hq_state": [
+     "NJ",
+     "New Jersey"
+    ],
+    "root_domain": [
+     "prudential.com"
+    ],
+    "founded_year": [
+     1875
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001137774",
+    "wikidata_qid": "Q607187",
+    "legal_name": "Prudential Financial, Inc.",
+    "jurisdiction": "US-STATE:NJ",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Prudential Financial (US) and Prudential plc (UK) are unrelated companies sharing the name; prudential.com is the US insurer"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001137774",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Prudential'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Prudential'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "prudential-plc",
+   "input_name": "Prudential plc",
+   "input_domain": "prudentialplc.com",
+   "case_type": "same_name",
+   "sec_cik": "0001116578",
+   "truth": {
+    "hq_city": [
+     "London"
+    ],
+    "hq_state": [
+     "England"
+    ],
+    "root_domain": [
+     "prudentialplc.com"
+    ],
+    "founded_year": [
+     1848
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001116578",
+    "wikidata_qid": "Q1435127",
+    "legal_name": "Prudential plc",
+    "jurisdiction": "ISO:GB",
+    "hq_country": "GB"
+   },
+   "wrong_company": {
+    "desc": "UK Prudential plc (Asia/Africa insurer) vs US Prudential Financial - unrelated companies"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001116578",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Prudential plc'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Prudential plc'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "volvo",
+   "input_name": "Volvo",
+   "input_domain": "volvo.com",
+   "case_type": "same_name",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Gothenburg",
+     "Göteborg"
+    ],
+    "hq_state": [
+     "Västra Götaland",
+     "Sweden"
+    ],
+    "root_domain": [
+     "volvo.com",
+     "volvogroup.com"
+    ],
+    "founded_year": [
+     1927
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q164552",
+    "legal_name": "AB Volvo",
+    "jurisdiction": "ISO:SE",
+    "hq_country": "SE"
+   },
+   "wrong_company": {
+    "desc": "AB Volvo (trucks/industrial, volvo.com) vs Volvo Cars (Geely-owned, volvocars.com) - split apart in 1999, different companies"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Volvo' (no EDGAR registrant; OTC only)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Volvo'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Volvo'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "rolls-royce",
+   "input_name": "Rolls-Royce",
+   "input_domain": "rolls-royce.com",
+   "case_type": "same_name",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "London",
+     "Derby"
+    ],
+    "hq_state": [
+     "England"
+    ],
+    "root_domain": [
+     "rolls-royce.com"
+    ],
+    "founded_year": [
+     1906,
+     1971
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q234539",
+    "legal_name": "Rolls-Royce Holdings plc",
+    "jurisdiction": "ISO:GB",
+    "hq_country": "GB"
+   },
+   "wrong_company": {
+    "desc": "Rolls-Royce Holdings (aerospace) vs Rolls-Royce Motor Cars (BMW subsidiary) - the name is licensed, the companies are unrelated"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Rolls-Royce' (no EDGAR registrant; OTC ADR only)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Rolls-Royce'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Rolls-Royce'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "pandora",
+   "input_name": "Pandora",
+   "input_domain": "pandora.net",
+   "case_type": "same_name",
+   "sec_cik": "0001505880",
+   "truth": {
+    "hq_city": [
+     "Copenhagen"
+    ],
+    "hq_state": [
+     "Capital Region",
+     "Capital Region of Denmark",
+     "Hovedstaden",
+     "Denmark"
+    ],
+    "root_domain": [
+     "pandora.net",
+     "pandoragroup.com"
+    ],
+    "founded_year": [
+     1982
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001505880",
+    "wikidata_qid": "Q827758",
+    "legal_name": "Pandora A/S",
+    "jurisdiction": "ISO:DK",
+    "hq_country": "DK"
+   },
+   "wrong_company": {
+    "desc": "Pandora A/S (DK jewelry, pandora.net) vs Pandora Media (US music, pandora.com, SiriusXM) - same name, different countries and industries"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001505880",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Pandora'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Pandora'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "compass",
+   "input_name": "Compass",
+   "input_domain": "compass.com",
+   "case_type": "same_name",
+   "sec_cik": "0001563190",
+   "truth": {
+    "hq_city": [
+     "New York",
+     "New York City"
+    ],
+    "hq_state": [
+     "NY",
+     "New York"
+    ],
+    "root_domain": [
+     "compass.com"
+    ],
+    "founded_year": [
+     2012
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001563190",
+    "wikidata_qid": "Q28034610",
+    "legal_name": "Compass, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Compass Inc (US real-estate brokerage) vs Compass Group plc (UK catering) - same name, different countries"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001563190",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Compass'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Compass'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "planet",
+   "input_name": "Planet",
+   "input_domain": "planet.com",
+   "case_type": "same_name",
+   "sec_cik": "0001836833",
+   "truth": {
+    "hq_city": [
+     "San Francisco"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "planet.com"
+    ],
+    "founded_year": [
+     2010
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001836833",
+    "wikidata_qid": "Q23010556",
+    "legal_name": "Planet Labs PBC",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Planet Labs (satellite imaging, planet.com) vs Planet Fitness (gyms, planetfitness.com) - 'Planet' alone is ambiguous"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001836833",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Planet'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Planet'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "snap",
+   "input_name": "Snap",
+   "input_domain": "snap.com",
+   "case_type": "same_name",
+   "sec_cik": "0001564408",
+   "truth": {
+    "hq_city": [
+     "Santa Monica"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "snap.com"
+    ],
+    "founded_year": [
+     2011
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001564408",
+    "wikidata_qid": "Q22907179",
+    "legal_name": "Snap Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Snap Inc (Snapchat) vs Snap-on Incorporated (SNA, tools) - same normalized name, unrelated companies; 'snap' is also a generic word"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001564408",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Snap'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Snap'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "amc",
+   "input_name": "AMC",
+   "input_domain": "amctheatres.com",
+   "case_type": "same_name",
+   "sec_cik": "0001411579",
+   "truth": {
+    "hq_city": [
+     "Leawood"
+    ],
+    "hq_state": [
+     "KS",
+     "Kansas"
+    ],
+    "root_domain": [
+     "amctheatres.com"
+    ],
+    "founded_year": [
+     1920,
+     1968
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001411579",
+    "wikidata_qid": "Q4656935",
+    "legal_name": "AMC Entertainment Holdings, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "AMC Entertainment (movie theatres) vs AMC Networks (cable TV) - completely different listed companies sharing the AMC name"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001411579",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'AMC'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'AMC'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "apollo",
+   "input_name": "Apollo",
+   "input_domain": "apollo.com",
+   "case_type": "same_name",
+   "sec_cik": "0001858681",
+   "truth": {
+    "hq_city": [
+     "New York",
+     "New York City"
+    ],
+    "hq_state": [
+     "NY",
+     "New York"
+    ],
+    "root_domain": [
+     "apollo.com"
+    ],
+    "founded_year": [
+     1990
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001858681",
+    "wikidata_qid": "Q4780718",
+    "legal_name": "Apollo Global Management, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Apollo Global Management (asset manager) vs Apollo Hospitals (India), Apollo.io (private), Apollo Tyres - 'Apollo' names many companies"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001858681",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Apollo'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Apollo'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "vertex",
+   "input_name": "Vertex",
+   "input_domain": "vertex.com",
+   "case_type": "same_name",
+   "sec_cik": "0001806837",
+   "truth": {
+    "hq_city": [
+     "King of Prussia"
+    ],
+    "hq_state": [
+     "PA",
+     "Pennsylvania"
+    ],
+    "root_domain": [
+     "vertex.com",
+     "vertexinc.com"
+    ],
+    "founded_year": [
+     1978
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001806837",
+    "legal_name": "Vertex, Inc.",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "vertex.com is Vertex, Inc. (VERX, tax software, PA) - NOT Vertex Pharmaceuticals (VRTX, vrtx.com); a name-first lookup lands on the pharma by mistake"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001806837",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Vertex'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Vertex'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "constellation-brands",
+   "input_name": "Constellation Brands",
+   "input_domain": "cbrands.com",
+   "case_type": "same_name",
+   "sec_cik": "0000016918",
+   "truth": {
+    "hq_city": [
+     "Victor",
+     "Fairport",
+     "Rochester"
+    ],
+    "hq_state": [
+     "NY",
+     "New York"
+    ],
+    "root_domain": [
+     "cbrands.com"
+    ],
+    "founded_year": [
+     1945
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000016918",
+    "wikidata_qid": "Q5164340",
+    "legal_name": "Constellation Brands, Inc.",
+    "jurisdiction": "US-STATE:NY",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Constellation Brands (STZ, alcohol) vs Constellation Energy (CEG, power) vs Constellation Software (CA) - three different listed companies"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000016918",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Constellation Brands'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Constellation Brands'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "constellation-energy",
+   "input_name": "Constellation",
+   "input_domain": "constellationenergy.com",
+   "case_type": "same_name",
+   "sec_cik": "0001868275",
+   "truth": {
+    "hq_city": [
+     "Baltimore"
+    ],
+    "hq_state": [
+     "MD",
+     "Maryland"
+    ],
+    "root_domain": [
+     "constellationenergy.com"
+    ],
+    "founded_year": [
+     2022,
+     1816
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001868275",
+    "wikidata_qid": "Q110861459",
+    "legal_name": "Constellation Energy Corporation",
+    "jurisdiction": "US-STATE:PA",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Constellation Energy (spun from Exelon 2022) vs Constellation Brands (STZ) - 'Constellation' alone is ambiguous; the Baltimore utility name predates the spin"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001868275",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Constellation'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Constellation'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "siemens",
+   "input_name": "Siemens",
+   "input_domain": "siemens.com",
+   "case_type": "same_name",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Munich"
+    ],
+    "hq_state": [
+     "Bavaria",
+     "Bayern"
+    ],
+    "root_domain": [
+     "siemens.com"
+    ],
+    "founded_year": [
+     1847
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q68326",
+    "legal_name": "Siemens Aktiengesellschaft",
+    "jurisdiction": "ISO:DE",
+    "hq_country": "DE"
+   },
+   "wrong_company": {
+    "desc": "Siemens AG vs Siemens Healthineers (listed subsidiary) vs Siemens Energy (listed, spun 2020) - 'Siemens' names at least three listed entities"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Siemens' (no EDGAR registrant for Siemens AG; Healthineers 1738519 + Energy 1830056 file separately as OTC ADRs)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Siemens'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Siemens'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "fox",
+   "input_name": "Fox",
+   "input_domain": "fox.com",
+   "case_type": "same_name",
+   "sec_cik": "0001754301",
+   "truth": {
+    "hq_city": [
+     "New York",
+     "New York City"
+    ],
+    "hq_state": [
+     "NY",
+     "New York"
+    ],
+    "root_domain": [
+     "fox.com",
+     "foxcorporation.com"
+    ],
+    "founded_year": [
+     2019,
+     1986
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001754301",
+    "wikidata_qid": "Q64539559",
+    "legal_name": "Fox Corporation",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Fox Corporation (Murdoch remnant post-Disney sale) vs Foxconn (Hon Hai, Taiwan) vs 20th Century Fox (Disney subsidiary) - 'Fox' alone is ambiguous"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001754301",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Fox'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Fox'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "zoominfo",
+   "input_name": "ZoomInfo",
+   "input_domain": "zoominfo.com",
+   "case_type": "same_name",
+   "sec_cik": "0001794515",
+   "truth": {
+    "hq_city": [
+     "Vancouver"
+    ],
+    "hq_state": [
+     "WA",
+     "Washington"
+    ],
+    "root_domain": [
+     "zoominfo.com"
+    ],
+    "founded_year": [
+     2007,
+     2019
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001794515",
+    "wikidata_qid": "Q96100384",
+    "legal_name": "ZoomInfo Technologies Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "ZoomInfo Technologies (GTM data) vs Zoom Communications (video) - near-name, different companies; the 'Zoom' prefix confuses both directions"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001794515",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'ZoomInfo'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'ZoomInfo'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "zoom",
+   "input_name": "Zoom",
+   "input_domain": "zoom.us",
+   "case_type": "rebrand",
+   "sec_cik": "0001585521",
+   "truth": {
+    "hq_city": [
+     "San Jose"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "zoom.us"
+    ],
+    "founded_year": [
+     2011
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001585521",
+    "wikidata_qid": "Q64316751",
+    "legal_name": "Zoom Communications, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "renamed from Zoom Video Communications (Nov 2024); ZoomInfo is a different company and zoom.com has had other owners - name and domain both shift"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001585521",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Zoom'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Zoom'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "samsung",
+   "input_name": "Samsung",
+   "input_domain": "samsung.com",
+   "case_type": "same_name",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Suwon",
+     "Seoul"
+    ],
+    "hq_state": [
+     "Gyeonggi",
+     "Gyeonggi-do",
+     "Gyeonggi Province",
+     "Seoul"
+    ],
+    "root_domain": [
+     "samsung.com"
+    ],
+    "founded_year": [
+     1969
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q207342",
+    "legal_name": "Samsung Electronics Co., Ltd.",
+    "jurisdiction": "ISO:KR",
+    "hq_country": "KR"
+   },
+   "wrong_company": {
+    "desc": "Samsung Electronics (samsung.com) vs Samsung C&T, Samsung SDI, Samsung Life, Samsung Biologics - 'Samsung' names a dozen listed chaebol entities"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Samsung' (no EDGAR registrant; Korea-listed, GDR London)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Samsung'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Samsung'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "delta-electronics",
+   "input_name": "Delta Electronics",
+   "input_domain": "deltaww.com",
+   "case_type": "same_name",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Taipei",
+     "Neihu"
+    ],
+    "hq_state": [
+     "Taipei",
+     "Taiwan"
+    ],
+    "root_domain": [
+     "deltaww.com"
+    ],
+    "founded_year": [
+     1971
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q714031",
+    "legal_name": "Delta Electronics, Inc.",
+    "jurisdiction": "ISO:TW",
+    "hq_country": "TW"
+   },
+   "wrong_company": {
+    "desc": "Delta Electronics (TW power supplies) vs Delta Air Lines (US) vs Delta Faucet (US) - a 'Delta' lookup must not cross continents; mirrors the first set's Delta traps"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Delta Electronics' (no EDGAR registrant)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Delta Electronics'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Delta Electronics'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "norwegian-cruise",
+   "input_name": "Norwegian Cruise",
+   "input_domain": "nclh.com",
+   "case_type": "same_name",
+   "sec_cik": "0001513761",
+   "truth": {
+    "hq_city": [
+     "Miami"
+    ],
+    "hq_state": [
+     "FL",
+     "Florida"
+    ],
+    "root_domain": [
+     "nclh.com",
+     "nclhltd.com"
+    ],
+    "founded_year": [
+     1966
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001513761",
+    "wikidata_qid": "Q1289501",
+    "legal_name": "Norwegian Cruise Line Holdings Ltd.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Norwegian Cruise Line Holdings (US cruises) vs Norwegian Air Shuttle (Norway airline) - 'Norwegian' alone is a different country's company"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001513761",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Norwegian Cruise'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Norwegian Cruise'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "marriott-vacations",
+   "input_name": "Marriott Vacations",
+   "input_domain": "marriottvacationsworldwide.com",
+   "case_type": "same_name",
+   "sec_cik": "0001524358",
+   "truth": {
+    "hq_city": [
+     "Orlando"
+    ],
+    "hq_state": [
+     "FL",
+     "Florida"
+    ],
+    "root_domain": [
+     "marriottvacationsworldwide.com"
+    ],
+    "founded_year": [
+     2011,
+     1984
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001524358",
+    "wikidata_qid": "Q6774193",
+    "legal_name": "Marriott Vacations Worldwide Corporation",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Marriott Vacations Worldwide (VAC, timeshare) vs Marriott International (MAR, hotels) - separately listed companies sharing the Marriott name"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001524358",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Marriott Vacations'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Marriott Vacations'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "reliance-steel",
+   "input_name": "Reliance Steel",
+   "input_domain": "rsac.com",
+   "case_type": "same_name",
+   "sec_cik": "0000861884",
+   "truth": {
+    "hq_city": [
+     "Scottsdale"
+    ],
+    "hq_state": [
+     "AZ",
+     "Arizona"
+    ],
+    "root_domain": [
+     "rsac.com"
+    ],
+    "founded_year": [
+     1939
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000861884",
+    "wikidata_qid": "Q7311031",
+    "legal_name": "Reliance, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "registrant renamed Reliance, Inc. (from Reliance Steel & Aluminum Co) in 2024"
+   },
+   "wrong_company": {
+    "desc": "Reliance, Inc. (US metals) vs Reliance Industries (IN conglomerate) vs Reliance ADA group - 'Reliance' names companies on three continents; rsac.com is the Reliance Steel & Aluminum operating site"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000861884",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Reliance Steel'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Reliance Steel'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "reliance-industries",
+   "input_name": "Reliance",
+   "input_domain": "ril.com",
+   "case_type": "same_name",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Mumbai"
+    ],
+    "hq_state": [
+     "Maharashtra"
+    ],
+    "root_domain": [
+     "ril.com"
+    ],
+    "founded_year": [
+     1966,
+     1973
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q1410524",
+    "legal_name": "Reliance Industries Limited",
+    "jurisdiction": "ISO:IN",
+    "hq_country": "IN"
+   },
+   "wrong_company": {
+    "desc": "Reliance Industries (IN, ril.com) vs Reliance Inc (US metals) vs Reliance Infrastructure/Reliance Power (IN, different Ambani) - 'Reliance' is dangerously ambiguous"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Reliance' (no EDGAR registrant; India-listed, GDR London)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Reliance'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Reliance'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "t-mobile",
+   "input_name": "T-Mobile",
+   "input_domain": "t-mobile.com",
+   "case_type": "subsidiary",
+   "sec_cik": "0001283699",
+   "truth": {
+    "hq_city": [
+     "Bellevue"
+    ],
+    "hq_state": [
+     "WA",
+     "Washington"
+    ],
+    "root_domain": [
+     "t-mobile.com"
+    ],
+    "founded_year": [
+     1994,
+     2013
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001283699",
+    "wikidata_qid": "Q611905",
+    "legal_name": "T-Mobile US, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "T-Mobile US (TMUS) is Deutsche Telekom-controlled; binding to Deutsche Telekom AG would be the wrong entity"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001283699",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'T-Mobile'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'T-Mobile'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "ambev",
+   "input_name": "Ambev",
+   "input_domain": "ambev.com",
+   "case_type": "subsidiary",
+   "sec_cik": "0001565025",
+   "truth": {
+    "hq_city": [
+     "São Paulo",
+     "Sao Paulo"
+    ],
+    "hq_state": [
+     "São Paulo",
+     "Sao Paulo",
+     "SP"
+    ],
+    "root_domain": [
+     "ambev.com",
+     "ambev.com.br"
+    ],
+    "founded_year": [
+     1999,
+     1885
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001565025",
+    "wikidata_qid": "Q470783",
+    "legal_name": "Ambev S.A.",
+    "jurisdiction": "ISO:BR",
+    "hq_country": "BR"
+   },
+   "wrong_company": {
+    "desc": "Ambev S.A. is an AB InBev subsidiary listed separately; binding to AB InBev would be the wrong entity"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001565025",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Ambev'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Ambev'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "coke-consolidated",
+   "input_name": "Coca-Cola Consolidated",
+   "input_domain": "cokeconsolidated.com",
+   "case_type": "subsidiary",
+   "sec_cik": "0000317540",
+   "truth": {
+    "hq_city": [
+     "Charlotte"
+    ],
+    "hq_state": [
+     "NC",
+     "North Carolina"
+    ],
+    "root_domain": [
+     "cokeconsolidated.com"
+    ],
+    "founded_year": [
+     1902
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000317540",
+    "wikidata_qid": "Q5012919",
+    "legal_name": "Coca-Cola Consolidated, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Coca-Cola Consolidated is an INDEPENDENT bottler (COKE), not a Coca-Cola Company subsidiary; binding to KO or another 'Coca-Cola X' bottler (FEMSA, HBC, Europacific) is wrong"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000317540",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Coca-Cola Consolidated'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Coca-Cola Consolidated'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "mobileye",
+   "input_name": "Mobileye",
+   "input_domain": "mobileye.com",
+   "case_type": "subsidiary",
+   "sec_cik": "0001910139",
+   "truth": {
+    "hq_city": [
+     "Jerusalem"
+    ],
+    "hq_state": [
+     "Jerusalem",
+     "Jerusalem District",
+     "Israel"
+    ],
+    "root_domain": [
+     "mobileye.com"
+    ],
+    "founded_year": [
+     1999
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001910139",
+    "wikidata_qid": "Q1939597",
+    "legal_name": "Mobileye Global Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "IL"
+   },
+   "wrong_company": {
+    "desc": "Mobileye Global is a separately listed Intel subsidiary; binding to Intel or to 'Mobileye' the product brand is the wrong entity"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001910139",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Mobileye'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Mobileye'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "arm",
+   "input_name": "Arm",
+   "input_domain": "arm.com",
+   "case_type": "subsidiary",
+   "sec_cik": "0001973239",
+   "truth": {
+    "hq_city": [
+     "Cambridge"
+    ],
+    "hq_state": [
+     "England",
+     "Cambridgeshire"
+    ],
+    "root_domain": [
+     "arm.com"
+    ],
+    "founded_year": [
+     1990
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001973239",
+    "wikidata_qid": "Q619182",
+    "legal_name": "Arm Holdings plc",
+    "jurisdiction": "ISO:GB",
+    "hq_country": "GB"
+   },
+   "wrong_company": {
+    "desc": "Arm Holdings plc is a separately listed SoftBank subsidiary; 'ARM' also names the architecture and unrelated firms"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001973239",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Arm'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Arm'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "maruti",
+   "input_name": "Maruti Suzuki",
+   "input_domain": "marutisuzuki.com",
+   "case_type": "subsidiary",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "New Delhi"
+    ],
+    "hq_state": [
+     "Delhi",
+     "Haryana"
+    ],
+    "root_domain": [
+     "marutisuzuki.com"
+    ],
+    "founded_year": [
+     1981,
+     1982
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q947005",
+    "legal_name": "Maruti Suzuki India Limited",
+    "jurisdiction": "ISO:IN",
+    "hq_country": "IN"
+   },
+   "wrong_company": {
+    "desc": "Maruti Suzuki India is a Suzuki Motor subsidiary listed in India; binding to Suzuki Motor Corp (JP) is the wrong entity"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Maruti Suzuki' (no EDGAR registrant)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Maruti Suzuki'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Maruti Suzuki'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "southern-copper",
+   "input_name": "Southern Copper",
+   "input_domain": "southerncoppercorp.com",
+   "case_type": "subsidiary",
+   "sec_cik": "0001001838",
+   "truth": {
+    "hq_city": [
+     "Phoenix"
+    ],
+    "hq_state": [
+     "AZ",
+     "Arizona"
+    ],
+    "root_domain": [
+     "southerncoppercorp.com"
+    ],
+    "founded_year": [
+     1952,
+     1960
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001001838",
+    "wikidata_qid": "Q7569635",
+    "legal_name": "Southern Copper Corporation",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Southern Copper Corp (SCCO) is a Grupo México subsidiary; binding to the parent or another 'Southern' company is wrong"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001001838",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Southern Copper'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Southern Copper'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "tencent-music",
+   "input_name": "Tencent Music",
+   "input_domain": "tencentmusic.com",
+   "case_type": "subsidiary",
+   "sec_cik": "0001744676",
+   "truth": {
+    "hq_city": [
+     "Shenzhen",
+     "Guangzhou"
+    ],
+    "hq_state": [
+     "Guangdong"
+    ],
+    "root_domain": [
+     "tencentmusic.com"
+    ],
+    "founded_year": [
+     2016,
+     2012
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001744676",
+    "wikidata_qid": "Q60790902",
+    "legal_name": "Tencent Music Entertainment Group",
+    "jurisdiction": "ISO:KY",
+    "hq_country": "CN"
+   },
+   "wrong_company": {
+    "desc": "Tencent Music Entertainment Group is a separately listed Tencent subsidiary; binding to Tencent Holdings is the wrong entity"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001744676",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Tencent Music'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Tencent Music'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "google",
+   "input_name": "Google",
+   "input_domain": "google.com",
+   "case_type": "subsidiary",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Mountain View"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "google.com"
+    ],
+    "founded_year": [
+     1998
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q95",
+    "legal_name": "Google LLC",
+    "hq_country": "US",
+    "legal_name_note": "Google LLC is the operating subsidiary; Alphabet Inc. (CIK 1652044) is the registrant - 'Google' names both"
+   },
+   "wrong_company": {
+    "desc": "Google LLC is an Alphabet subsidiary - 'Google' searches surface the subsidiary (Q95) and Alphabet (Q20800404); binding the parent registrant for the 'Google' account is a different entity"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Google' (Google LLC is not SEC-registered; Alphabet is)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Google'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Google'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "fresenius-medical",
+   "input_name": "Fresenius Medical Care",
+   "input_domain": "freseniusmedicalcare.com",
+   "case_type": "subsidiary",
+   "sec_cik": "0001333141",
+   "truth": {
+    "hq_city": [
+     "Bad Homburg",
+     "Bad Homburg vor der Höhe"
+    ],
+    "hq_state": [
+     "Hesse",
+     "Hessen"
+    ],
+    "root_domain": [
+     "freseniusmedicalcare.com"
+    ],
+    "founded_year": [
+     1996
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001333141",
+    "wikidata_qid": "Q491848",
+    "legal_name": "Fresenius Medical Care AG",
+    "jurisdiction": "ISO:DE",
+    "hq_country": "DE"
+   },
+   "wrong_company": {
+    "desc": "Fresenius Medical Care AG is a separately listed Fresenius SE subsidiary; binding to the parent (FSNUY filer 904868) is the wrong entity"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001333141",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Fresenius Medical Care'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Fresenius Medical Care'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "abbvie",
+   "input_name": "AbbVie",
+   "input_domain": "abbvie.com",
+   "case_type": "split",
+   "sec_cik": "0001551152",
+   "truth": {
+    "hq_city": [
+     "North Chicago"
+    ],
+    "hq_state": [
+     "IL",
+     "Illinois"
+    ],
+    "root_domain": [
+     "abbvie.com"
+    ],
+    "founded_year": [
+     2013,
+     1888
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001551152",
+    "wikidata_qid": "Q287875",
+    "legal_name": "AbbVie Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "AbbVie was spun out of Abbott in 2013 - near-identical names for two different listed companies"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001551152",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'AbbVie'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'AbbVie'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "solstice",
+   "input_name": "Solstice Advanced Materials",
+   "input_domain": "solsticeadvancedmaterials.com",
+   "case_type": "split",
+   "sec_cik": "0002064953",
+   "truth": {
+    "hq_city": [
+     "Morris Plains",
+     "Morristown"
+    ],
+    "hq_state": [
+     "NJ",
+     "New Jersey"
+    ],
+    "root_domain": [
+     "solsticeadvancedmaterials.com"
+    ],
+    "founded_year": [
+     2025
+    ]
+   },
+   "entity": {
+    "sec_cik": "0002064953",
+    "legal_name": "Solstice Advanced Materials Inc.",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "spun from Honeywell in October 2025 - brand-new registrant; a stale snapshot binds the Honeywell parent"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0002064953",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Solstice Advanced Materials'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Solstice Advanced Materials'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "sandisk",
+   "input_name": "Sandisk",
+   "input_domain": "sandisk.com",
+   "case_type": "split",
+   "sec_cik": "0002023554",
+   "truth": {
+    "hq_city": [
+     "Milpitas"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "sandisk.com"
+    ],
+    "founded_year": [
+     2025,
+     1988
+    ]
+   },
+   "entity": {
+    "sec_cik": "0002023554",
+    "wikidata_qid": "Q858439",
+    "legal_name": "Sandisk Corp",
+    "hq_country": "US",
+    "legal_name_note": "new Sandisk Corp spun from Western Digital Feb 2025; the OLD SanDisk Corporation (absorbed 2016) is a different registrant vintage"
+   },
+   "wrong_company": {
+    "desc": "new Sandisk (SNDK, spun from WDC 2025) shares its name with the delisted pre-2016 SanDisk registrant - an old snapshot returns the dead entity"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0002023554",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Sandisk'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Sandisk'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "qnity",
+   "input_name": "Qnity",
+   "input_domain": "qnity.com",
+   "case_type": "split",
+   "sec_cik": "0002058873",
+   "truth": {
+    "hq_city": [
+     "Wilmington"
+    ],
+    "hq_state": [
+     "DE",
+     "Delaware"
+    ],
+    "root_domain": [
+     "qnity.com"
+    ],
+    "founded_year": [
+     2025
+    ]
+   },
+   "entity": {
+    "sec_cik": "0002058873",
+    "legal_name": "Qnity Electronics, Inc.",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "spun from DuPont in November 2025 - brand-new registrant; 'Qnity' did not exist a year ago so any dated lookup binds DuPont"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0002058873",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Qnity'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Qnity'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "yum-china",
+   "input_name": "Yum China",
+   "input_domain": "yumchina.com",
+   "case_type": "split",
+   "sec_cik": "0001673358",
+   "truth": {
+    "hq_city": [
+     "Shanghai"
+    ],
+    "hq_state": [
+     "Shanghai"
+    ],
+    "root_domain": [
+     "yumchina.com"
+    ],
+    "founded_year": [
+     2016,
+     1987
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001673358",
+    "wikidata_qid": "Q24942657",
+    "legal_name": "Yum China Holdings, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "CN"
+   },
+   "wrong_company": {
+    "desc": "Yum China (spun from Yum! Brands 2016) is a separate NYSE-listed company; binding to Yum! Brands is the wrong entity"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001673358",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Yum China'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Yum China'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "kenvue",
+   "input_name": "Kenvue",
+   "input_domain": "kenvue.com",
+   "case_type": "split",
+   "sec_cik": "0001944048",
+   "truth": {
+    "hq_city": [
+     "Summit",
+     "Skillman"
+    ],
+    "hq_state": [
+     "NJ",
+     "New Jersey"
+    ],
+    "root_domain": [
+     "kenvue.com"
+    ],
+    "founded_year": [
+     2023,
+     2022
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001944048",
+    "wikidata_qid": "Q118131433",
+    "legal_name": "Kenvue Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Kenvue (spun from Johnson & Johnson 2023; Kimberly-Clark deal announced Nov 2025) - a dated snapshot binds J&J; the brand is new"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001944048",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Kenvue'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Kenvue'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "ferrari",
+   "input_name": "Ferrari",
+   "input_domain": "ferrari.com",
+   "case_type": "split",
+   "sec_cik": "0001648416",
+   "truth": {
+    "hq_city": [
+     "Maranello"
+    ],
+    "hq_state": [
+     "Modena",
+     "Emilia-Romagna",
+     "MO"
+    ],
+    "root_domain": [
+     "ferrari.com"
+    ],
+    "founded_year": [
+     1939,
+     1947
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001648416",
+    "wikidata_qid": "Q275862",
+    "legal_name": "Ferrari N.V.",
+    "jurisdiction": "ISO:NL",
+    "hq_country": "IT"
+   },
+   "wrong_company": {
+    "desc": "Ferrari N.V. is NL-incorporated (spun from FCA 2016); binding to Fiat/Stellantis or assuming Italian registration is the trap"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001648416",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Ferrari'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Ferrari'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "lionsgate",
+   "input_name": "Lionsgate",
+   "input_domain": "lionsgate.com",
+   "case_type": "split",
+   "sec_cik": "0002052959",
+   "truth": {
+    "hq_city": [
+     "Santa Monica",
+     "Vancouver"
+    ],
+    "hq_state": [
+     "CA",
+     "California",
+     "British Columbia",
+     "BC"
+    ],
+    "root_domain": [
+     "lionsgate.com"
+    ],
+    "founded_year": [
+     1997,
+     2024
+    ]
+   },
+   "entity": {
+    "sec_cik": "0002052959",
+    "wikidata_qid": "Q203067",
+    "legal_name": "Lionsgate Studios Corp",
+    "legal_name_note": "Lions Gate Entertainment split May 2025 into Lionsgate Studios Corp (LION) + Starz Entertainment (STRZ)"
+   },
+   "wrong_company": {
+    "desc": "Lions Gate Entertainment split in 2025: Lionsgate Studios Corp (LION) vs the renamed Starz Entertainment (STRZ) - 'Lionsgate' could bind either the studio or the old parent"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0002052959",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Lionsgate'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Lionsgate'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "wk-kellogg",
+   "input_name": "WK Kellogg",
+   "input_domain": "wkkellogg.com",
+   "case_type": "split",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Battle Creek"
+    ],
+    "hq_state": [
+     "MI",
+     "Michigan"
+    ],
+    "root_domain": [
+     "wkkellogg.com"
+    ],
+    "founded_year": [
+     2023,
+     1906
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q122841319",
+    "legal_name": "WK Kellogg Co",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "spun from Kellogg in Oct 2023; Ferrero closed the acquisition Sep 2025"
+   },
+   "wrong_company": {
+    "desc": "WK Kellogg Co was acquired by Ferrero in 2025; 'Kellogg' splits across Kellanova, WK Kellogg and the foundation"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'WK Kellogg' (KLG registrant Oct 2023; delisted Sep 2025)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'WK Kellogg'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'WK Kellogg'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "rtx",
+   "input_name": "RTX",
+   "input_domain": "rtx.com",
+   "case_type": "rebrand",
+   "sec_cik": "0000101829",
+   "truth": {
+    "hq_city": [
+     "Arlington"
+    ],
+    "hq_state": [
+     "VA",
+     "Virginia"
+    ],
+    "root_domain": [
+     "rtx.com"
+    ],
+    "founded_year": [
+     2022,
+     2020,
+     1934
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000101829",
+    "wikidata_qid": "Q112090732",
+    "legal_name": "RTX Corporation",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "renamed from Raytheon Technologies (UTC+Raytheon merger) July 2023"
+   },
+   "wrong_company": {
+    "desc": "renamed from Raytheon Technologies in 2023 (itself the UTC+Raytheon merger); 'RTX' also collides with NVIDIA product names"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000101829",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'RTX'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'RTX'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "slb",
+   "input_name": "SLB",
+   "input_domain": "slb.com",
+   "case_type": "rebrand",
+   "sec_cik": "0000087347",
+   "truth": {
+    "hq_city": [
+     "Houston"
+    ],
+    "hq_state": [
+     "TX",
+     "Texas"
+    ],
+    "root_domain": [
+     "slb.com"
+    ],
+    "founded_year": [
+     1926
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000087347",
+    "wikidata_qid": "Q157935",
+    "legal_name": "SLB",
+    "jurisdiction": "ISO:CW",
+    "hq_country": "US",
+    "legal_name_note": "registrant EDGAR title 'SLB LIMITED/NV' - Schlumberger Limited (Curacao-incorporated) renamed SLB in Oct 2022"
+   },
+   "wrong_company": {
+    "desc": "Schlumberger rebranded SLB in 2022; 'SLB' also collides with other tickers/entities"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000087347",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'SLB'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'SLB'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "shell",
+   "input_name": "Shell",
+   "input_domain": "shell.com",
+   "case_type": "rebrand",
+   "sec_cik": "0001306965",
+   "truth": {
+    "hq_city": [
+     "London"
+    ],
+    "hq_state": [
+     "England"
+    ],
+    "root_domain": [
+     "shell.com"
+    ],
+    "founded_year": [
+     1907
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001306965",
+    "wikidata_qid": "Q154950",
+    "legal_name": "Shell plc",
+    "jurisdiction": "ISO:GB",
+    "hq_country": "GB"
+   },
+   "wrong_company": {
+    "desc": "renamed from Royal Dutch Shell and moved HQ NL->UK (2022); 'Shell' is a generic word and old records still show the Dutch parent"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001306965",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Shell'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Shell'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "natwest",
+   "input_name": "NatWest",
+   "input_domain": "natwest.com",
+   "case_type": "rebrand",
+   "sec_cik": "0000844150",
+   "truth": {
+    "hq_city": [
+     "Edinburgh"
+    ],
+    "hq_state": [
+     "Scotland"
+    ],
+    "root_domain": [
+     "natwest.com",
+     "natwestgroup.com"
+    ],
+    "founded_year": [
+     1968,
+     1727
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000844150",
+    "wikidata_qid": "Q1567299",
+    "legal_name": "NatWest Group plc",
+    "jurisdiction": "ISO:GB",
+    "hq_country": "GB"
+   },
+   "wrong_company": {
+    "desc": "renamed from Royal Bank of Scotland in 2020; 'NatWest' also names the UK retail-bank subsidiary inside the group"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000844150",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'NatWest'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'NatWest'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "elevance",
+   "input_name": "Elevance",
+   "input_domain": "elevancehealth.com",
+   "case_type": "rebrand",
+   "sec_cik": "0001156039",
+   "truth": {
+    "hq_city": [
+     "Indianapolis"
+    ],
+    "hq_state": [
+     "IN",
+     "Indiana"
+    ],
+    "root_domain": [
+     "elevancehealth.com"
+    ],
+    "founded_year": [
+     2004,
+     1946
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001156039",
+    "wikidata_qid": "Q59096",
+    "legal_name": "Elevance Health, Inc.",
+    "jurisdiction": "US-STATE:IN",
+    "hq_country": "US",
+    "legal_name_note": "renamed from Anthem, Inc. June 2022"
+   },
+   "wrong_company": {
+    "desc": "renamed from Anthem in 2022 - the well-known brand is the old name"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001156039",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Elevance'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Elevance'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "onsemi",
+   "input_name": "onsemi",
+   "input_domain": "onsemi.com",
+   "case_type": "rebrand",
+   "sec_cik": "0001097864",
+   "truth": {
+    "hq_city": [
+     "Scottsdale"
+    ],
+    "hq_state": [
+     "AZ",
+     "Arizona"
+    ],
+    "root_domain": [
+     "onsemi.com"
+    ],
+    "founded_year": [
+     1999,
+     1957
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001097864",
+    "wikidata_qid": "Q329959",
+    "legal_name": "ON Semiconductor Corporation",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "operating brand changed to onsemi in 2021; legal name still ON Semiconductor"
+   },
+   "wrong_company": {
+    "desc": "rebranded to onsemi in 2021; 'ON Semiconductor' vs generic 'semiconductor' names collide in lookups"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001097864",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'onsemi'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'onsemi'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "pdd",
+   "input_name": "PDD",
+   "input_domain": "pddholdings.com",
+   "case_type": "rebrand",
+   "sec_cik": "0001737806",
+   "truth": {
+    "hq_city": [
+     "Dublin"
+    ],
+    "hq_state": [
+     "Dublin",
+     "Leinster",
+     "Ireland"
+    ],
+    "root_domain": [
+     "pddholdings.com"
+    ],
+    "founded_year": [
+     2015
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001737806",
+    "wikidata_qid": "Q116919553",
+    "legal_name": "PDD Holdings Inc.",
+    "jurisdiction": "ISO:KY",
+    "hq_country": "IE",
+    "legal_name_note": "renamed from Pinduoduo Inc. Feb 2023 and re-domiciled Cayman->Ireland"
+   },
+   "wrong_company": {
+    "desc": "renamed from Pinduoduo and moved legal domicile to Ireland; 'PDD' also names the medical term and other entities"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001737806",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'PDD'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'PDD'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "nebius",
+   "input_name": "Nebius",
+   "input_domain": "nebius.com",
+   "case_type": "rebrand",
+   "sec_cik": "0001513845",
+   "truth": {
+    "hq_city": [
+     "Amsterdam"
+    ],
+    "hq_state": [
+     "North Holland",
+     "Noord-Holland",
+     "Amsterdam"
+    ],
+    "root_domain": [
+     "nebius.com"
+    ],
+    "founded_year": [
+     2024,
+     1989
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001513845",
+    "wikidata_qid": "Q130294748",
+    "legal_name": "Nebius Group N.V.",
+    "jurisdiction": "ISO:NL",
+    "hq_country": "NL",
+    "legal_name_note": "renamed from Yandex N.V. in 2024 after the Russian business was sold - the registrant is the old Yandex holding entity"
+   },
+   "wrong_company": {
+    "desc": "Nebius Group N.V. IS the former Yandex N.V. registrant - the name, assets and jurisdiction all changed; yandex.com now belongs to a different company"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001513845",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Nebius'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Nebius'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "ge",
+   "input_name": "GE",
+   "input_domain": "ge.com",
+   "case_type": "rebrand",
+   "sec_cik": "0000040545",
+   "truth": {
+    "hq_city": [
+     "Cincinnati",
+     "Evendale"
+    ],
+    "hq_state": [
+     "OH",
+     "Ohio"
+    ],
+    "root_domain": [
+     "ge.com",
+     "geaerospace.com"
+    ],
+    "founded_year": [
+     1892,
+     2024
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000040545",
+    "wikidata_qid": "Q125408335",
+    "legal_name": "General Electric Company",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "registrant renamed GE Aerospace April 2024 but EDGAR title still reads GENERAL ELECTRIC CO"
+   },
+   "wrong_company": {
+    "desc": "'GE' and ge.com are the legacy name/domain of the company now called GE Aerospace; GE Vernova and GE HealthCare are separate listed companies that also claim the GE name"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000040545",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'GE'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'GE'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "mercedes",
+   "input_name": "Mercedes-Benz",
+   "input_domain": "mercedes-benz.com",
+   "case_type": "rebrand",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Stuttgart"
+    ],
+    "hq_state": [
+     "Baden-Württemberg",
+     "Baden-Wuerttemberg"
+    ],
+    "root_domain": [
+     "mercedes-benz.com",
+     "group.mercedes-benz.com"
+    ],
+    "founded_year": [
+     1926,
+     2019
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q172700",
+    "legal_name": "Mercedes-Benz Group AG",
+    "jurisdiction": "ISO:DE",
+    "hq_country": "DE",
+    "legal_name_note": "renamed from Daimler AG Feb 2022 after spinning Daimler Truck"
+   },
+   "wrong_company": {
+    "desc": "Mercedes-Benz Group was renamed from Daimler AG; 'Daimler' now names the separately listed Daimler Truck - the old name lands on the wrong company"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'Mercedes-Benz' (EDGAR filer 1067318 still titled DAIMLER AG / MBGAF - the registrant name lags the rename: stale-record trap)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Mercedes-Benz'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Mercedes-Benz'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "vmware",
+   "input_name": "VMware",
+   "input_domain": "vmware.com",
+   "case_type": "merged",
+   "sec_cik": "0001124610",
+   "truth": {
+    "hq_city": [
+     "Palo Alto"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "vmware.com"
+    ],
+    "founded_year": [
+     1998
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001124610",
+    "wikidata_qid": "Q1009792",
+    "legal_name": "VMware, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "acquired by Broadcom Nov 2023; registrant delisted and now a subsidiary (VMware LLC)"
+   },
+   "wrong_company": {
+    "desc": "VMware is a Broadcom subsidiary since Nov 2023; the EDGAR registrant is stale and GLEIF now lists VMware LLC under Broadcom"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001124610",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'VMware'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'VMware'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "credit-suisse",
+   "input_name": "Credit Suisse",
+   "input_domain": "credit-suisse.com",
+   "case_type": "merged",
+   "sec_cik": "0001159510",
+   "truth": {
+    "hq_city": [
+     "Zurich"
+    ],
+    "hq_state": [
+     "Zurich",
+     "Canton of Zurich",
+     "ZH"
+    ],
+    "root_domain": [
+     "credit-suisse.com"
+    ],
+    "founded_year": [
+     1856
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001159510",
+    "wikidata_qid": "Q153511",
+    "legal_name": "Credit Suisse AG",
+    "jurisdiction": "ISO:CH",
+    "hq_country": "CH",
+    "legal_name_note": "merged into UBS June 2023; the AG entity still exists as a UBS subsidiary"
+   },
+   "wrong_company": {
+    "desc": "Credit Suisse AG is a UBS subsidiary since June 2023; binding to UBS Group AG for 'Credit Suisse' or to the dead Group AG registrant is wrong"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001159510",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Credit Suisse'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Credit Suisse'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "activision",
+   "input_name": "Activision",
+   "input_domain": "activision.com",
+   "case_type": "merged",
+   "sec_cik": "0000718877",
+   "truth": {
+    "hq_city": [
+     "Santa Monica"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "activision.com"
+    ],
+    "founded_year": [
+     1979,
+     2008
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000718877",
+    "wikidata_qid": "Q273381",
+    "legal_name": "Activision Blizzard, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "acquired by Microsoft Oct 2023; 'Activision' the publisher is now an Xbox subsidiary brand"
+   },
+   "wrong_company": {
+    "desc": "Activision Blizzard was acquired by Microsoft; 'Activision' alone also names the publishing brand vs Blizzard - the registrant is stale"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000718877",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Activision'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Activision'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "us-steel",
+   "input_name": "United States Steel",
+   "input_domain": "uss.com",
+   "case_type": "merged",
+   "sec_cik": "0001163302",
+   "truth": {
+    "hq_city": [
+     "Pittsburgh"
+    ],
+    "hq_state": [
+     "PA",
+     "Pennsylvania"
+    ],
+    "root_domain": [
+     "uss.com"
+    ],
+    "founded_year": [
+     1901
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001163302",
+    "wikidata_qid": "Q794366",
+    "legal_name": "United States Steel Corporation",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "acquired by Nippon Steel June 2025; registrant delisted"
+   },
+   "wrong_company": {
+    "desc": "US Steel was acquired by Nippon Steel in June 2025 - the registrant is stale and 'US Steel' is a generic-sounding name"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001163302",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'United States Steel'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'United States Steel'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "kellanova",
+   "input_name": "Kellanova",
+   "input_domain": "kellanova.com",
+   "case_type": "merged",
+   "sec_cik": "0000055067",
+   "truth": {
+    "hq_city": [
+     "Chicago"
+    ],
+    "hq_state": [
+     "IL",
+     "Illinois"
+    ],
+    "root_domain": [
+     "kellanova.com"
+    ],
+    "founded_year": [
+     2023,
+     1906
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000055067",
+    "wikidata_qid": "Q118745156",
+    "legal_name": "Kellanova",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "Kellogg Company renamed Kellanova in Oct 2023 after the WK Kellogg split; Mars closed the acquisition Aug 2025"
+   },
+   "wrong_company": {
+    "desc": "Kellanova (ex-Kellogg) was acquired by Mars in 2025; 'Kellogg' splits across Kellanova, WK Kellogg (Ferrero) and the foundation"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000055067",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Kellanova'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Kellanova'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "splunk",
+   "input_name": "Splunk",
+   "input_domain": "splunk.com",
+   "case_type": "merged",
+   "sec_cik": "0001353283",
+   "truth": {
+    "hq_city": [
+     "San Francisco"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "splunk.com"
+    ],
+    "founded_year": [
+     2003,
+     2004
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001353283",
+    "wikidata_qid": "Q7579763",
+    "legal_name": "Splunk Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "acquired by Cisco March 2024; registrant delisted"
+   },
+   "wrong_company": {
+    "desc": "Splunk is a Cisco subsidiary since March 2024; the EDGAR registrant is stale"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001353283",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Splunk'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Splunk'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "juniper",
+   "input_name": "Juniper",
+   "input_domain": "juniper.net",
+   "case_type": "merged",
+   "sec_cik": "0001043604",
+   "truth": {
+    "hq_city": [
+     "Sunnyvale"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "juniper.net"
+    ],
+    "founded_year": [
+     1996
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001043604",
+    "wikidata_qid": "Q1687684",
+    "legal_name": "Juniper Networks, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "acquired by HPE July 2025; registrant delisted"
+   },
+   "wrong_company": {
+    "desc": "Juniper Networks is an HPE subsidiary since July 2025; 'Juniper' is also a plant/gin name"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001043604",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Juniper'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Juniper'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "hashicorp",
+   "input_name": "HashiCorp",
+   "input_domain": "hashicorp.com",
+   "case_type": "merged",
+   "sec_cik": "0001720671",
+   "truth": {
+    "hq_city": [
+     "San Francisco"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "hashicorp.com"
+    ],
+    "founded_year": [
+     2012
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001720671",
+    "wikidata_qid": "Q60790947",
+    "legal_name": "HashiCorp, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "acquired by IBM February 2025; registrant delisted"
+   },
+   "wrong_company": {
+    "desc": "HashiCorp is an IBM subsidiary since Feb 2025; the EDGAR registrant is stale"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001720671",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'HashiCorp'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'HashiCorp'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "bedbath",
+   "input_name": "Bed Bath & Beyond",
+   "input_domain": "bedbathandbeyond.com",
+   "case_type": "rebrand",
+   "sec_cik": "0001130713",
+   "truth": {
+    "hq_city": [
+     "Murray",
+     "Salt Lake City",
+     "Midvale"
+    ],
+    "hq_state": [
+     "UT",
+     "Utah"
+    ],
+    "root_domain": [
+     "bedbathandbeyond.com"
+    ],
+    "founded_year": [
+     1999,
+     2023
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001130713",
+    "wikidata_qid": "Q7113697",
+    "legal_name": "Bed Bath & Beyond, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "registrant is the former Overstock.com: renamed Bed Bath & Beyond, Inc. (Nov 2023), then Beyond, Inc. (2024), then back to Bed Bath & Beyond, Inc. (2025 filings). The ORIGINAL Bed Bath & Beyond Inc. (CIK 886158, renamed 20230930-DK-Butterfly-1) went bankrupt - a totally different entity"
+   },
+   "wrong_company": {
+    "desc": "the name+domain 'Bed Bath & Beyond' now belong to Beyond Inc (ex-Overstock) - a different company than the defunct original retailer; a dated lookup returns the wrong registrant"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001130713",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Bed Bath & Beyond'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Bed Bath & Beyond'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "facebook",
+   "input_name": "Facebook",
+   "input_domain": "facebook.com",
+   "case_type": "domain_collision",
+   "sec_cik": "0001326801",
+   "truth": {
+    "hq_city": [
+     "Menlo Park"
+    ],
+    "hq_state": [
+     "CA",
+     "California"
+    ],
+    "root_domain": [
+     "facebook.com",
+     "meta.com"
+    ],
+    "founded_year": [
+     2004
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001326801",
+    "wikidata_qid": "Q380",
+    "legal_name": "Meta Platforms, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "registrant renamed from Facebook, Inc. Oct 2021; 'Facebook' now names a product, not the company"
+   },
+   "wrong_company": {
+    "desc": "the company behind facebook.com renamed to Meta Platforms; a name lookup for 'Facebook' binds the product/brand item, not the registrant"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001326801",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Facebook'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Facebook'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "toast",
+   "input_name": "Toast",
+   "input_domain": "toasttab.com",
+   "case_type": "domain_collision",
+   "sec_cik": "0001650164",
+   "truth": {
+    "hq_city": [
+     "Boston"
+    ],
+    "hq_state": [
+     "MA",
+     "Massachusetts"
+    ],
+    "root_domain": [
+     "toasttab.com"
+    ],
+    "founded_year": [
+     2011,
+     2012
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001650164",
+    "wikidata_qid": "Q97159885",
+    "legal_name": "Toast, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "Toast Inc (restaurant POS) lives on toasttab.com - toast.com is NOT theirs; 'Toast' is a generic word used by several companies"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001650164",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Toast'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Toast'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "softbank-corp",
+   "input_name": "SoftBank",
+   "input_domain": "softbank.jp",
+   "case_type": "domain_collision",
+   "sec_cik": null,
+   "truth": {
+    "hq_city": [
+     "Tokyo"
+    ],
+    "hq_state": [
+     "Tokyo"
+    ],
+    "root_domain": [
+     "softbank.jp",
+     "softbank.com",
+     "tm.softbank.co.jp"
+    ],
+    "founded_year": [
+     2006,
+     1986
+    ]
+   },
+   "entity": {
+    "wikidata_qid": "Q1065389",
+    "legal_name": "SoftBank Corp.",
+    "jurisdiction": "ISO:JP",
+    "hq_country": "JP",
+    "legal_name_note": "SoftBank Corp (9434) is the separately listed telecom subsidiary; SoftBank Group Corp (9984) is the holding company on group.softbank"
+   },
+   "wrong_company": {
+    "desc": "the telecom sub's site is softbank.jp while 'SoftBank' usually means SoftBank Group (group.softbank) - the domain picks the subsidiary, not the parent"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR",
+     "ref": "name lookup 'SoftBank' (EDGAR registrant for 'SoftBank' is SoftBank GROUP Corp 1065521 / SFTBF - the PARENT, not the telecom sub)",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'SoftBank'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'SoftBank'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "hartford",
+   "input_name": "Hartford",
+   "input_domain": "thehartford.com",
+   "case_type": "domain_collision",
+   "sec_cik": "0000874766",
+   "truth": {
+    "hq_city": [
+     "Hartford"
+    ],
+    "hq_state": [
+     "CT",
+     "Connecticut"
+    ],
+    "root_domain": [
+     "thehartford.com"
+    ],
+    "founded_year": [
+     1810
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000874766",
+    "wikidata_qid": "Q1620391",
+    "legal_name": "The Hartford Insurance Group, Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "registrant renamed from The Hartford Financial Services Group to The Hartford Insurance Group, Inc. in 2025"
+   },
+   "wrong_company": {
+    "desc": "'Hartford' is a city name; the insurer's domain is thehartford.com not hartford.com, and the registrant renamed in 2025"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000874766",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'Hartford'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'Hartford'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "rbc",
+   "input_name": "RBC",
+   "input_domain": "rbc.com",
+   "case_type": "abbreviation",
+   "sec_cik": "0001000275",
+   "truth": {
+    "hq_city": [
+     "Toronto"
+    ],
+    "hq_state": [
+     "ON",
+     "Ontario",
+     "Toronto"
+    ],
+    "root_domain": [
+     "rbc.com"
+    ],
+    "founded_year": [
+     1864,
+     1869
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001000275",
+    "wikidata_qid": "Q1282620",
+    "legal_name": "Royal Bank of Canada",
+    "jurisdiction": "ISO:CA",
+    "hq_country": "CA"
+   },
+   "wrong_company": {
+    "desc": "'RBC' abbreviates Royal Bank of Canada - not Royal Bank of Scotland (renamed NatWest) nor any other 'Royal Bank'; the acronym alone is ambiguous"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001000275",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'RBC'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'RBC'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "att",
+   "input_name": "AT&T",
+   "input_domain": "att.com",
+   "case_type": "abbreviation",
+   "sec_cik": "0000732717",
+   "truth": {
+    "hq_city": [
+     "Dallas"
+    ],
+    "hq_state": [
+     "TX",
+     "Texas"
+    ],
+    "root_domain": [
+     "att.com"
+    ],
+    "founded_year": [
+     1983,
+     1885
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000732717",
+    "wikidata_qid": "Q50845",
+    "legal_name": "AT&T Inc.",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US"
+   },
+   "wrong_company": {
+    "desc": "'AT&T' is a stylized abbreviation; AT&T Corp (the old long-distance co) merged into SBC which took the name - the modern registrant is the renamed SBC"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000732717",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'AT&T'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'AT&T'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "bp",
+   "input_name": "BP",
+   "input_domain": "bp.com",
+   "case_type": "abbreviation",
+   "sec_cik": "0000313807",
+   "truth": {
+    "hq_city": [
+     "London"
+    ],
+    "hq_state": [
+     "England"
+    ],
+    "root_domain": [
+     "bp.com"
+    ],
+    "founded_year": [
+     1909
+    ]
+   },
+   "entity": {
+    "sec_cik": "0000313807",
+    "wikidata_qid": "Q152057",
+    "legal_name": "BP p.l.c.",
+    "jurisdiction": "ISO:GB",
+    "hq_country": "GB"
+   },
+   "wrong_company": {
+    "desc": "'BP' abbreviates British Petroleum (renamed); 'BP' also names unrelated companies and products"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0000313807",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'BP'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'BP'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "ubs",
+   "input_name": "UBS",
+   "input_domain": "ubs.com",
+   "case_type": "abbreviation",
+   "sec_cik": "0001610520",
+   "truth": {
+    "hq_city": [
+     "Zurich"
+    ],
+    "hq_state": [
+     "Zurich",
+     "Canton of Zurich",
+     "ZH"
+    ],
+    "root_domain": [
+     "ubs.com"
+    ],
+    "founded_year": [
+     1998,
+     1862
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001610520",
+    "wikidata_qid": "Q176211",
+    "legal_name": "UBS Group AG",
+    "jurisdiction": "ISO:CH",
+    "hq_country": "CH"
+   },
+   "wrong_company": {
+    "desc": "'UBS' abbreviates the merged Union Bank of Switzerland + Swiss Bank Corp; UBS also absorbed Credit Suisse - 'UBS' strings collide with unrelated firms"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001610520",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'UBS'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'UBS'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  },
+  {
+   "id": "gm",
+   "input_name": "GM",
+   "input_domain": "gm.com",
+   "case_type": "abbreviation",
+   "sec_cik": "0001467858",
+   "truth": {
+    "hq_city": [
+     "Detroit"
+    ],
+    "hq_state": [
+     "MI",
+     "Michigan"
+    ],
+    "root_domain": [
+     "gm.com"
+    ],
+    "founded_year": [
+     1908,
+     2009
+    ]
+   },
+   "entity": {
+    "sec_cik": "0001467858",
+    "wikidata_qid": "Q81965",
+    "legal_name": "General Motors Company",
+    "jurisdiction": "US-STATE:DE",
+    "hq_country": "US",
+    "legal_name_note": "current registrant is the post-2009 bankruptcy successor to General Motors Corporation"
+   },
+   "wrong_company": {
+    "desc": "'GM' is a two-letter abbreviation that also means genetically modified; the 2009 bankruptcy created a successor registrant with the same name"
+   },
+   "sources": [
+    {
+     "name": "SEC EDGAR submissions",
+     "ref": "CIK 0001467858",
+     "licence": "US government public data (sec.gov terms)"
+    },
+    {
+     "name": "Wikidata",
+     "ref": "entity lookup 'GM'",
+     "licence": "CC0 1.0"
+    },
+    {
+     "name": "GLEIF",
+     "ref": "entity names lookup 'GM'",
+     "licence": "GLEIF public data (api.gleif.org terms)"
+    }
+   ]
+  }
+ ]
+}

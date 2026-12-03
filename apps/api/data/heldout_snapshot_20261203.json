@@ -1,0 +1,5795 @@
+{
+ "sec": {
+  "Boeing": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000012927",
+    "name": "BOEING CO",
+    "hq_city": "Arlington",
+    "hq_state": "VA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "3721",
+    "tickers": [
+     "BA"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000012927",
+     "name": "BOEING CO",
+     "tickers": [
+      "BA"
+     ]
+    }
+   ]
+  },
+  "PepsiCo": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000077476",
+    "name": "PEPSICO INC",
+    "hq_city": "Purchase",
+    "hq_state": "NY",
+    "website": null,
+    "state_of_incorporation": "NC",
+    "sic": "2080",
+    "tickers": [
+     "PEP"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000077476",
+     "name": "PEPSICO INC",
+     "tickers": [
+      "PEP"
+     ]
+    }
+   ]
+  },
+  "IBM": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000051143",
+    "name": "INTERNATIONAL BUSINESS MACHINES CORP",
+    "hq_city": "Armonk",
+    "hq_state": "NY",
+    "website": null,
+    "state_of_incorporation": "NY",
+    "sic": "3570",
+    "tickers": [
+     "IBM"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000051143",
+     "name": "INTERNATIONAL BUSINESS MACHINES CORP",
+     "tickers": [
+      "IBM"
+     ]
+    }
+   ]
+  },
+  "Visa": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001403161",
+    "name": "VISA INC.",
+    "hq_city": "San Francisco",
+    "hq_state": "CA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7389",
+    "tickers": [
+     "V"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001403161",
+     "name": "VISA INC.",
+     "tickers": [
+      "V"
+     ]
+    }
+   ]
+  },
+  "ExxonMobil": {
+   "_curation": "hand-authored from SEC EDGAR (live submissions 2026-12-03: 2115436 ExxonMobil Holdings Corp XOM (Spring TX); old 34088 EXXON MOBIL CORP still resolves, no ticker) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0002115436",
+    "name": "ExxonMobil Holdings Corp",
+    "hq_city": "Spring",
+    "hq_state": "TX",
+    "website": null,
+    "state_of_incorporation": "TX",
+    "sic": "2911",
+    "tickers": [
+     "XOM"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0002115436",
+     "name": "ExxonMobil Holdings Corp",
+     "tickers": [
+      "XOM"
+     ]
+    },
+    {
+     "cik": "0000034088",
+     "name": "EXXON MOBIL CORP",
+     "tickers": []
+    }
+   ]
+  },
+  "McDonald's": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000063908",
+    "name": "MCDONALDS CORP",
+    "hq_city": "Chicago",
+    "hq_state": "IL",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "5812",
+    "tickers": [
+     "MCD"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000063908",
+     "name": "MCDONALDS CORP",
+     "tickers": [
+      "MCD"
+     ]
+    }
+   ]
+  },
+  "TSMC": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001046179",
+    "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+    "hq_city": "Hsinchu",
+    "hq_state": "F1",
+    "website": null,
+    "state_of_incorporation": "TW",
+    "sic": "3674",
+    "tickers": [
+     "TSM"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001046179",
+     "name": "TAIWAN SEMICONDUCTOR MANUFACTURING CO LTD",
+     "tickers": [
+      "TSM"
+     ]
+    }
+   ]
+  },
+  "Sanofi": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001121404",
+    "name": "Sanofi",
+    "hq_city": "Paris",
+    "hq_state": "I0",
+    "website": null,
+    "state_of_incorporation": "FR",
+    "sic": "2834",
+    "tickers": [
+     "SNY"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001121404",
+     "name": "Sanofi",
+     "tickers": [
+      "SNY"
+     ]
+    }
+   ]
+  },
+  "Diageo": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000835403",
+    "name": "DIAGEO PLC",
+    "hq_city": "London",
+    "hq_state": "X0",
+    "website": null,
+    "state_of_incorporation": "GB",
+    "sic": "2080",
+    "tickers": [
+     "DEO"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000835403",
+     "name": "DIAGEO PLC",
+     "tickers": [
+      "DEO"
+     ]
+    }
+   ]
+  },
+  "América Móvil": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001129137",
+    "name": "AMERICA MOVIL SAB DE CV/",
+    "hq_city": "Mexico City",
+    "hq_state": "O5",
+    "website": null,
+    "state_of_incorporation": "MX",
+    "sic": "4813",
+    "tickers": [
+     "AMX",
+     "AMOV"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001129137",
+     "name": "AMERICA MOVIL SAB DE CV/",
+     "tickers": [
+      "AMX",
+      "AMOV"
+     ]
+    }
+   ]
+  },
+  "Merck": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000310158",
+    "name": "Merck & Co., Inc.",
+    "hq_city": "Rahway",
+    "hq_state": "NJ",
+    "website": null,
+    "state_of_incorporation": "NJ",
+    "sic": "2834",
+    "tickers": [
+     "MRK"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000310158",
+     "name": "Merck & Co., Inc.",
+     "tickers": [
+      "MRK"
+     ]
+    }
+   ]
+  },
+  "Prudential": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001137774",
+    "name": "PRUDENTIAL FINANCIAL INC",
+    "hq_city": "Newark",
+    "hq_state": "NJ",
+    "website": null,
+    "state_of_incorporation": "NJ",
+    "sic": "6311",
+    "tickers": [
+     "PRU"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001137774",
+     "name": "PRUDENTIAL FINANCIAL INC",
+     "tickers": [
+      "PRU"
+     ]
+    }
+   ]
+  },
+  "Prudential plc": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001116578",
+    "name": "PRUDENTIAL PLC",
+    "hq_city": "London",
+    "hq_state": "X0",
+    "website": null,
+    "state_of_incorporation": "GB",
+    "sic": "6311",
+    "tickers": [
+     "PUK"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001116578",
+     "name": "PRUDENTIAL PLC",
+     "tickers": [
+      "PUK"
+     ]
+    }
+   ]
+  },
+  "Pandora": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001505880",
+    "name": "Pandora A/S / ADR",
+    "hq_city": "Copenhagen",
+    "hq_state": "O5",
+    "website": null,
+    "state_of_incorporation": "DK",
+    "sic": "3911",
+    "tickers": [
+     "PNDRY"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001505880",
+     "name": "Pandora A/S / ADR",
+     "tickers": [
+      "PNDRY"
+     ]
+    }
+   ]
+  },
+  "Compass": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001563190",
+    "name": "Compass, Inc.",
+    "hq_city": "New York",
+    "hq_state": "NY",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "6531",
+    "tickers": [
+     "COMP"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001563190",
+     "name": "Compass, Inc.",
+     "tickers": [
+      "COMP"
+     ]
+    }
+   ]
+  },
+  "Planet": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001836833",
+    "name": "Planet Labs PBC",
+    "hq_city": "San Francisco",
+    "hq_state": "CA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7375",
+    "tickers": [
+     "PL"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001836833",
+     "name": "Planet Labs PBC",
+     "tickers": [
+      "PL"
+     ]
+    }
+   ]
+  },
+  "Snap": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001564408",
+    "name": "Snap Inc",
+    "hq_city": "Santa Monica",
+    "hq_state": "CA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7370",
+    "tickers": [
+     "SNAP"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001564408",
+     "name": "Snap Inc",
+     "tickers": [
+      "SNAP"
+     ]
+    }
+   ]
+  },
+  "AMC": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001411579",
+    "name": "AMC ENTERTAINMENT HOLDINGS, INC.",
+    "hq_city": "Leawood",
+    "hq_state": "KS",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7830",
+    "tickers": [
+     "AMC"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001411579",
+     "name": "AMC ENTERTAINMENT HOLDINGS, INC.",
+     "tickers": [
+      "AMC"
+     ]
+    }
+   ]
+  },
+  "Apollo": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001858681",
+    "name": "Apollo Global Management, Inc.",
+    "hq_city": "New York",
+    "hq_state": "NY",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "6282",
+    "tickers": [
+     "APO"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001858681",
+     "name": "Apollo Global Management, Inc.",
+     "tickers": [
+      "APO"
+     ]
+    }
+   ]
+  },
+  "Vertex": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001806837",
+    "name": "Vertex, Inc.",
+    "hq_city": "King Of Prussia",
+    "hq_state": "PA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7372",
+    "tickers": [
+     "VERX"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001806837",
+     "name": "Vertex, Inc.",
+     "tickers": [
+      "VERX"
+     ]
+    },
+    {
+     "cik": "0000875320",
+     "name": "VERTEX PHARMACEUTICALS INC / MA",
+     "tickers": [
+      "VRTX"
+     ]
+    }
+   ]
+  },
+  "Constellation Brands": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000016918",
+    "name": "CONSTELLATION BRANDS, INC.",
+    "hq_city": "Victor",
+    "hq_state": "NY",
+    "website": null,
+    "state_of_incorporation": "NY",
+    "sic": "2084",
+    "tickers": [
+     "STZ"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000016918",
+     "name": "CONSTELLATION BRANDS, INC.",
+     "tickers": [
+      "STZ"
+     ]
+    }
+   ]
+  },
+  "Constellation": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001868275",
+    "name": "Constellation Energy Corp",
+    "hq_city": "Baltimore",
+    "hq_state": "MD",
+    "website": null,
+    "state_of_incorporation": "PA",
+    "sic": "4911",
+    "tickers": [
+     "CEG"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001868275",
+     "name": "Constellation Energy Corp",
+     "tickers": [
+      "CEG"
+     ]
+    }
+   ]
+  },
+  "Fox": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001754301",
+    "name": "Fox Corp",
+    "hq_city": "New York",
+    "hq_state": "NY",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "4833",
+    "tickers": [
+     "FOXA",
+     "FOX"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001754301",
+     "name": "Fox Corp",
+     "tickers": [
+      "FOXA",
+      "FOX"
+     ]
+    }
+   ]
+  },
+  "ZoomInfo": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001794515",
+    "name": "ZoomInfo Technologies Inc.",
+    "hq_city": "Vancouver",
+    "hq_state": "WA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7372",
+    "tickers": [
+     "GTM"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001794515",
+     "name": "ZoomInfo Technologies Inc.",
+     "tickers": [
+      "GTM"
+     ]
+    }
+   ]
+  },
+  "Zoom": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001585521",
+    "name": "Zoom Communications, Inc.",
+    "hq_city": "San Jose",
+    "hq_state": "CA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7372",
+    "tickers": [
+     "ZM"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001585521",
+     "name": "Zoom Communications, Inc.",
+     "tickers": [
+      "ZM"
+     ]
+    }
+   ]
+  },
+  "Norwegian Cruise": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001513761",
+    "name": "Norwegian Cruise Line Holdings Ltd.",
+    "hq_city": "Miami",
+    "hq_state": "FL",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "4400",
+    "tickers": [
+     "NCLH"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001513761",
+     "name": "Norwegian Cruise Line Holdings Ltd.",
+     "tickers": [
+      "NCLH"
+     ]
+    }
+   ]
+  },
+  "Marriott Vacations": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001524358",
+    "name": "MARRIOTT VACATIONS WORLDWIDE Corp",
+    "hq_city": "Orlando",
+    "hq_state": "FL",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7011",
+    "tickers": [
+     "VAC"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001524358",
+     "name": "MARRIOTT VACATIONS WORLDWIDE Corp",
+     "tickers": [
+      "VAC"
+     ]
+    }
+   ]
+  },
+  "Reliance Steel": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000861884",
+    "name": "RELIANCE, INC.",
+    "hq_city": "Scottsdale",
+    "hq_state": "AZ",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "5051",
+    "tickers": [
+     "RS"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000861884",
+     "name": "RELIANCE, INC.",
+     "tickers": [
+      "RS"
+     ]
+    }
+   ]
+  },
+  "Reliance": {
+   "_curation": "hand-authored from SEC EDGAR ('Reliance' name-lookup binds RELIANCE, INC. (RS) - the US company, not the intended Indian one) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000861884",
+    "name": "RELIANCE, INC.",
+    "hq_city": "Scottsdale",
+    "hq_state": "AZ",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "5051",
+    "tickers": [
+     "RS"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000861884",
+     "name": "RELIANCE, INC.",
+     "tickers": [
+      "RS"
+     ]
+    },
+    {
+     "cik": "0001812727",
+     "name": "Reliance Global Group, Inc.",
+     "tickers": [
+      "RELI"
+     ]
+    }
+   ]
+  },
+  "T-Mobile": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001283699",
+    "name": "T-Mobile US, Inc.",
+    "hq_city": "Bellevue",
+    "hq_state": "WA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "4812",
+    "tickers": [
+     "TMUS"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001283699",
+     "name": "T-Mobile US, Inc.",
+     "tickers": [
+      "TMUS"
+     ]
+    }
+   ]
+  },
+  "Ambev": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001565025",
+    "name": "AMBEV S.A.",
+    "hq_city": "Sao Paulo",
+    "hq_state": "D5",
+    "website": null,
+    "state_of_incorporation": "BR",
+    "sic": "2080",
+    "tickers": [
+     "ABEV"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001565025",
+     "name": "AMBEV S.A.",
+     "tickers": [
+      "ABEV"
+     ]
+    }
+   ]
+  },
+  "Coca-Cola Consolidated": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000317540",
+    "name": "Coca-Cola Consolidated, Inc.",
+    "hq_city": "Charlotte",
+    "hq_state": "NC",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "2086",
+    "tickers": [
+     "COKE"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000317540",
+     "name": "Coca-Cola Consolidated, Inc.",
+     "tickers": [
+      "COKE"
+     ]
+    }
+   ]
+  },
+  "Mobileye": {
+   "_curation": "hand-authored from SEC EDGAR (live submissions 2026-12-03: MBLY on CIK 1910139) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001910139",
+    "name": "Mobileye Global Inc.",
+    "hq_city": "Jerusalem",
+    "hq_state": "L3",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "3714",
+    "tickers": [
+     "MBLY"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001910139",
+     "name": "Mobileye Global Inc.",
+     "tickers": [
+      "MBLY"
+     ]
+    }
+   ]
+  },
+  "Arm": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001973239",
+    "name": "ARM HOLDINGS PLC /UK",
+    "hq_city": "Cambridge",
+    "hq_state": "X0",
+    "website": null,
+    "state_of_incorporation": "GB",
+    "sic": "3674",
+    "tickers": [
+     "ARM"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001973239",
+     "name": "ARM HOLDINGS PLC /UK",
+     "tickers": [
+      "ARM"
+     ]
+    }
+   ]
+  },
+  "Southern Copper": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001001838",
+    "name": "SOUTHERN COPPER CORP/",
+    "hq_city": "Phoenix",
+    "hq_state": "AZ",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "1020",
+    "tickers": [
+     "SCCO"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001001838",
+     "name": "SOUTHERN COPPER CORP/",
+     "tickers": [
+      "SCCO"
+     ]
+    }
+   ]
+  },
+  "Tencent Music": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001744676",
+    "name": "Tencent Music Entertainment Group",
+    "hq_city": "Shenzhen",
+    "hq_state": "F3",
+    "website": null,
+    "state_of_incorporation": "KY",
+    "sic": "7389",
+    "tickers": [
+     "TME"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001744676",
+     "name": "Tencent Music Entertainment Group",
+     "tickers": [
+      "TME"
+     ]
+    }
+   ]
+  },
+  "Fresenius Medical Care": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001333141",
+    "name": "Fresenius Medical Care AG",
+    "hq_city": "Bad Homburg",
+    "hq_state": "D4",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "3841",
+    "tickers": [
+     "FMS"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001333141",
+     "name": "Fresenius Medical Care AG",
+     "tickers": [
+      "FMS"
+     ]
+    }
+   ]
+  },
+  "AbbVie": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001551152",
+    "name": "AbbVie Inc.",
+    "hq_city": "North Chicago",
+    "hq_state": "IL",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "2834",
+    "tickers": [
+     "ABBV"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001551152",
+     "name": "AbbVie Inc.",
+     "tickers": [
+      "ABBV"
+     ]
+    }
+   ]
+  },
+  "Solstice Advanced Materials": {
+   "_curation": "hand-authored from SEC EDGAR (live submissions 2026-12-03: SOLS on CIK 2064953) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0002064953",
+    "name": "Solstice Advanced Materials Inc.",
+    "hq_city": "Morris Plains",
+    "hq_state": "NJ",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "2800",
+    "tickers": [
+     "SOLS"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0002064953",
+     "name": "Solstice Advanced Materials Inc.",
+     "tickers": [
+      "SOLS"
+     ]
+    }
+   ]
+  },
+  "Sandisk": {
+   "_curation": "hand-authored from SEC EDGAR (live submissions 2026-12-03: SNDK on NEW CIK 2023554; old SanDisk registrant 1000180 (absorbed by WDC 2016) still resolves - stale trap) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0002023554",
+    "name": "Sandisk Corp",
+    "hq_city": "Milpitas",
+    "hq_state": "CA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "3572",
+    "tickers": [
+     "SNDK"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0002023554",
+     "name": "Sandisk Corp",
+     "tickers": [
+      "SNDK"
+     ]
+    },
+    {
+     "cik": "0001000180",
+     "name": "SANDISK CORP",
+     "tickers": []
+    }
+   ]
+  },
+  "Qnity": {
+   "_curation": "hand-authored from SEC EDGAR (live submissions 2026-12-03: Q on CIK 2058873) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0002058873",
+    "name": "Qnity Electronics, Inc.",
+    "hq_city": "Wilmington",
+    "hq_state": "DE",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "3674",
+    "tickers": [
+     "Q"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0002058873",
+     "name": "Qnity Electronics, Inc.",
+     "tickers": [
+      "Q"
+     ]
+    }
+   ]
+  },
+  "Yum China": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001673358",
+    "name": "Yum China Holdings, Inc.",
+    "hq_city": "Shanghai",
+    "hq_state": "F4",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "5812",
+    "tickers": [
+     "YUMC"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001673358",
+     "name": "Yum China Holdings, Inc.",
+     "tickers": [
+      "YUMC"
+     ]
+    }
+   ]
+  },
+  "Kenvue": {
+   "_curation": "hand-authored from SEC EDGAR (live submissions 2026-12-03: KVUE on CIK 1944048 (KMB acquisition announced Nov 2025)) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001944048",
+    "name": "Kenvue Inc.",
+    "hq_city": "Summit",
+    "hq_state": "NJ",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "2844",
+    "tickers": [
+     "KVUE"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001944048",
+     "name": "Kenvue Inc.",
+     "tickers": [
+      "KVUE"
+     ]
+    }
+   ]
+  },
+  "Ferrari": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001648416",
+    "name": "Ferrari N.V.",
+    "hq_city": "Maranello",
+    "hq_state": "I4",
+    "website": null,
+    "state_of_incorporation": "NL",
+    "sic": "3711",
+    "tickers": [
+     "RACE"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001648416",
+     "name": "Ferrari N.V.",
+     "tickers": [
+      "RACE"
+     ]
+    }
+   ]
+  },
+  "Lionsgate": {
+   "_curation": "hand-authored from SEC EDGAR (live submissions 2026-12-03: LION on CIK 2052959 (Vancouver); old LGF registrant 929351 renamed STARZ ENTERTAINMENT CORP, ticker STRZ) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0002052959",
+    "name": "Lionsgate Studios Corp.",
+    "hq_city": "Vancouver",
+    "hq_state": "A1",
+    "website": null,
+    "state_of_incorporation": "BC",
+    "sic": "7812",
+    "tickers": [
+     "LION"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0002052959",
+     "name": "Lionsgate Studios Corp.",
+     "tickers": [
+      "LION"
+     ]
+    },
+    {
+     "cik": "0000929351",
+     "name": "STARZ ENTERTAINMENT CORP /CN/",
+     "tickers": [
+      "STRZ"
+     ]
+    }
+   ]
+  },
+  "WK Kellogg": {
+   "_curation": "hand-authored from SEC EDGAR (KLG registrant delisted Sep 2025 (Ferrero acquisition); CIK not live-verified) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001959348",
+    "name": "WK Kellogg Co",
+    "hq_city": "Battle Creek",
+    "hq_state": "MI",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "2040",
+    "tickers": [],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001959348",
+     "name": "WK Kellogg Co",
+     "tickers": []
+    }
+   ]
+  },
+  "RTX": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000101829",
+    "name": "RTX Corp",
+    "hq_city": "Arlington",
+    "hq_state": "VA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "3720",
+    "tickers": [
+     "RTX"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000101829",
+     "name": "RTX Corp",
+     "tickers": [
+      "RTX"
+     ]
+    }
+   ]
+  },
+  "SLB": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000087347",
+    "name": "SLB LIMITED/NV",
+    "hq_city": "Houston",
+    "hq_state": "TX",
+    "website": null,
+    "state_of_incorporation": "CW",
+    "sic": "1389",
+    "tickers": [
+     "SLB"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000087347",
+     "name": "SLB LIMITED/NV",
+     "tickers": [
+      "SLB"
+     ]
+    }
+   ]
+  },
+  "Shell": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001306965",
+    "name": "Shell plc",
+    "hq_city": "London",
+    "hq_state": "X0",
+    "website": null,
+    "state_of_incorporation": "GB",
+    "sic": "1311",
+    "tickers": [
+     "SHEL"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001306965",
+     "name": "Shell plc",
+     "tickers": [
+      "SHEL"
+     ]
+    }
+   ]
+  },
+  "NatWest": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000844150",
+    "name": "NatWest Group plc",
+    "hq_city": "Edinburgh",
+    "hq_state": "X0",
+    "website": null,
+    "state_of_incorporation": "GB",
+    "sic": "6029",
+    "tickers": [
+     "NWG"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000844150",
+     "name": "NatWest Group plc",
+     "tickers": [
+      "NWG"
+     ]
+    }
+   ]
+  },
+  "Elevance": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001156039",
+    "name": "Elevance Health, Inc.",
+    "hq_city": "Indianapolis",
+    "hq_state": "IN",
+    "website": null,
+    "state_of_incorporation": "IN",
+    "sic": "6324",
+    "tickers": [
+     "ELV"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001156039",
+     "name": "Elevance Health, Inc.",
+     "tickers": [
+      "ELV"
+     ]
+    }
+   ]
+  },
+  "onsemi": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001097864",
+    "name": "ON SEMICONDUCTOR CORP",
+    "hq_city": "Scottsdale",
+    "hq_state": "AZ",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "3674",
+    "tickers": [
+     "ON"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001097864",
+     "name": "ON SEMICONDUCTOR CORP",
+     "tickers": [
+      "ON"
+     ]
+    }
+   ]
+  },
+  "PDD": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001737806",
+    "name": "PDD Holdings Inc.",
+    "hq_city": "Dublin",
+    "hq_state": "L2",
+    "website": null,
+    "state_of_incorporation": "KY",
+    "sic": "5961",
+    "tickers": [
+     "PDD"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001737806",
+     "name": "PDD Holdings Inc.",
+     "tickers": [
+      "PDD"
+     ]
+    }
+   ]
+  },
+  "Nebius": {
+   "_curation": "hand-authored from SEC EDGAR (live submissions/tickers 2026-12-03: NBIS on CIK 1513845) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001513845",
+    "name": "Nebius Group N.V.",
+    "hq_city": "Amsterdam",
+    "hq_state": "P7",
+    "website": null,
+    "state_of_incorporation": "NL",
+    "sic": "7370",
+    "tickers": [
+     "NBIS"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001513845",
+     "name": "Nebius Group N.V.",
+     "tickers": [
+      "NBIS"
+     ]
+    }
+   ]
+  },
+  "GE": {
+   "_curation": "hand-authored from SEC EDGAR (live tickers 2026-12-03: CIK 40545 still titled GENERAL ELECTRIC CO - EDGAR name lags the GE Aerospace rename) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000040545",
+    "name": "GENERAL ELECTRIC CO",
+    "hq_city": "Cincinnati",
+    "hq_state": "OH",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "3724",
+    "tickers": [
+     "GE"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000040545",
+     "name": "GENERAL ELECTRIC CO",
+     "tickers": [
+      "GE"
+     ]
+    }
+   ]
+  },
+  "Mercedes-Benz": {
+   "_curation": "hand-authored from SEC EDGAR (live tickers 2026-12-03: CIK 1067318 still titled DAIMLER AG (ticker MBGAF) - registrant name lags the rename) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": null,
+   "candidates": [
+    {
+     "cik": "0001067318",
+     "name": "DAIMLER AG",
+     "tickers": [
+      "MBGAF"
+     ]
+    }
+   ]
+  },
+  "VMware": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001124610",
+    "name": "VMware, Inc.",
+    "hq_city": "Palo Alto",
+    "hq_state": "CA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7372",
+    "tickers": [],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001124610",
+     "name": "VMware, Inc.",
+     "tickers": []
+    }
+   ]
+  },
+  "Credit Suisse": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001159510",
+    "name": "CREDIT SUISSE AG",
+    "hq_city": "Zurich",
+    "hq_state": "O5",
+    "website": null,
+    "state_of_incorporation": "CH",
+    "sic": "6022",
+    "tickers": [],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001159510",
+     "name": "CREDIT SUISSE AG",
+     "tickers": []
+    },
+    {
+     "cik": "0001610520",
+     "name": "UBS Group AG",
+     "tickers": [
+      "UBS"
+     ]
+    }
+   ]
+  },
+  "Activision": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000718877",
+    "name": "ACTIVISION BLIZZARD, INC.",
+    "hq_city": "Santa Monica",
+    "hq_state": "CA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7371",
+    "tickers": [],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000718877",
+     "name": "ACTIVISION BLIZZARD, INC.",
+     "tickers": []
+    }
+   ]
+  },
+  "United States Steel": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001163302",
+    "name": "United States Steel Corporation",
+    "hq_city": "Pittsburgh",
+    "hq_state": "PA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "3312",
+    "tickers": [],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001163302",
+     "name": "United States Steel Corporation",
+     "tickers": []
+    }
+   ]
+  },
+  "Kellanova": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000055067",
+    "name": "KELLANOVA",
+    "hq_city": "Chicago",
+    "hq_state": "IL",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "2040",
+    "tickers": [],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000055067",
+     "name": "KELLANOVA",
+     "tickers": []
+    }
+   ]
+  },
+  "Splunk": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001353283",
+    "name": "Splunk Inc.",
+    "hq_city": "San Francisco",
+    "hq_state": "CA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7372",
+    "tickers": [],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001353283",
+     "name": "Splunk Inc.",
+     "tickers": []
+    }
+   ]
+  },
+  "Juniper": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001043604",
+    "name": "Juniper Networks, Inc.",
+    "hq_city": "Sunnyvale",
+    "hq_state": "CA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "3576",
+    "tickers": [],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001043604",
+     "name": "Juniper Networks, Inc.",
+     "tickers": []
+    }
+   ]
+  },
+  "HashiCorp": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001720671",
+    "name": "HashiCorp, Inc.",
+    "hq_city": "San Francisco",
+    "hq_state": "CA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7372",
+    "tickers": [],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001720671",
+     "name": "HashiCorp, Inc.",
+     "tickers": []
+    }
+   ]
+  },
+  "Bed Bath & Beyond": {
+   "_curation": "hand-authored from SEC EDGAR (live EDGAR search 2026-12-03: current registrant 1130713 'BED BATH & BEYOND, INC.' (BBBY/BBBY-WT, Murray UT) is the former Overstock.com; original retailer registrant 886158 renamed '20230930-DK-Butterfly-1, Inc.' after bankruptcy) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001130713",
+    "name": "BED BATH & BEYOND, INC.",
+    "hq_city": "Murray",
+    "hq_state": "UT",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "5961",
+    "tickers": [
+     "BBBY",
+     "BBBY-WT"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001130713",
+     "name": "BED BATH & BEYOND, INC.",
+     "tickers": [
+      "BBBY",
+      "BBBY-WT"
+     ]
+    },
+    {
+     "cik": "0000886158",
+     "name": "20230930-DK-Butterfly-1, Inc.",
+     "tickers": []
+    }
+   ]
+  },
+  "Facebook": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001326801",
+    "name": "Meta Platforms, Inc.",
+    "hq_city": "Menlo Park",
+    "hq_state": "CA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7370",
+    "tickers": [
+     "META"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001326801",
+     "name": "Meta Platforms, Inc.",
+     "tickers": [
+      "META"
+     ]
+    }
+   ]
+  },
+  "Toast": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001650164",
+    "name": "Toast, Inc.",
+    "hq_city": "Boston",
+    "hq_state": "MA",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "7372",
+    "tickers": [
+     "TOST"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001650164",
+     "name": "Toast, Inc.",
+     "tickers": [
+      "TOST"
+     ]
+    }
+   ]
+  },
+  "SoftBank": {
+   "_curation": "hand-authored from SEC EDGAR (live tickers 2026-12-03: EDGAR registrant for 'SoftBank' is the GROUP (1065521 SFTBF) - the parent, not the telecom sub) on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": null,
+   "candidates": [
+    {
+     "cik": "0001065521",
+     "name": "SOFTBANK GROUP CORP.",
+     "tickers": [
+      "SFTBF"
+     ]
+    }
+   ]
+  },
+  "Hartford": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000874766",
+    "name": "HARTFORD INSURANCE GROUP, INC.",
+    "hq_city": "Hartford",
+    "hq_state": "CT",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "6331",
+    "tickers": [
+     "HIG"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000874766",
+     "name": "HARTFORD INSURANCE GROUP, INC.",
+     "tickers": [
+      "HIG"
+     ]
+    }
+   ]
+  },
+  "RBC": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001000275",
+    "name": "ROYAL BANK OF CANADA",
+    "hq_city": "Toronto",
+    "hq_state": "A6",
+    "website": null,
+    "state_of_incorporation": "CA",
+    "sic": "6029",
+    "tickers": [
+     "RY"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001000275",
+     "name": "ROYAL BANK OF CANADA",
+     "tickers": [
+      "RY"
+     ]
+    }
+   ]
+  },
+  "AT&T": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000732717",
+    "name": "AT&T INC.",
+    "hq_city": "Dallas",
+    "hq_state": "TX",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "4813",
+    "tickers": [
+     "T"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000732717",
+     "name": "AT&T INC.",
+     "tickers": [
+      "T"
+     ]
+    }
+   ]
+  },
+  "BP": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0000313807",
+    "name": "BP PLC",
+    "hq_city": "London",
+    "hq_state": "X0",
+    "website": null,
+    "state_of_incorporation": "GB",
+    "sic": "1311",
+    "tickers": [
+     "BP"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0000313807",
+     "name": "BP PLC",
+     "tickers": [
+      "BP"
+     ]
+    }
+   ]
+  },
+  "UBS": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001610520",
+    "name": "UBS Group AG",
+    "hq_city": "Zurich",
+    "hq_state": "O5",
+    "website": null,
+    "state_of_incorporation": "CH",
+    "sic": "6029",
+    "tickers": [
+     "UBS"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001610520",
+     "name": "UBS Group AG",
+     "tickers": [
+      "UBS"
+     ]
+    }
+   ]
+  },
+  "GM": {
+   "_curation": "hand-authored from SEC EDGAR on 2026-12-03; replace by running public_snapshot_collector",
+   "chosen": {
+    "cik": "0001467858",
+    "name": "General Motors Co",
+    "hq_city": "Detroit",
+    "hq_state": "MI",
+    "website": null,
+    "state_of_incorporation": "DE",
+    "sic": "3711",
+    "tickers": [
+     "GM"
+    ],
+    "latest_filing_date": null
+   },
+   "candidates": [
+    {
+     "cik": "0001467858",
+     "name": "General Motors Co",
+     "tickers": [
+      "GM"
+     ]
+    }
+   ]
+  }
+ },
+ "gleif": {
+  "Boeing": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:boeing-lei-0",
+     "name": "The Boeing Company",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "ARLINGTON",
+      "region": "US-VA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "PepsiCo": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:pepsico-lei-0",
+     "name": "PepsiCo, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-NC",
+     "last_update": null,
+     "hq": {
+      "city": "PURCHASE",
+      "region": "US-NY",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "IBM": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:ibm-lei-0",
+     "name": "International Business Machines Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "US-NY",
+     "last_update": null,
+     "hq": {
+      "city": "ARMONK",
+      "region": "US-NY",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Visa": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:visa-lei-0",
+     "name": "Visa Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SAN FRANCISCO",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "ExxonMobil": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:exxonmobil-lei-0",
+     "name": "Exxon Mobil Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "US-TX",
+     "last_update": null,
+     "hq": {
+      "city": "SPRING",
+      "region": "US-TX",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "McDonald's": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:mcdonalds-lei-0",
+     "name": "McDonald's Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "CHICAGO",
+      "region": "US-IL",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "TSMC": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:tsmc-lei-0",
+     "name": "Taiwan Semiconductor Manufacturing Company Limited",
+     "status": "ACTIVE",
+     "jurisdiction": "TW",
+     "last_update": null,
+     "hq": {
+      "city": "HSINCHU",
+      "region": "TW-HSZ",
+      "country": "TW",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Sanofi": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:sanofi-lei-0",
+     "name": "Sanofi",
+     "status": "ACTIVE",
+     "jurisdiction": "FR",
+     "last_update": null,
+     "hq": {
+      "city": "PARIS",
+      "region": "FR-75",
+      "country": "FR",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Diageo": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:diageo-lei-0",
+     "name": "Diageo plc",
+     "status": "ACTIVE",
+     "jurisdiction": "GB",
+     "last_update": null,
+     "hq": {
+      "city": "LONDON",
+      "region": "GB-LND",
+      "country": "GB",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "América Móvil": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:america-movil-lei-0",
+     "name": "América Móvil, S.A.B. de C.V.",
+     "status": "ACTIVE",
+     "jurisdiction": "MX",
+     "last_update": null,
+     "hq": {
+      "city": "MEXICO CITY",
+      "region": "MX-CMX",
+      "country": "MX",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Nestlé": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:nestle-lei-0",
+     "name": "Nestlé S.A.",
+     "status": "ACTIVE",
+     "jurisdiction": "CH",
+     "last_update": null,
+     "hq": {
+      "city": "VEVEY",
+      "region": "CH-VD",
+      "country": "CH",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Tesco": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:tesco-lei-0",
+     "name": "Tesco plc",
+     "status": "ACTIVE",
+     "jurisdiction": "GB",
+     "last_update": null,
+     "hq": {
+      "city": "WELWYN GARDEN CITY",
+      "region": "GB-ENG",
+      "country": "GB",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Merck": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:merck-us-lei-0",
+     "name": "Merck & Co., Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-NJ",
+     "last_update": null,
+     "hq": {
+      "city": "RAHWAY",
+      "region": "US-NJ",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:merck-us-lei-1",
+     "name": "Merck KGaA",
+     "status": "ACTIVE",
+     "jurisdiction": "DE",
+     "last_update": null,
+     "hq": {
+      "city": "DARMSTADT",
+      "region": "DE-HE",
+      "country": "DE",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Merck KGaA": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:merck-kgaa-lei-0",
+     "name": "Merck KGaA",
+     "status": "ACTIVE",
+     "jurisdiction": "DE",
+     "last_update": null,
+     "hq": {
+      "city": "DARMSTADT",
+      "region": "DE-HE",
+      "country": "DE",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Prudential": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:prudential-fin-lei-0",
+     "name": "Prudential Financial, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-NJ",
+     "last_update": null,
+     "hq": {
+      "city": "NEWARK",
+      "region": "US-NJ",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:prudential-fin-lei-1",
+     "name": "Prudential plc",
+     "status": "ACTIVE",
+     "jurisdiction": "GB",
+     "last_update": null,
+     "hq": {
+      "city": "LONDON",
+      "region": "GB-LND",
+      "country": "GB",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Prudential plc": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:prudential-plc-lei-0",
+     "name": "Prudential plc",
+     "status": "ACTIVE",
+     "jurisdiction": "GB",
+     "last_update": null,
+     "hq": {
+      "city": "LONDON",
+      "region": "GB-LND",
+      "country": "GB",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:prudential-plc-lei-1",
+     "name": "Prudential Financial, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-NJ",
+     "last_update": null,
+     "hq": {
+      "city": "NEWARK",
+      "region": "US-NJ",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Volvo": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:volvo-lei-0",
+     "name": "AB Volvo",
+     "status": "ACTIVE",
+     "jurisdiction": "SE",
+     "last_update": null,
+     "hq": {
+      "city": "GOTHENBURG",
+      "region": "SE-O",
+      "country": "SE",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Rolls-Royce": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:rolls-royce-lei-0",
+     "name": "Rolls-Royce Holdings plc",
+     "status": "ACTIVE",
+     "jurisdiction": "GB",
+     "last_update": null,
+     "hq": {
+      "city": "LONDON",
+      "region": "GB-LND",
+      "country": "GB",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Pandora": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:pandora-lei-0",
+     "name": "Pandora A/S",
+     "status": "ACTIVE",
+     "jurisdiction": "DK",
+     "last_update": null,
+     "hq": {
+      "city": "COPENHAGEN",
+      "region": "DK-84",
+      "country": "DK",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Compass": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:compass-lei-0",
+     "name": "Compass, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "NEW YORK",
+      "region": "US-NY",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:compass-lei-1",
+     "name": "Compass Group PLC",
+     "status": "ACTIVE",
+     "jurisdiction": "GB",
+     "last_update": null,
+     "hq": {
+      "city": "CHERTSEY",
+      "region": "GB-ENG",
+      "country": "GB",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Planet": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:planet-lei-0",
+     "name": "Planet Labs PBC",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SAN FRANCISCO",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Snap": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:snap-lei-0",
+     "name": "Snap Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SANTA MONICA",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:snap-lei-1",
+     "name": "Snap-on Incorporated",
+     "status": "ACTIVE",
+     "jurisdiction": "US-WI",
+     "last_update": null,
+     "hq": {
+      "city": "KENOSHA",
+      "region": "US-WI",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "AMC": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:amc-lei-0",
+     "name": "AMC Entertainment Holdings, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "LEAWOOD",
+      "region": "US-KS",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:amc-lei-1",
+     "name": "AMC Networks Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-NY",
+     "last_update": null,
+     "hq": {
+      "city": "NEW YORK",
+      "region": "US-NY",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Apollo": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:apollo-lei-0",
+     "name": "Apollo Global Management, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "NEW YORK",
+      "region": "US-NY",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Vertex": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:vertex-lei-0",
+     "name": "Vertex, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "KING OF PRUSSIA",
+      "region": "US-PA",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:vertex-lei-1",
+     "name": "Vertex Pharmaceuticals Incorporated",
+     "status": "ACTIVE",
+     "jurisdiction": "US-MA",
+     "last_update": null,
+     "hq": {
+      "city": "BOSTON",
+      "region": "US-MA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Constellation Brands": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:constellation-brands-lei-0",
+     "name": "Constellation Brands, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-NY",
+     "last_update": null,
+     "hq": {
+      "city": "VICTOR",
+      "region": "US-NY",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Constellation": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:constellation-energy-lei-0",
+     "name": "Constellation Energy Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "US-PA",
+     "last_update": null,
+     "hq": {
+      "city": "BALTIMORE",
+      "region": "US-MD",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Siemens": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:siemens-lei-0",
+     "name": "Siemens Aktiengesellschaft",
+     "status": "ACTIVE",
+     "jurisdiction": "DE",
+     "last_update": null,
+     "hq": {
+      "city": "MUNICH",
+      "region": "DE-BY",
+      "country": "DE",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:siemens-lei-1",
+     "name": "Siemens Healthineers AG",
+     "status": "ACTIVE",
+     "jurisdiction": "DE",
+     "last_update": null,
+     "hq": {
+      "city": "ERLANGEN",
+      "region": "DE-BY",
+      "country": "DE",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:siemens-lei-2",
+     "name": "Siemens Energy AG",
+     "status": "ACTIVE",
+     "jurisdiction": "DE",
+     "last_update": null,
+     "hq": {
+      "city": "MUNICH",
+      "region": "DE-BY",
+      "country": "DE",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Fox": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:fox-lei-0",
+     "name": "Fox Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "NEW YORK",
+      "region": "US-NY",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "ZoomInfo": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:zoominfo-lei-0",
+     "name": "ZoomInfo Technologies Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "VANCOUVER",
+      "region": "US-WA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Zoom": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:zoom-lei-0",
+     "name": "Zoom Communications, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SAN JOSE",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Samsung": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:samsung-lei-0",
+     "name": "Samsung Electronics Co., Ltd.",
+     "status": "ACTIVE",
+     "jurisdiction": "KR",
+     "last_update": null,
+     "hq": {
+      "city": "SUWON",
+      "region": "KR-41",
+      "country": "KR",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Delta Electronics": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:delta-electronics-lei-0",
+     "name": "Delta Electronics, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "TW",
+     "last_update": null,
+     "hq": {
+      "city": "TAIPEI",
+      "region": "TW-TPE",
+      "country": "TW",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Norwegian Cruise": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:norwegian-cruise-lei-0",
+     "name": "Norwegian Cruise Line Holdings Ltd.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "MIAMI",
+      "region": "US-FL",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Marriott Vacations": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:marriott-vacations-lei-0",
+     "name": "Marriott Vacations Worldwide Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "ORLANDO",
+      "region": "US-FL",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:marriott-vacations-lei-1",
+     "name": "Marriott International, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "BETHESDA",
+      "region": "US-MD",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Reliance Steel": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:reliance-steel-lei-0",
+     "name": "Reliance, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SCOTTSDALE",
+      "region": "US-AZ",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:reliance-steel-lei-1",
+     "name": "Reliance Industries Limited",
+     "status": "ACTIVE",
+     "jurisdiction": "IN",
+     "last_update": null,
+     "hq": {
+      "city": "MUMBAI",
+      "region": "IN-MH",
+      "country": "IN",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Reliance": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:reliance-industries-lei-0",
+     "name": "Reliance Industries Limited",
+     "status": "ACTIVE",
+     "jurisdiction": "IN",
+     "last_update": null,
+     "hq": {
+      "city": "MUMBAI",
+      "region": "IN-MH",
+      "country": "IN",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:reliance-industries-lei-1",
+     "name": "Reliance, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SCOTTSDALE",
+      "region": "US-AZ",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "T-Mobile": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:t-mobile-lei-0",
+     "name": "T-Mobile US, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "BELLEVUE",
+      "region": "US-WA",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:t-mobile-lei-1",
+     "name": "Deutsche Telekom AG",
+     "status": "ACTIVE",
+     "jurisdiction": "DE",
+     "last_update": null,
+     "hq": {
+      "city": "BONN",
+      "region": "DE-NW",
+      "country": "DE",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Ambev": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:ambev-lei-0",
+     "name": "Ambev S.A.",
+     "status": "ACTIVE",
+     "jurisdiction": "BR",
+     "last_update": null,
+     "hq": {
+      "city": "SAO PAULO",
+      "region": "BR-SP",
+      "country": "BR",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:ambev-lei-1",
+     "name": "Anheuser-Busch InBev SA/NV",
+     "status": "ACTIVE",
+     "jurisdiction": "BE",
+     "last_update": null,
+     "hq": {
+      "city": "LEUVEN",
+      "region": "BE-VBR",
+      "country": "BE",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Coca-Cola Consolidated": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:coke-consolidated-lei-0",
+     "name": "Coca-Cola Consolidated, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "CHARLOTTE",
+      "region": "US-NC",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Mobileye": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:mobileye-lei-0",
+     "name": "Mobileye Global Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "JERUSALEM",
+      "region": "IL-JM",
+      "country": "IL",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:mobileye-lei-1",
+     "name": "Mobileye N.V. (legacy)",
+     "status": "ACTIVE",
+     "jurisdiction": "NL",
+     "last_update": null,
+     "hq": {
+      "city": "JERUSALEM",
+      "region": "IL-JM",
+      "country": "IL",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Arm": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:arm-lei-0",
+     "name": "Arm Limited",
+     "status": "ACTIVE",
+     "jurisdiction": "GB",
+     "last_update": null,
+     "hq": {
+      "city": "CAMBRIDGE",
+      "region": "GB-ENG",
+      "country": "GB",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:arm-lei-1",
+     "name": "SoftBank Group Corp.",
+     "status": "ACTIVE",
+     "jurisdiction": "JP",
+     "last_update": null,
+     "hq": {
+      "city": "TOKYO",
+      "region": "JP-13",
+      "country": "JP",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Maruti Suzuki": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:maruti-lei-0",
+     "name": "Maruti Suzuki India Limited",
+     "status": "ACTIVE",
+     "jurisdiction": "IN",
+     "last_update": null,
+     "hq": {
+      "city": "NEW DELHI",
+      "region": "IN-DL",
+      "country": "IN",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:maruti-lei-1",
+     "name": "Suzuki Motor Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "JP",
+     "last_update": null,
+     "hq": {
+      "city": "HAMAMATSU",
+      "region": "JP-22",
+      "country": "JP",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Southern Copper": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:southern-copper-lei-0",
+     "name": "Southern Copper Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "PHOENIX",
+      "region": "US-AZ",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:southern-copper-lei-1",
+     "name": "Grupo México, S.A.B. de C.V.",
+     "status": "ACTIVE",
+     "jurisdiction": "MX",
+     "last_update": null,
+     "hq": {
+      "city": "MEXICO CITY",
+      "region": "MX-CMX",
+      "country": "MX",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Tencent Music": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:tencent-music-lei-0",
+     "name": "Tencent Music Entertainment Group",
+     "status": "ACTIVE",
+     "jurisdiction": "KY",
+     "last_update": null,
+     "hq": {
+      "city": "SHENZHEN",
+      "region": "CN-44",
+      "country": "CN",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:tencent-music-lei-1",
+     "name": "Tencent Holdings Limited",
+     "status": "ACTIVE",
+     "jurisdiction": "KY",
+     "last_update": null,
+     "hq": {
+      "city": "SHENZHEN",
+      "region": "CN-44",
+      "country": "CN",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Google": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:google-lei-0",
+     "name": "Google LLC",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "MOUNTAIN VIEW",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:google-lei-1",
+     "name": "Alphabet Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "MOUNTAIN VIEW",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Fresenius Medical Care": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:fresenius-medical-lei-0",
+     "name": "Fresenius Medical Care AG",
+     "status": "ACTIVE",
+     "jurisdiction": "DE",
+     "last_update": null,
+     "hq": {
+      "city": "BAD HOMBURG",
+      "region": "DE-HE",
+      "country": "DE",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:fresenius-medical-lei-1",
+     "name": "Fresenius SE & Co. KGaA",
+     "status": "ACTIVE",
+     "jurisdiction": "DE",
+     "last_update": null,
+     "hq": {
+      "city": "BAD HOMBURG",
+      "region": "DE-HE",
+      "country": "DE",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "AbbVie": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:abbvie-lei-0",
+     "name": "AbbVie Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "NORTH CHICAGO",
+      "region": "US-IL",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:abbvie-lei-1",
+     "name": "Abbott Laboratories",
+     "status": "ACTIVE",
+     "jurisdiction": "US-IL",
+     "last_update": null,
+     "hq": {
+      "city": "ABBOTT PARK",
+      "region": "US-IL",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Solstice Advanced Materials": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:solstice-lei-0",
+     "name": "Solstice Advanced Materials Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "MORRIS PLAINS",
+      "region": "US-NJ",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Sandisk": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:sandisk-lei-0",
+     "name": "Sandisk Corp",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "MILPITAS",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Qnity": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:qnity-lei-0",
+     "name": "Qnity Electronics, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "WILMINGTON",
+      "region": "US-DE",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Yum China": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:yum-china-lei-0",
+     "name": "Yum China Holdings, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SHANGHAI",
+      "region": "CN-31",
+      "country": "CN",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:yum-china-lei-1",
+     "name": "Yum! Brands, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-NC",
+     "last_update": null,
+     "hq": {
+      "city": "LOUISVILLE",
+      "region": "US-KY",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Kenvue": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:kenvue-lei-0",
+     "name": "Kenvue Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SUMMIT",
+      "region": "US-NJ",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Ferrari": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:ferrari-lei-0",
+     "name": "Ferrari N.V.",
+     "status": "ACTIVE",
+     "jurisdiction": "NL",
+     "last_update": null,
+     "hq": {
+      "city": "MARANELLO",
+      "region": "IT-45",
+      "country": "IT",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Lionsgate": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:lionsgate-lei-0",
+     "name": "Lionsgate Studios Corp",
+     "status": "ACTIVE",
+     "jurisdiction": "CA-BC",
+     "last_update": null,
+     "hq": {
+      "city": "VANCOUVER",
+      "region": "CA-BC",
+      "country": "CA",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "WK Kellogg": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:wk-kellogg-lei-0",
+     "name": "WK Kellogg Co",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "BATTLE CREEK",
+      "region": "US-MI",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "RTX": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:rtx-lei-0",
+     "name": "RTX Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "ARLINGTON",
+      "region": "US-VA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "SLB": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:slb-lei-0",
+     "name": "SLB",
+     "status": "ACTIVE",
+     "jurisdiction": "CW",
+     "last_update": null,
+     "hq": {
+      "city": "HOUSTON",
+      "region": "US-TX",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Shell": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:shell-lei-0",
+     "name": "Shell plc",
+     "status": "ACTIVE",
+     "jurisdiction": "GB",
+     "last_update": null,
+     "hq": {
+      "city": "LONDON",
+      "region": "GB-LND",
+      "country": "GB",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "NatWest": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:natwest-lei-0",
+     "name": "NatWest Group plc",
+     "status": "ACTIVE",
+     "jurisdiction": "GB",
+     "last_update": null,
+     "hq": {
+      "city": "EDINBURGH",
+      "region": "GB-SCT",
+      "country": "GB",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:natwest-lei-1",
+     "name": "National Westminster Bank Plc",
+     "status": "ACTIVE",
+     "jurisdiction": "GB",
+     "last_update": null,
+     "hq": {
+      "city": "LONDON",
+      "region": "GB-LND",
+      "country": "GB",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Elevance": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:elevance-lei-0",
+     "name": "Elevance Health, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-IN",
+     "last_update": null,
+     "hq": {
+      "city": "INDIANAPOLIS",
+      "region": "US-IN",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "onsemi": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:onsemi-lei-0",
+     "name": "ON Semiconductor Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SCOTTSDALE",
+      "region": "US-AZ",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "PDD": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:pdd-lei-0",
+     "name": "PDD Holdings Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "KY",
+     "last_update": null,
+     "hq": {
+      "city": "DUBLIN",
+      "region": "IE-D",
+      "country": "IE",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Nebius": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:nebius-lei-0",
+     "name": "Nebius Group N.V.",
+     "status": "ACTIVE",
+     "jurisdiction": "NL",
+     "last_update": null,
+     "hq": {
+      "city": "AMSTERDAM",
+      "region": "NL-NH",
+      "country": "NL",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "GE": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:ge-lei-0",
+     "name": "GE Aerospace",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "CINCINNATI",
+      "region": "US-OH",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:ge-lei-1",
+     "name": "GE Vernova Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "CAMBRIDGE",
+      "region": "US-MA",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:ge-lei-2",
+     "name": "GE HealthCare Technologies Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "CHICAGO",
+      "region": "US-IL",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Mercedes-Benz": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:mercedes-lei-0",
+     "name": "Mercedes-Benz Group AG",
+     "status": "ACTIVE",
+     "jurisdiction": "DE",
+     "last_update": null,
+     "hq": {
+      "city": "STUTTGART",
+      "region": "DE-BW",
+      "country": "DE",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:mercedes-lei-1",
+     "name": "Daimler Truck Holding AG",
+     "status": "ACTIVE",
+     "jurisdiction": "DE",
+     "last_update": null,
+     "hq": {
+      "city": "STUTTGART",
+      "region": "DE-BW",
+      "country": "DE",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "VMware": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:vmware-lei-0",
+     "name": "VMware, Inc. (now VMware LLC)",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "PALO ALTO",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:vmware-lei-1",
+     "name": "Broadcom Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "PALO ALTO",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Credit Suisse": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:credit-suisse-lei-0",
+     "name": "Credit Suisse AG",
+     "status": "ACTIVE",
+     "jurisdiction": "CH",
+     "last_update": null,
+     "hq": {
+      "city": "ZURICH",
+      "region": "CH-ZH",
+      "country": "CH",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:credit-suisse-lei-1",
+     "name": "UBS Group AG",
+     "status": "ACTIVE",
+     "jurisdiction": "CH",
+     "last_update": null,
+     "hq": {
+      "city": "ZURICH",
+      "region": "CH-ZH",
+      "country": "CH",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Activision": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:activision-lei-0",
+     "name": "Activision Blizzard, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SANTA MONICA",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "United States Steel": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:us-steel-lei-0",
+     "name": "United States Steel Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "PITTSBURGH",
+      "region": "US-PA",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:us-steel-lei-1",
+     "name": "Nippon Steel Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "JP",
+     "last_update": null,
+     "hq": {
+      "city": "TOKYO",
+      "region": "JP-13",
+      "country": "JP",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Kellanova": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:kellanova-lei-0",
+     "name": "Kellanova",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "CHICAGO",
+      "region": "US-IL",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:kellanova-lei-1",
+     "name": "WK Kellogg Co",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "BATTLE CREEK",
+      "region": "US-MI",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Splunk": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:splunk-lei-0",
+     "name": "Splunk Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SAN FRANCISCO",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:splunk-lei-1",
+     "name": "Cisco Systems, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-CA",
+     "last_update": null,
+     "hq": {
+      "city": "SAN JOSE",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Juniper": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:juniper-lei-0",
+     "name": "Juniper Networks, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SUNNYVALE",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:juniper-lei-1",
+     "name": "Hewlett Packard Enterprise Company",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SPRING",
+      "region": "US-TX",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "HashiCorp": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:hashicorp-lei-0",
+     "name": "HashiCorp, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "SAN FRANCISCO",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:hashicorp-lei-1",
+     "name": "International Business Machines Corporation",
+     "status": "ACTIVE",
+     "jurisdiction": "US-NY",
+     "last_update": null,
+     "hq": {
+      "city": "ARMONK",
+      "region": "US-NY",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Bed Bath & Beyond": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:bedbath-lei-0",
+     "name": "Bed Bath & Beyond, Inc. (formerly Overstock.com)",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "MURRAY",
+      "region": "US-UT",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Facebook": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:facebook-lei-0",
+     "name": "Meta Platforms, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "MENLO PARK",
+      "region": "US-CA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Toast": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:toast-lei-0",
+     "name": "Toast, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "BOSTON",
+      "region": "US-MA",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "SoftBank": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:softbank-corp-lei-0",
+     "name": "SoftBank Corp.",
+     "status": "ACTIVE",
+     "jurisdiction": "JP",
+     "last_update": null,
+     "hq": {
+      "city": "TOKYO",
+      "region": "JP-13",
+      "country": "JP",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:softbank-corp-lei-1",
+     "name": "SoftBank Group Corp.",
+     "status": "ACTIVE",
+     "jurisdiction": "JP",
+     "last_update": null,
+     "hq": {
+      "city": "TOKYO",
+      "region": "JP-13",
+      "country": "JP",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "Hartford": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:hartford-lei-0",
+     "name": "The Hartford Insurance Group, Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "HARTFORD",
+      "region": "US-CT",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "RBC": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:rbc-lei-0",
+     "name": "Royal Bank of Canada",
+     "status": "ACTIVE",
+     "jurisdiction": "CA",
+     "last_update": null,
+     "hq": {
+      "city": "TORONTO",
+      "region": "CA-ON",
+      "country": "CA",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "AT&T": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:att-lei-0",
+     "name": "AT&T Inc.",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "DALLAS",
+      "region": "US-TX",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "BP": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:bp-lei-0",
+     "name": "BP p.l.c.",
+     "status": "ACTIVE",
+     "jurisdiction": "GB",
+     "last_update": null,
+     "hq": {
+      "city": "LONDON",
+      "region": "GB-LND",
+      "country": "GB",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "UBS": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:ubs-lei-0",
+     "name": "UBS Group AG",
+     "status": "ACTIVE",
+     "jurisdiction": "CH",
+     "last_update": null,
+     "hq": {
+      "city": "ZURICH",
+      "region": "CH-ZH",
+      "country": "CH",
+      "addressLines": []
+     }
+    },
+    {
+     "lei": "CURATED:ubs-lei-1",
+     "name": "UBS AG",
+     "status": "ACTIVE",
+     "jurisdiction": "CH",
+     "last_update": null,
+     "hq": {
+      "city": "ZURICH",
+      "region": "CH-ZH",
+      "country": "CH",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  },
+  "GM": {
+   "_curation": "hand-authored from GLEIF public record structure on 2026-12-03; replace by running public_snapshot_collector; legal name + jurisdiction + HQ asserted from public record; lei is a CURATED placeholder (LEI not observed live), last_update not recorded",
+   "candidates": [
+    {
+     "lei": "CURATED:gm-lei-0",
+     "name": "General Motors Company",
+     "status": "ACTIVE",
+     "jurisdiction": "US-DE",
+     "last_update": null,
+     "hq": {
+      "city": "DETROIT",
+      "region": "US-MI",
+      "country": "US",
+      "addressLines": []
+     }
+    }
+   ],
+   "chosen": null
+  }
+ },
+ "wikidata": {
+  "Boeing": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q212431",
+     "label": "Boeing",
+     "desc": "American aerospace and defense corporation",
+     "website": "https://www.boeing.com/",
+     "websites": [
+      "https://www.boeing.com/"
+     ],
+     "hq_city": "Arlington",
+     "hq_state": "Virginia",
+     "founded_year": 1916
+    }
+   ],
+   "chosen": null
+  },
+  "PepsiCo": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q163116",
+     "label": "PepsiCo",
+     "desc": "American multinational food and beverage corporation",
+     "website": "https://www.pepsico.com/",
+     "websites": [
+      "https://www.pepsico.com/"
+     ],
+     "hq_city": "Purchase",
+     "hq_state": "New York",
+     "founded_year": 1965
+    }
+   ],
+   "chosen": null
+  },
+  "IBM": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q37156",
+     "label": "IBM",
+     "desc": "American multinational technology corporation",
+     "website": "https://www.ibm.com/",
+     "websites": [
+      "https://www.ibm.com/"
+     ],
+     "hq_city": "Armonk",
+     "hq_state": "New York",
+     "founded_year": 1911
+    }
+   ],
+   "chosen": null
+  },
+  "Visa": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q328756",
+     "label": "Visa Inc.",
+     "desc": "American multinational financial services corporation",
+     "website": "https://www.visa.com/",
+     "websites": [
+      "https://www.visa.com/"
+     ],
+     "hq_city": "San Francisco",
+     "hq_state": "California",
+     "founded_year": 1958
+    }
+   ],
+   "chosen": null
+  },
+  "ExxonMobil": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q156238",
+     "label": "ExxonMobil",
+     "desc": "American multinational oil and gas corporation",
+     "website": "https://corporate.exxonmobil.com/",
+     "websites": [
+      "https://corporate.exxonmobil.com/",
+      "https://www.exxonmobil.com/"
+     ],
+     "hq_city": "Spring",
+     "hq_state": "Texas",
+     "founded_year": 1999
+    }
+   ],
+   "chosen": null
+  },
+  "McDonald's": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q38076",
+     "label": "McDonald's",
+     "desc": "American fast food corporation",
+     "website": "https://www.mcdonalds.com/",
+     "websites": [
+      "https://www.mcdonalds.com/"
+     ],
+     "hq_city": "Chicago",
+     "hq_state": "Illinois",
+     "founded_year": 1955
+    }
+   ],
+   "chosen": null
+  },
+  "TSMC": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q739923",
+     "label": "TSMC",
+     "desc": "Taiwanese semiconductor foundry",
+     "website": "https://www.tsmc.com/",
+     "websites": [
+      "https://www.tsmc.com/"
+     ],
+     "hq_city": "Hsinchu",
+     "hq_state": "Taiwan",
+     "founded_year": 1987
+    }
+   ],
+   "chosen": null
+  },
+  "Sanofi": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q579205",
+     "label": "Sanofi",
+     "desc": "French multinational pharmaceutical company",
+     "website": "https://www.sanofi.com/",
+     "websites": [
+      "https://www.sanofi.com/"
+     ],
+     "hq_city": "Paris",
+     "hq_state": "Île-de-France",
+     "founded_year": 1973
+    }
+   ],
+   "chosen": null
+  },
+  "Diageo": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q666803",
+     "label": "Diageo",
+     "desc": "British multinational alcoholic beverage company",
+     "website": "https://www.diageo.com/",
+     "websites": [
+      "https://www.diageo.com/"
+     ],
+     "hq_city": "London",
+     "hq_state": "England",
+     "founded_year": 1997
+    }
+   ],
+   "chosen": null
+  },
+  "América Móvil": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q465084",
+     "label": "América Móvil",
+     "desc": "Mexican telecommunications corporation",
+     "website": "https://www.americamovil.com/",
+     "websites": [
+      "https://www.americamovil.com/"
+     ],
+     "hq_city": "Mexico City",
+     "hq_state": "Mexico City",
+     "founded_year": 2000
+    }
+   ],
+   "chosen": null
+  },
+  "Nestlé": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q160746",
+     "label": "Nestlé",
+     "desc": "Swiss multinational food and drink company",
+     "website": "https://www.nestle.com/",
+     "websites": [
+      "https://www.nestle.com/"
+     ],
+     "hq_city": "Vevey",
+     "hq_state": "Vaud",
+     "founded_year": 1866
+    }
+   ],
+   "chosen": null
+  },
+  "Tesco": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q487494",
+     "label": "Tesco",
+     "desc": "British multinational groceries and general merchandise retailer",
+     "website": "https://www.tesco.com/",
+     "websites": [
+      "https://www.tesco.com/"
+     ],
+     "hq_city": "Welwyn Garden City",
+     "hq_state": "England",
+     "founded_year": 1919
+    }
+   ],
+   "chosen": null
+  },
+  "Merck": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q126973",
+     "label": "Merck & Co.",
+     "desc": "American multinational pharmaceutical company",
+     "website": "https://www.merck.com/",
+     "websites": [
+      "https://www.merck.com/"
+     ],
+     "hq_city": "Rahway",
+     "hq_state": "New Jersey",
+     "founded_year": 1891
+    },
+    {
+     "id": "Q150441",
+     "label": "Merck KGaA",
+     "desc": "German multinational science and technology company",
+     "website": "https://www.emdgroup.com/",
+     "websites": [
+      "https://www.emdgroup.com/"
+     ],
+     "hq_city": "Darmstadt",
+     "hq_state": "Hesse",
+     "founded_year": 1668
+    }
+   ],
+   "chosen": null
+  },
+  "Merck KGaA": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q150441",
+     "label": "Merck KGaA",
+     "desc": "German multinational science and technology company",
+     "website": "https://www.emdgroup.com/",
+     "websites": [
+      "https://www.emdgroup.com/",
+      "https://www.merckgroup.com/"
+     ],
+     "hq_city": "Darmstadt",
+     "hq_state": "Hesse",
+     "founded_year": 1668
+    },
+    {
+     "id": "Q126973",
+     "label": "Merck & Co.",
+     "desc": "American multinational pharmaceutical company",
+     "website": "https://www.merck.com/",
+     "websites": [
+      "https://www.merck.com/"
+     ],
+     "hq_city": "Rahway",
+     "hq_state": "New Jersey",
+     "founded_year": 1891
+    }
+   ],
+   "chosen": null
+  },
+  "Prudential": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q607187",
+     "label": "Prudential Financial",
+     "desc": "American insurance company",
+     "website": "https://www.prudential.com/",
+     "websites": [
+      "https://www.prudential.com/"
+     ],
+     "hq_city": "Newark",
+     "hq_state": "New Jersey",
+     "founded_year": 1875
+    },
+    {
+     "id": "Q1435127",
+     "label": "Prudential plc",
+     "desc": "British multinational insurance company",
+     "website": "https://www.prudentialplc.com/",
+     "websites": [
+      "https://www.prudentialplc.com/"
+     ],
+     "hq_city": "London",
+     "hq_state": "England",
+     "founded_year": 1848
+    }
+   ],
+   "chosen": null
+  },
+  "Prudential plc": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q1435127",
+     "label": "Prudential plc",
+     "desc": "British multinational insurance company",
+     "website": "https://www.prudentialplc.com/",
+     "websites": [
+      "https://www.prudentialplc.com/"
+     ],
+     "hq_city": "London",
+     "hq_state": "England",
+     "founded_year": 1848
+    }
+   ],
+   "chosen": null
+  },
+  "Volvo": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q164552",
+     "label": "Volvo",
+     "desc": "Swedish multinational manufacturing corporation",
+     "website": "https://www.volvogroup.com/",
+     "websites": [
+      "https://www.volvogroup.com/",
+      "https://www.volvo.com/"
+     ],
+     "hq_city": "Gothenburg",
+     "hq_state": "Västra Götaland",
+     "founded_year": 1927
+    },
+    {
+     "id": "Q174185",
+     "label": "Volvo Cars",
+     "desc": "Swedish automobile manufacturer",
+     "website": "https://www.volvocars.com/",
+     "websites": [
+      "https://www.volvocars.com/"
+     ],
+     "hq_city": "Gothenburg",
+     "hq_state": "Västra Götaland",
+     "founded_year": 1927
+    }
+   ],
+   "chosen": null
+  },
+  "Rolls-Royce": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q234539",
+     "label": "Rolls-Royce Holdings",
+     "desc": "British aerospace and defence company",
+     "website": "https://www.rolls-royce.com/",
+     "websites": [
+      "https://www.rolls-royce.com/"
+     ],
+     "hq_city": "London",
+     "hq_state": "England",
+     "founded_year": 1906
+    },
+    {
+     "id": "CURATED:rolls-royce-motor-cars",
+     "label": "Rolls-Royce Motor Cars",
+     "desc": "British luxury car maker, BMW subsidiary",
+     "website": "https://www.rolls-roycemotorcars.com/",
+     "websites": [
+      "https://www.rolls-roycemotorcars.com/"
+     ],
+     "hq_city": "Goodwood",
+     "hq_state": "England",
+     "founded_year": 1998
+    }
+   ],
+   "chosen": null
+  },
+  "Pandora": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q827758",
+     "label": "Pandora A/S",
+     "desc": "Danish jewellery manufacturer and retailer",
+     "website": "https://pandoragroup.com/",
+     "websites": [
+      "https://pandoragroup.com/",
+      "https://pandora.net/"
+     ],
+     "hq_city": "Copenhagen",
+     "hq_state": "Capital Region of Denmark",
+     "founded_year": 1982
+    },
+    {
+     "id": "Q3559839",
+     "label": "Pandora",
+     "desc": "American music streaming service, subsidiary of Sirius XM",
+     "website": "https://www.pandora.com/",
+     "websites": [
+      "https://www.pandora.com/"
+     ],
+     "hq_city": "Oakland",
+     "hq_state": "California",
+     "founded_year": 2000
+    }
+   ],
+   "chosen": null
+  },
+  "Compass": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q28034610",
+     "label": "Compass",
+     "desc": "American real estate technology company",
+     "website": "https://www.compass.com/",
+     "websites": [
+      "https://www.compass.com/"
+     ],
+     "hq_city": "New York City",
+     "hq_state": "New York",
+     "founded_year": 2012
+    },
+    {
+     "id": "Q29814",
+     "label": "Compass Group",
+     "desc": "British multinational contract foodservice company",
+     "website": "https://www.compass-group.com/",
+     "websites": [
+      "https://www.compass-group.com/"
+     ],
+     "hq_city": "Chertsey",
+     "hq_state": "England",
+     "founded_year": 1941
+    }
+   ],
+   "chosen": null
+  },
+  "Planet": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q23010556",
+     "label": "Planet Labs",
+     "desc": "American public benefit corporation operating imaging satellites",
+     "website": "https://www.planet.com/",
+     "websites": [
+      "https://www.planet.com/"
+     ],
+     "hq_city": "San Francisco",
+     "hq_state": "California",
+     "founded_year": 2010
+    },
+    {
+     "id": "Q1087380",
+     "label": "Planet Fitness",
+     "desc": "American fitness center franchisor",
+     "website": "https://www.planetfitness.com/",
+     "websites": [
+      "https://www.planetfitness.com/"
+     ],
+     "hq_city": "Hampton",
+     "hq_state": "New Hampshire",
+     "founded_year": 1992
+    }
+   ],
+   "chosen": null
+  },
+  "Snap": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q22907179",
+     "label": "Snap Inc.",
+     "desc": "American camera and social media company",
+     "website": "https://www.snap.com/",
+     "websites": [
+      "https://www.snap.com/"
+     ],
+     "hq_city": "Santa Monica",
+     "hq_state": "California",
+     "founded_year": 2011
+    },
+    {
+     "id": "Q1717921",
+     "label": "Snap-on",
+     "desc": "American tool manufacturer",
+     "website": "https://www.snapon.com/",
+     "websites": [
+      "https://www.snapon.com/"
+     ],
+     "hq_city": "Kenosha",
+     "hq_state": "Wisconsin",
+     "founded_year": 1920
+    }
+   ],
+   "chosen": null
+  },
+  "AMC": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q4656935",
+     "label": "AMC Theatres",
+     "desc": "American movie theater chain",
+     "website": "https://www.amctheatres.com/",
+     "websites": [
+      "https://www.amctheatres.com/"
+     ],
+     "hq_city": "Leawood",
+     "hq_state": "Kansas",
+     "founded_year": 1920
+    },
+    {
+     "id": "Q786900",
+     "label": "AMC Networks",
+     "desc": "American entertainment company",
+     "website": "https://www.amcnetworks.com/",
+     "websites": [
+      "https://www.amcnetworks.com/"
+     ],
+     "hq_city": "New York City",
+     "hq_state": "New York",
+     "founded_year": 1980
+    }
+   ],
+   "chosen": null
+  },
+  "Apollo": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q4780718",
+     "label": "Apollo Global Management",
+     "desc": "American alternative asset manager",
+     "website": "https://www.apollo.com/",
+     "websites": [
+      "https://www.apollo.com/"
+     ],
+     "hq_city": "New York City",
+     "hq_state": "New York",
+     "founded_year": 1990
+    },
+    {
+     "id": "CURATED:apollo-hospitals",
+     "label": "Apollo Hospitals",
+     "desc": "Indian hospital chain",
+     "website": "https://www.apollohospitals.com/",
+     "websites": [
+      "https://www.apollohospitals.com/"
+     ],
+     "hq_city": "Chennai",
+     "hq_state": "Tamil Nadu",
+     "founded_year": 1983
+    }
+   ],
+   "chosen": null
+  },
+  "Vertex": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03 (wbsearchentities 'Vertex' observed live 2026-12-03: Vertex Pharmaceuticals Q2744099 is the top hit; Vertex Inc. has no Wikidata item -> CURATED id); replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "CURATED:vertex-inc",
+     "label": "Vertex Inc.",
+     "desc": "American tax technology company",
+     "website": "https://www.vertexinc.com/",
+     "websites": [
+      "https://www.vertexinc.com/",
+      "https://www.vertex.com/"
+     ],
+     "hq_city": "King of Prussia",
+     "hq_state": "Pennsylvania",
+     "founded_year": 1978
+    },
+    {
+     "id": "Q2744099",
+     "label": "Vertex Pharmaceuticals",
+     "desc": "American biotech company",
+     "website": "https://www.vrtx.com/",
+     "websites": [
+      "https://www.vrtx.com/"
+     ],
+     "hq_city": "Boston",
+     "hq_state": "Massachusetts",
+     "founded_year": 1989
+    }
+   ],
+   "chosen": null
+  },
+  "Constellation Brands": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q5164340",
+     "label": "Constellation Brands",
+     "desc": "American beverage alcohol company",
+     "website": "https://www.cbrands.com/",
+     "websites": [
+      "https://www.cbrands.com/"
+     ],
+     "hq_city": "Victor",
+     "hq_state": "New York",
+     "founded_year": 1945
+    },
+    {
+     "id": "Q110861459",
+     "label": "Constellation Energy",
+     "desc": "American energy company spun off from Exelon",
+     "website": "https://www.constellationenergy.com/",
+     "websites": [
+      "https://www.constellationenergy.com/"
+     ],
+     "hq_city": "Baltimore",
+     "hq_state": "Maryland",
+     "founded_year": 2022
+    }
+   ],
+   "chosen": null
+  },
+  "Constellation": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q110861459",
+     "label": "Constellation Energy",
+     "desc": "American energy company spun off from Exelon",
+     "website": "https://www.constellationenergy.com/",
+     "websites": [
+      "https://www.constellationenergy.com/"
+     ],
+     "hq_city": "Baltimore",
+     "hq_state": "Maryland",
+     "founded_year": 2022
+    },
+    {
+     "id": "Q5164340",
+     "label": "Constellation Brands",
+     "desc": "American beverage alcohol company",
+     "website": "https://www.cbrands.com/",
+     "websites": [
+      "https://www.cbrands.com/"
+     ],
+     "hq_city": "Victor",
+     "hq_state": "New York",
+     "founded_year": 1945
+    }
+   ],
+   "chosen": null
+  },
+  "Siemens": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q68326",
+     "label": "Siemens",
+     "desc": "German multinational technology conglomerate",
+     "website": "https://www.siemens.com/",
+     "websites": [
+      "https://www.siemens.com/"
+     ],
+     "hq_city": "Munich",
+     "hq_state": "Bavaria",
+     "founded_year": 1847
+    },
+    {
+     "id": "Q1681014",
+     "label": "Siemens Healthineers",
+     "desc": "German medical technology company",
+     "website": "https://www.siemens-healthineers.com/",
+     "websites": [
+      "https://www.siemens-healthineers.com/"
+     ],
+     "hq_city": "Erlangen",
+     "hq_state": "Bavaria",
+     "founded_year": 2015
+    },
+    {
+     "id": "Q55259100",
+     "label": "Siemens Energy",
+     "desc": "German energy technology company",
+     "website": "https://www.siemens-energy.com/",
+     "websites": [
+      "https://www.siemens-energy.com/"
+     ],
+     "hq_city": "Munich",
+     "hq_state": "Bavaria",
+     "founded_year": 2020
+    }
+   ],
+   "chosen": null
+  },
+  "Fox": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q64539559",
+     "label": "Fox Corporation",
+     "desc": "American mass media company",
+     "website": "https://www.foxcorporation.com/",
+     "websites": [
+      "https://www.foxcorporation.com/",
+      "https://www.fox.com/"
+     ],
+     "hq_city": "New York City",
+     "hq_state": "New York",
+     "founded_year": 2019
+    },
+    {
+     "id": "Q3422227",
+     "label": "Foxconn",
+     "desc": "Taiwanese electronics manufacturer",
+     "website": "https://www.foxconn.com/",
+     "websites": [
+      "https://www.foxconn.com/"
+     ],
+     "hq_city": "New Taipei",
+     "hq_state": "Taiwan",
+     "founded_year": 1974
+    }
+   ],
+   "chosen": null
+  },
+  "ZoomInfo": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q96100384",
+     "label": "ZoomInfo",
+     "desc": "American software and data company",
+     "website": "https://www.zoominfo.com/",
+     "websites": [
+      "https://www.zoominfo.com/"
+     ],
+     "hq_city": "Vancouver",
+     "hq_state": "Washington",
+     "founded_year": 2007
+    },
+    {
+     "id": "Q64316751",
+     "label": "Zoom Communications",
+     "desc": "American videoconferencing company",
+     "website": "https://www.zoom.us/",
+     "websites": [
+      "https://www.zoom.us/"
+     ],
+     "hq_city": "San Jose",
+     "hq_state": "California",
+     "founded_year": 2011
+    }
+   ],
+   "chosen": null
+  },
+  "Zoom": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q64316751",
+     "label": "Zoom Communications",
+     "desc": "American videoconferencing company (renamed from Zoom Video Communications 2024)",
+     "website": "https://www.zoom.us/",
+     "websites": [
+      "https://www.zoom.us/"
+     ],
+     "hq_city": "San Jose",
+     "hq_state": "California",
+     "founded_year": 2011
+    },
+    {
+     "id": "Q96100384",
+     "label": "ZoomInfo",
+     "desc": "American software and data company",
+     "website": "https://www.zoominfo.com/",
+     "websites": [
+      "https://www.zoominfo.com/"
+     ],
+     "hq_city": "Vancouver",
+     "hq_state": "Washington",
+     "founded_year": 2007
+    }
+   ],
+   "chosen": null
+  },
+  "Samsung": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q207342",
+     "label": "Samsung Electronics",
+     "desc": "South Korean multinational electronics corporation",
+     "website": "https://www.samsung.com/",
+     "websites": [
+      "https://www.samsung.com/"
+     ],
+     "hq_city": "Suwon",
+     "hq_state": "Gyeonggi Province",
+     "founded_year": 1969
+    },
+    {
+     "id": "Q1065434",
+     "label": "Samsung",
+     "desc": "South Korean multinational conglomerate (chaebol)",
+     "website": "https://www.samsung.com/",
+     "websites": [
+      "https://www.samsung.com/"
+     ],
+     "hq_city": "Seoul",
+     "hq_state": "Seoul",
+     "founded_year": 1938
+    }
+   ],
+   "chosen": null
+  },
+  "Delta Electronics": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q714031",
+     "label": "Delta Electronics",
+     "desc": "Taiwanese electronics manufacturing company",
+     "website": "https://www.deltaww.com/",
+     "websites": [
+      "https://www.deltaww.com/"
+     ],
+     "hq_city": "Taipei",
+     "hq_state": "Taiwan",
+     "founded_year": 1971
+    },
+    {
+     "id": "Q188920",
+     "label": "Delta Air Lines",
+     "desc": "major airline of the United States",
+     "website": "https://www.delta.com/",
+     "websites": [
+      "https://www.delta.com/"
+     ],
+     "hq_city": "Atlanta",
+     "hq_state": "Georgia",
+     "founded_year": 1924
+    }
+   ],
+   "chosen": null
+  },
+  "Norwegian Cruise": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q1289501",
+     "label": "Norwegian Cruise Line Holdings",
+     "desc": "American cruise line holding company",
+     "website": "https://www.nclhltd.com/",
+     "websites": [
+      "https://www.nclhltd.com/",
+      "https://www.nclh.com/"
+     ],
+     "hq_city": "Miami",
+     "hq_state": "Florida",
+     "founded_year": 1966
+    },
+    {
+     "id": "Q1336678",
+     "label": "Norwegian Air Shuttle",
+     "desc": "Norwegian low-cost airline",
+     "website": "https://www.norwegian.com/",
+     "websites": [
+      "https://www.norwegian.com/"
+     ],
+     "hq_city": "Fornebu",
+     "hq_state": "Akershus",
+     "founded_year": 1993
+    }
+   ],
+   "chosen": null
+  },
+  "Marriott Vacations": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q6774193",
+     "label": "Marriott Vacations Worldwide",
+     "desc": "American timeshare company",
+     "website": "https://www.marriottvacationsworldwide.com/",
+     "websites": [
+      "https://www.marriottvacationsworldwide.com/"
+     ],
+     "hq_city": "Orlando",
+     "hq_state": "Florida",
+     "founded_year": 2011
+    },
+    {
+     "id": "Q2062168",
+     "label": "Marriott International",
+     "desc": "American multinational hospitality company",
+     "website": "https://www.marriott.com/",
+     "websites": [
+      "https://www.marriott.com/"
+     ],
+     "hq_city": "Bethesda",
+     "hq_state": "Maryland",
+     "founded_year": 1927
+    }
+   ],
+   "chosen": null
+  },
+  "Reliance Steel": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03 (wbsearchentities 'Reliance Steel' observed live 2026-12-03: top hit Q7311031 Reliance, Inc. (steel manufacturer)); replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q7311031",
+     "label": "Reliance, Inc.",
+     "desc": "American metals service center company (renamed from Reliance Steel & Aluminum 2024)",
+     "website": "https://www.rsac.com/",
+     "websites": [
+      "https://www.rsac.com/"
+     ],
+     "hq_city": "Scottsdale",
+     "hq_state": "Arizona",
+     "founded_year": 1939
+    },
+    {
+     "id": "Q1410524",
+     "label": "Reliance Industries",
+     "desc": "Indian multinational conglomerate",
+     "website": "https://www.ril.com/",
+     "websites": [
+      "https://www.ril.com/"
+     ],
+     "hq_city": "Mumbai",
+     "hq_state": "Maharashtra",
+     "founded_year": 1966
+    }
+   ],
+   "chosen": null
+  },
+  "Reliance": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q1410524",
+     "label": "Reliance Industries",
+     "desc": "Indian multinational conglomerate",
+     "website": "https://www.ril.com/",
+     "websites": [
+      "https://www.ril.com/"
+     ],
+     "hq_city": "Mumbai",
+     "hq_state": "Maharashtra",
+     "founded_year": 1966
+    },
+    {
+     "id": "Q7311031",
+     "label": "Reliance, Inc.",
+     "desc": "American metals service center company",
+     "website": "https://www.rsac.com/",
+     "websites": [
+      "https://www.rsac.com/"
+     ],
+     "hq_city": "Scottsdale",
+     "hq_state": "Arizona",
+     "founded_year": 1939
+    }
+   ],
+   "chosen": null
+  },
+  "T-Mobile": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q611905",
+     "label": "T-Mobile US",
+     "desc": "American wireless network operator",
+     "website": "https://www.t-mobile.com/",
+     "websites": [
+      "https://www.t-mobile.com/"
+     ],
+     "hq_city": "Bellevue",
+     "hq_state": "Washington",
+     "founded_year": 1994
+    }
+   ],
+   "chosen": null
+  },
+  "Ambev": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q470783",
+     "label": "Ambev",
+     "desc": "Brazilian brewing company, subsidiary of AB InBev",
+     "website": "https://www.ambev.com/",
+     "websites": [
+      "https://www.ambev.com/"
+     ],
+     "hq_city": "São Paulo",
+     "hq_state": "São Paulo",
+     "founded_year": 1999
+    }
+   ],
+   "chosen": null
+  },
+  "Coca-Cola Consolidated": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q5012919",
+     "label": "Coca-Cola Consolidated",
+     "desc": "American Coca-Cola bottler (independent, not a KO subsidiary)",
+     "website": "https://www.cokeconsolidated.com/",
+     "websites": [
+      "https://www.cokeconsolidated.com/"
+     ],
+     "hq_city": "Charlotte",
+     "hq_state": "North Carolina",
+     "founded_year": 1902
+    },
+    {
+     "id": "Q28187",
+     "label": "The Coca-Cola Company",
+     "desc": "American multinational beverage corporation",
+     "website": "https://www.coca-colacompany.com/",
+     "websites": [
+      "https://www.coca-colacompany.com/"
+     ],
+     "hq_city": "Atlanta",
+     "hq_state": "Georgia",
+     "founded_year": 1892
+    }
+   ],
+   "chosen": null
+  },
+  "Mobileye": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q1939597",
+     "label": "Mobileye",
+     "desc": "Israeli autonomous driving company, Intel subsidiary",
+     "website": "https://www.mobileye.com/",
+     "websites": [
+      "https://www.mobileye.com/"
+     ],
+     "hq_city": "Jerusalem",
+     "hq_state": "Jerusalem District",
+     "founded_year": 1999
+    }
+   ],
+   "chosen": null
+  },
+  "Arm": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q619182",
+     "label": "Arm Ltd.",
+     "desc": "British semiconductor and software design company, SoftBank subsidiary",
+     "website": "https://www.arm.com/",
+     "websites": [
+      "https://www.arm.com/"
+     ],
+     "hq_city": "Cambridge",
+     "hq_state": "England",
+     "founded_year": 1990
+    }
+   ],
+   "chosen": null
+  },
+  "Maruti Suzuki": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q947005",
+     "label": "Maruti Suzuki",
+     "desc": "Indian automobile manufacturer, Suzuki subsidiary",
+     "website": "https://www.marutisuzuki.com/",
+     "websites": [
+      "https://www.marutisuzuki.com/"
+     ],
+     "hq_city": "New Delhi",
+     "hq_state": "Delhi",
+     "founded_year": 1981
+    }
+   ],
+   "chosen": null
+  },
+  "Southern Copper": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q7569635",
+     "label": "Southern Copper Corporation",
+     "desc": "American mining company, Grupo México subsidiary",
+     "website": "https://www.southerncoppercorp.com/",
+     "websites": [
+      "https://www.southerncoppercorp.com/"
+     ],
+     "hq_city": "Phoenix",
+     "hq_state": "Arizona",
+     "founded_year": 1952
+    }
+   ],
+   "chosen": null
+  },
+  "Tencent Music": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q60790902",
+     "label": "Tencent Music",
+     "desc": "Chinese online music entertainment platform, Tencent subsidiary",
+     "website": "https://www.tencentmusic.com/",
+     "websites": [
+      "https://www.tencentmusic.com/"
+     ],
+     "hq_city": "Shenzhen",
+     "hq_state": "Guangdong",
+     "founded_year": 2016
+    }
+   ],
+   "chosen": null
+  },
+  "Google": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q95",
+     "label": "Google",
+     "desc": "American multinational technology company, subsidiary of Alphabet",
+     "website": "https://www.google.com/",
+     "websites": [
+      "https://www.google.com/"
+     ],
+     "hq_city": "Mountain View",
+     "hq_state": "California",
+     "founded_year": 1998
+    },
+    {
+     "id": "Q20800404",
+     "label": "Alphabet Inc.",
+     "desc": "American multinational technology conglomerate",
+     "website": "https://abc.xyz/",
+     "websites": [
+      "https://abc.xyz/"
+     ],
+     "hq_city": "Mountain View",
+     "hq_state": "California",
+     "founded_year": 2015
+    }
+   ],
+   "chosen": null
+  },
+  "Fresenius Medical Care": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q491848",
+     "label": "Fresenius Medical Care",
+     "desc": "German healthcare company",
+     "website": "https://www.freseniusmedicalcare.com/",
+     "websites": [
+      "https://www.freseniusmedicalcare.com/"
+     ],
+     "hq_city": "Bad Homburg vor der Höhe",
+     "hq_state": "Hesse",
+     "founded_year": 1996
+    }
+   ],
+   "chosen": null
+  },
+  "AbbVie": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q287875",
+     "label": "AbbVie",
+     "desc": "American pharmaceutical company spun off from Abbott",
+     "website": "https://www.abbvie.com/",
+     "websites": [
+      "https://www.abbvie.com/"
+     ],
+     "hq_city": "North Chicago",
+     "hq_state": "Illinois",
+     "founded_year": 2013
+    }
+   ],
+   "chosen": null
+  },
+  "Solstice Advanced Materials": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "CURATED:solstice",
+     "label": "Solstice Advanced Materials",
+     "desc": "American specialty chemicals company spun off from Honeywell (Oct 2025)",
+     "website": "https://www.solsticeadvancedmaterials.com/",
+     "websites": [
+      "https://www.solsticeadvancedmaterials.com/"
+     ],
+     "hq_city": "Morris Plains",
+     "hq_state": "New Jersey",
+     "founded_year": 2025
+    }
+   ],
+   "chosen": null
+  },
+  "Sandisk": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q858439",
+     "label": "SanDisk",
+     "desc": "American flash storage company (new Sandisk Corp spun from Western Digital Feb 2025)",
+     "website": "https://www.sandisk.com/",
+     "websites": [
+      "https://www.sandisk.com/"
+     ],
+     "hq_city": "Milpitas",
+     "hq_state": "California",
+     "founded_year": 1988
+    }
+   ],
+   "chosen": null
+  },
+  "Qnity": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "CURATED:qnity",
+     "label": "Qnity Electronics",
+     "desc": "American electronics materials company spun off from DuPont (Nov 2025)",
+     "website": "https://www.qnity.com/",
+     "websites": [
+      "https://www.qnity.com/"
+     ],
+     "hq_city": "Wilmington",
+     "hq_state": "Delaware",
+     "founded_year": 2025
+    }
+   ],
+   "chosen": null
+  },
+  "Yum China": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q24942657",
+     "label": "Yum China",
+     "desc": "Chinese restaurant company spun off from Yum! Brands",
+     "website": "https://www.yumchina.com/",
+     "websites": [
+      "https://www.yumchina.com/"
+     ],
+     "hq_city": "Shanghai",
+     "hq_state": "Shanghai",
+     "founded_year": 2016
+    }
+   ],
+   "chosen": null
+  },
+  "Kenvue": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q118131433",
+     "label": "Kenvue",
+     "desc": "American consumer health company spun off from Johnson & Johnson",
+     "website": "https://www.kenvue.com/",
+     "websites": [
+      "https://www.kenvue.com/"
+     ],
+     "hq_city": "Summit",
+     "hq_state": "New Jersey",
+     "founded_year": 2022
+    }
+   ],
+   "chosen": null
+  },
+  "Ferrari": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q275862",
+     "label": "Ferrari",
+     "desc": "Italian luxury sports car manufacturer",
+     "website": "https://www.ferrari.com/",
+     "websites": [
+      "https://www.ferrari.com/"
+     ],
+     "hq_city": "Maranello",
+     "hq_state": "Emilia-Romagna",
+     "founded_year": 1947
+    }
+   ],
+   "chosen": null
+  },
+  "Lionsgate": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q203067",
+     "label": "Lionsgate",
+     "desc": "Canadian-American entertainment company",
+     "website": "https://www.lionsgate.com/",
+     "websites": [
+      "https://www.lionsgate.com/"
+     ],
+     "hq_city": "Santa Monica",
+     "hq_state": "California",
+     "founded_year": 1997
+    }
+   ],
+   "chosen": null
+  },
+  "WK Kellogg": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q122841319",
+     "label": "WK Kellogg Co",
+     "desc": "American cereal company spun off from Kellogg",
+     "website": "https://www.wkkellogg.com/",
+     "websites": [
+      "https://www.wkkellogg.com/"
+     ],
+     "hq_city": "Battle Creek",
+     "hq_state": "Michigan",
+     "founded_year": 2023
+    }
+   ],
+   "chosen": null
+  },
+  "RTX": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q112090732",
+     "label": "RTX Corporation",
+     "desc": "American aerospace and defense company (renamed from Raytheon Technologies 2023)",
+     "website": "https://www.rtx.com/",
+     "websites": [
+      "https://www.rtx.com/"
+     ],
+     "hq_city": "Arlington",
+     "hq_state": "Virginia",
+     "founded_year": 2020
+    }
+   ],
+   "chosen": null
+  },
+  "SLB": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q157935",
+     "label": "Schlumberger",
+     "desc": "American oilfield services company, renamed SLB 2022",
+     "website": "https://www.slb.com/",
+     "websites": [
+      "https://www.slb.com/"
+     ],
+     "hq_city": "Houston",
+     "hq_state": "Texas",
+     "founded_year": 1926
+    }
+   ],
+   "chosen": null
+  },
+  "Shell": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q154950",
+     "label": "Shell plc",
+     "desc": "British multinational oil and gas company",
+     "website": "https://www.shell.com/",
+     "websites": [
+      "https://www.shell.com/"
+     ],
+     "hq_city": "London",
+     "hq_state": "England",
+     "founded_year": 1907
+    }
+   ],
+   "chosen": null
+  },
+  "NatWest": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q1567299",
+     "label": "NatWest Group",
+     "desc": "British banking and insurance holding company (renamed from Royal Bank of Scotland 2020)",
+     "website": "https://www.natwestgroup.com/",
+     "websites": [
+      "https://www.natwestgroup.com/"
+     ],
+     "hq_city": "Edinburgh",
+     "hq_state": "Scotland",
+     "founded_year": 1968
+    }
+   ],
+   "chosen": null
+  },
+  "Elevance": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q59096",
+     "label": "Elevance Health",
+     "desc": "American health insurance company (renamed from Anthem 2022)",
+     "website": "https://www.elevancehealth.com/",
+     "websites": [
+      "https://www.elevancehealth.com/"
+     ],
+     "hq_city": "Indianapolis",
+     "hq_state": "Indiana",
+     "founded_year": 2004
+    }
+   ],
+   "chosen": null
+  },
+  "onsemi": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q329959",
+     "label": "onsemi",
+     "desc": "American semiconductor supplier (renamed from ON Semiconductor 2021)",
+     "website": "https://www.onsemi.com/",
+     "websites": [
+      "https://www.onsemi.com/"
+     ],
+     "hq_city": "Scottsdale",
+     "hq_state": "Arizona",
+     "founded_year": 1999
+    }
+   ],
+   "chosen": null
+  },
+  "PDD": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q116919553",
+     "label": "PDD Holdings",
+     "desc": "Chinese-Irish multinational commerce group (renamed from Pinduoduo 2023)",
+     "website": "https://www.pddholdings.com/",
+     "websites": [
+      "https://www.pddholdings.com/"
+     ],
+     "hq_city": "Dublin",
+     "hq_state": "Leinster",
+     "founded_year": 2015
+    }
+   ],
+   "chosen": null
+  },
+  "Nebius": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q130294748",
+     "label": "Nebius Group",
+     "desc": "Dutch AI infrastructure company (renamed from Yandex N.V. 2024)",
+     "website": "https://nebius.com/",
+     "websites": [
+      "https://nebius.com/"
+     ],
+     "hq_city": "Amsterdam",
+     "hq_state": "North Holland",
+     "founded_year": 2024
+    }
+   ],
+   "chosen": null
+  },
+  "GE": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q125408335",
+     "label": "GE Aerospace",
+     "desc": "American aerospace manufacturer (renamed from General Electric 2024)",
+     "website": "https://www.geaerospace.com/",
+     "websites": [
+      "https://www.geaerospace.com/"
+     ],
+     "hq_city": "Cincinnati",
+     "hq_state": "Ohio",
+     "founded_year": 2024
+    },
+    {
+     "id": "Q152591",
+     "label": "General Electric",
+     "desc": "former American conglomerate (1892-2024)",
+     "website": "https://www.ge.com/",
+     "websites": [
+      "https://www.ge.com/"
+     ],
+     "hq_city": "Boston",
+     "hq_state": "Massachusetts",
+     "founded_year": 1892
+    }
+   ],
+   "chosen": null
+  },
+  "Mercedes-Benz": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q172700",
+     "label": "Mercedes-Benz Group",
+     "desc": "German automotive corporation (renamed from Daimler AG 2022)",
+     "website": "https://group.mercedes-benz.com/",
+     "websites": [
+      "https://group.mercedes-benz.com/",
+      "https://www.mercedes-benz.com/"
+     ],
+     "hq_city": "Stuttgart",
+     "hq_state": "Baden-Württemberg",
+     "founded_year": 1926
+    }
+   ],
+   "chosen": null
+  },
+  "VMware": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q1009792",
+     "label": "VMware",
+     "desc": "American cloud computing and virtualization company, Broadcom subsidiary since Nov 2023",
+     "website": "https://www.vmware.com/",
+     "websites": [
+      "https://www.vmware.com/"
+     ],
+     "hq_city": "Palo Alto",
+     "hq_state": "California",
+     "founded_year": 1998
+    }
+   ],
+   "chosen": null
+  },
+  "Credit Suisse": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q153511",
+     "label": "Credit Suisse",
+     "desc": "Swiss investment bank, UBS subsidiary since June 2023",
+     "website": "https://www.credit-suisse.com/",
+     "websites": [
+      "https://www.credit-suisse.com/"
+     ],
+     "hq_city": "Zurich",
+     "hq_state": "Canton of Zurich",
+     "founded_year": 1856
+    }
+   ],
+   "chosen": null
+  },
+  "Activision": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q273381",
+     "label": "Activision Blizzard",
+     "desc": "American video game company, Microsoft subsidiary since Oct 2023",
+     "website": "https://www.activision.com/",
+     "websites": [
+      "https://www.activision.com/",
+      "https://www.activisionblizzard.com/"
+     ],
+     "hq_city": "Santa Monica",
+     "hq_state": "California",
+     "founded_year": 2008
+    }
+   ],
+   "chosen": null
+  },
+  "United States Steel": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q794366",
+     "label": "United States Steel Corporation",
+     "desc": "American steel producer, Nippon Steel subsidiary since June 2025",
+     "website": "https://www.uss.com/",
+     "websites": [
+      "https://www.uss.com/"
+     ],
+     "hq_city": "Pittsburgh",
+     "hq_state": "Pennsylvania",
+     "founded_year": 1901
+    }
+   ],
+   "chosen": null
+  },
+  "Kellanova": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q118745156",
+     "label": "Kellanova",
+     "desc": "American snack food company (renamed from Kellogg Company 2023; acquired by Mars Aug 2025)",
+     "website": "https://www.kellanova.com/",
+     "websites": [
+      "https://www.kellanova.com/"
+     ],
+     "hq_city": "Chicago",
+     "hq_state": "Illinois",
+     "founded_year": 2023
+    }
+   ],
+   "chosen": null
+  },
+  "Splunk": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q7579763",
+     "label": "Splunk",
+     "desc": "American software company, Cisco subsidiary since March 2024",
+     "website": "https://www.splunk.com/",
+     "websites": [
+      "https://www.splunk.com/"
+     ],
+     "hq_city": "San Francisco",
+     "hq_state": "California",
+     "founded_year": 2003
+    }
+   ],
+   "chosen": null
+  },
+  "Juniper": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q1687684",
+     "label": "Juniper Networks",
+     "desc": "American networking company, HPE subsidiary since July 2025",
+     "website": "https://www.juniper.net/",
+     "websites": [
+      "https://www.juniper.net/"
+     ],
+     "hq_city": "Sunnyvale",
+     "hq_state": "California",
+     "founded_year": 1996
+    }
+   ],
+   "chosen": null
+  },
+  "HashiCorp": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q60790947",
+     "label": "HashiCorp",
+     "desc": "American software company, IBM subsidiary since February 2025",
+     "website": "https://www.hashicorp.com/",
+     "websites": [
+      "https://www.hashicorp.com/"
+     ],
+     "hq_city": "San Francisco",
+     "hq_state": "California",
+     "founded_year": 2012
+    }
+   ],
+   "chosen": null
+  },
+  "Bed Bath & Beyond": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q7113697",
+     "label": "Bed Bath & Beyond",
+     "desc": "American retailer (current registrant is ex-Overstock renamed twice; original BBB Inc liquidated 2023)",
+     "website": "https://www.bedbathandbeyond.com/",
+     "websites": [
+      "https://www.bedbathandbeyond.com/"
+     ],
+     "hq_city": "Salt Lake City",
+     "hq_state": "Utah",
+     "founded_year": 1999
+    }
+   ],
+   "chosen": null
+  },
+  "Facebook": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q380",
+     "label": "Facebook",
+     "desc": "American social networking service, owned by Meta Platforms",
+     "website": "https://www.facebook.com/",
+     "websites": [
+      "https://www.facebook.com/"
+     ],
+     "hq_city": "Menlo Park",
+     "hq_state": "California",
+     "founded_year": 2004
+    },
+    {
+     "id": "Q64359943",
+     "label": "Meta Platforms",
+     "desc": "American multinational technology company",
+     "website": "https://about.meta.com/",
+     "websites": [
+      "https://about.meta.com/"
+     ],
+     "hq_city": "Menlo Park",
+     "hq_state": "California",
+     "founded_year": 2004
+    }
+   ],
+   "chosen": null
+  },
+  "Toast": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q97159885",
+     "label": "Toast, Inc.",
+     "desc": "American restaurant technology company",
+     "website": "https://pos.toasttab.com/",
+     "websites": [
+      "https://pos.toasttab.com/",
+      "https://www.toasttab.com/"
+     ],
+     "hq_city": "Boston",
+     "hq_state": "Massachusetts",
+     "founded_year": 2012
+    }
+   ],
+   "chosen": null
+  },
+  "SoftBank": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q1065389",
+     "label": "SoftBank Corp.",
+     "desc": "Japanese telecommunications company, listed subsidiary of SoftBank Group",
+     "website": "https://www.softbank.jp/",
+     "websites": [
+      "https://www.softbank.jp/",
+      "https://www.softbank.com/",
+      "https://tm.softbank.co.jp/"
+     ],
+     "hq_city": "Tokyo",
+     "hq_state": "Tokyo",
+     "founded_year": 2006
+    },
+    {
+     "id": "Q1062519",
+     "label": "SoftBank Group",
+     "desc": "Japanese multinational investment holding company",
+     "website": "https://group.softbank/",
+     "websites": [
+      "https://group.softbank/"
+     ],
+     "hq_city": "Tokyo",
+     "hq_state": "Tokyo",
+     "founded_year": 1981
+    }
+   ],
+   "chosen": null
+  },
+  "Hartford": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q1620391",
+     "label": "The Hartford",
+     "desc": "American investment and insurance company",
+     "website": "https://www.thehartford.com/",
+     "websites": [
+      "https://www.thehartford.com/"
+     ],
+     "hq_city": "Hartford",
+     "hq_state": "Connecticut",
+     "founded_year": 1810
+    }
+   ],
+   "chosen": null
+  },
+  "RBC": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q1282620",
+     "label": "Royal Bank of Canada",
+     "desc": "Canadian multinational financial services company",
+     "website": "https://www.rbc.com/",
+     "websites": [
+      "https://www.rbc.com/"
+     ],
+     "hq_city": "Toronto",
+     "hq_state": "Ontario",
+     "founded_year": 1864
+    }
+   ],
+   "chosen": null
+  },
+  "AT&T": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q50845",
+     "label": "AT&T",
+     "desc": "American multinational telecommunications company",
+     "website": "https://www.att.com/",
+     "websites": [
+      "https://www.att.com/"
+     ],
+     "hq_city": "Dallas",
+     "hq_state": "Texas",
+     "founded_year": 1983
+    }
+   ],
+   "chosen": null
+  },
+  "BP": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q152057",
+     "label": "BP",
+     "desc": "British multinational oil and gas company",
+     "website": "https://www.bp.com/",
+     "websites": [
+      "https://www.bp.com/"
+     ],
+     "hq_city": "London",
+     "hq_state": "England",
+     "founded_year": 1909
+    }
+   ],
+   "chosen": null
+  },
+  "UBS": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q176211",
+     "label": "UBS",
+     "desc": "Swiss multinational investment bank",
+     "website": "https://www.ubs.com/",
+     "websites": [
+      "https://www.ubs.com/"
+     ],
+     "hq_city": "Zurich",
+     "hq_state": "Canton of Zurich",
+     "founded_year": 1998
+    }
+   ],
+   "chosen": null
+  },
+  "GM": {
+   "_curation": "hand-authored from Wikidata on 2026-12-03; replace by running public_snapshot_collector",
+   "details": [
+    {
+     "id": "Q81965",
+     "label": "General Motors",
+     "desc": "American multinational automotive company",
+     "website": "https://www.gm.com/",
+     "websites": [
+      "https://www.gm.com/"
+     ],
+     "hq_city": "Detroit",
+     "hq_state": "Michigan",
+     "founded_year": 1908
+    }
+   ],
+   "chosen": null
+  }
+ }
+}
