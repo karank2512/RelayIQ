@@ -45,6 +45,7 @@ import json
 import platform
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 from relayiq.benchmark.calibration import evaluate as evaluate_pairs
 from relayiq.benchmark.public_eval_data import load_eval_set
@@ -249,10 +250,12 @@ def summarize(results: list[dict]) -> dict:
     """Per-variant outcome counts + wrong-company tallies + calibration pairs."""
     out: dict[str, dict] = {}
     for variant in VARIANTS:
-        v = {"rows_answered": 0, "rows_abstained": 0, "fields_emitted": 0,
-             "fields_correct": 0, "fields_wrong": 0, "wrong_company_events": 0,
-             "entity_match": 0, "entity_wrong": 0, "entity_unverified": 0,
-             "pairs": []}
+        v: dict[str, Any] = {
+            "rows_answered": 0, "rows_abstained": 0, "fields_emitted": 0,
+            "fields_correct": 0, "fields_wrong": 0, "wrong_company_events": 0,
+            "entity_match": 0, "entity_wrong": 0, "entity_unverified": 0,
+            "pairs": [],
+        }
         for r in results:
             rv = r["variants"][variant]
             for e in rv["sources"].values():
@@ -267,7 +270,7 @@ def summarize(results: list[dict]) -> dict:
                 v["rows_answered"] += 1
             else:
                 v["rows_abstained"] += 1
-            for f, a in rv["accepted"].items():
+            for _f, a in rv["accepted"].items():
                 v["fields_emitted"] += 1
                 if a["correct"]:
                     v["fields_correct"] += 1
@@ -379,7 +382,8 @@ def render_markdown(report: dict) -> str:
         f"- Snapshot: `{report['snapshot']['path']}` sha256 `{report['snapshot']['sha256'][:16]}...`",
         "- Sources: SEC EDGAR (US gov public data), GLEIF (public data), Wikidata (CC0)",
         "",
-        "| variant | answered | abstained | fields | correct | precision | wrong-company | ECE before | ECE after |",
+        "| variant | answered | abstained | fields | correct | precision | wrong-company | "
+        "ECE before | ECE after |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for v, d in report["variants"].items():

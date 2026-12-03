@@ -240,7 +240,8 @@ def render_markdown(report: dict) -> str:
         "like the first set's; several rows verified live on 2026-12-03, see _curation notes), "
         "everything replays offline",
         "",
-        "| variant | answered | abstained | fields | correct | precision | wrong-company | ECE before | ECE after (held-out) |",
+        "| variant | answered | abstained | fields | correct | precision | wrong-company | "
+        "ECE before | ECE after (held-out) |",
         "|---|---|---|---|---|---|---|---|---|",
     ]
     for v, d in report["variants"].items():

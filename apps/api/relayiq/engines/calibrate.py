@@ -36,7 +36,7 @@ class IsotonicCalibrator:
         self.blocks: list[IsoBlock] = []
         self.n_fitted: int = 0
 
-    def fit(self, pairs: list[tuple[float, bool]]) -> "IsotonicCalibrator":
+    def fit(self, pairs: list[tuple[float, bool]]) -> IsotonicCalibrator:
         """pairs: (raw score in [0,1], correct bool). Raises on empty input."""
         pts = sorted((float(c), bool(ok)) for c, ok in pairs)
         if not pts:
@@ -99,7 +99,7 @@ class IsotonicCalibrator:
         }
 
     @classmethod
-    def from_dict(cls, doc: dict) -> "IsotonicCalibrator":
+    def from_dict(cls, doc: dict) -> IsotonicCalibrator:
         if doc.get("type") != "isotonic-pava":
             raise ValueError(f"unknown calibrator type {doc.get('type')!r}")
         c = cls()
@@ -131,7 +131,6 @@ def expected_calibration_error(pairs: list[tuple[float, bool]], n_buckets: int =
 
 def reliability_table(pairs: list[tuple[float, bool]], n_buckets: int = 10) -> list[dict]:
     """Same bucket scheme as calibration.evaluate for side-by-side reporting."""
-    n = len(pairs)
     out = []
     for i in range(n_buckets):
         lo, hi = i / n_buckets, (i + 1) / n_buckets

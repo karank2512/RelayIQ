@@ -17,7 +17,7 @@ def test_monotone_over_grid():
     cal = IsotonicCalibrator().fit(pairs)
     grid = [i / 100 for i in range(101)]
     preds = [cal.predict(x) for x in grid]
-    assert all(a <= b + 1e-12 for a, b in zip(preds, preds[1:]))
+    assert all(a <= b + 1e-12 for a, b in zip(preds, preds[1:], strict=False))
 
 
 def test_ece_not_worse_after_fit():

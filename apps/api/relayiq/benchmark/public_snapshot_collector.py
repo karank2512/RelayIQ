@@ -64,11 +64,13 @@ class Collector:
         self.calls: list[str] = []
 
     def get_json(self, url: str) -> dict:
+        if urllib.parse.urlparse(url).scheme != "https":
+            raise ValueError(f"collector only opens https URLs: {url}")
         last: Exception | None = None
         for attempt in range(self.retries + 1):
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": UA})
-                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                req = urllib.request.Request(url, headers={"User-Agent": UA})  # noqa: S310 - https only
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:  # noqa: S310 - https only
                     self.calls.append(url)
                     data = resp.read().decode("utf-8")
                     time.sleep(self.delay)
@@ -133,6 +135,7 @@ def collect_sec(col: Collector, row: dict, tickers: dict) -> dict:
             candidates.append(_sec_record(col.get_json(SEC_SUBMISSIONS.format(cik=cik))))
         except Exception as exc:  # noqa: BLE001 - one missing/dead CIK must not kill a run
             errors.append({"cik": cik, "error": str(exc)})
+    chosen: dict | None
     if row.get("sec_cik") and candidates and candidates[0]["cik"] == _cik10(row["sec_cik"]):
         chosen = candidates[0]
     else:
