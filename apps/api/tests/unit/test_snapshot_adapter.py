@@ -554,10 +554,10 @@ class TestOutputSafety:
             r = a.enrich("account", ids, fields)
             assert r.outcome == ProviderOutcome.PERM_FAIL and r.error.startswith("snapshot replay failed")
 
-    def test_raw_payload_carries_only_state_reason_basis(self, root):
+    def test_raw_payload_carries_only_binding_state_and_public_registry_ids(self, root):
         r = make("sec", root).enrich("account", ACME, ["hq_city"])
         assert set(r.raw_payload) == {"identity_binding"}
-        assert set(r.raw_payload["identity_binding"]) <= {"state", "reason", "basis"}
+        assert set(r.raw_payload["identity_binding"]) <= {"state", "reason", "basis", "cik", "lei", "id"}
 
     def test_non_object_snapshot_is_refused(self, tmp_path):
         (tmp_path / "l.json").write_text("[1, 2]")
