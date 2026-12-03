@@ -57,7 +57,7 @@ MAX_SEC_FETCHES_PER_ROW = 6
 
 
 class Collector:
-    def __init__(self, delay: float = 0.25, retries: int = 2, timeout: float = 20.0):
+    def __init__(self, delay: float = 0.25, retries: int = 5, timeout: float = 20.0):
         self.delay = delay
         self.retries = retries
         self.timeout = timeout
@@ -73,6 +73,16 @@ class Collector:
                     data = resp.read().decode("utf-8")
                     time.sleep(self.delay)
                     return json.loads(data)
+            except urllib.error.HTTPError as exc:
+                last = exc
+                wait = self.delay * (attempt + 2)
+                if exc.code == 429:
+                    retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                    try:
+                        wait = max(wait, float(retry_after)) if retry_after else max(wait, 15.0)
+                    except ValueError:
+                        wait = max(wait, 15.0)
+                time.sleep(wait)
             except Exception as exc:  # noqa: BLE001 - retries then re-raises typed error
                 last = exc
                 time.sleep(self.delay * (attempt + 2))
@@ -117,14 +127,21 @@ def collect_sec(col: Collector, row: dict, tickers: dict) -> dict:
         if c not in ciks:
             ciks.append(c)
     candidates = []
+    errors = []
     for cik in ciks[:MAX_SEC_FETCHES_PER_ROW]:
-        candidates.append(_sec_record(col.get_json(SEC_SUBMISSIONS.format(cik=cik))))
+        try:
+            candidates.append(_sec_record(col.get_json(SEC_SUBMISSIONS.format(cik=cik))))
+        except Exception as exc:  # noqa: BLE001 - one missing/dead CIK must not kill a run
+            errors.append({"cik": cik, "error": str(exc)})
     if row.get("sec_cik") and candidates and candidates[0]["cik"] == _cik10(row["sec_cik"]):
         chosen = candidates[0]
     else:
         named = [c for c in candidates if gnorm(c.get("name")) == want]
         chosen = min(named, key=lambda c: c["cik"]) if named else None
-    return {"chosen": chosen, "candidates": candidates}
+    out = {"chosen": chosen, "candidates": candidates}
+    if errors:
+        out["errors"] = errors
+    return out
 
 
 # ---------------------------------------------------------------- GLEIF
