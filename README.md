@@ -164,7 +164,7 @@ make load-test         # locust, 25 users / 60s — local-machine numbers only
 |---|---|
 | Provider Alpha / Beta | **Simulated** — deterministic personalities behind the real adapter SDK |
 | Clay | **Contract implemented, not live-tested** — sidecar HTTP contract matches Clay's generic HTTP-API column; see `docs/architecture/clay-integration.md` for unverified assumptions |
-| HubSpot | **Adapter implemented, fixture-tested, and run end to end against a local fake HubSpot server** (v3 contacts API, rate-limit/retry handling, dry-run). **Live sync not verified:** the end-to-end harness below is built but has not yet been run against a real HubSpot account |
+| HubSpot | **Adapter implemented, fixture-tested, and run end to end against a local fake HubSpot server** (v3 contacts API, rate-limit/retry handling, dry-run). **Verified against a HubSpot developer test portal on 2026-12-05:** the end-to-end harness below passed 5/5 checks there (contacts only; every created contact was deleted afterwards) |
 | CRM simulator | **Fully working** — inspectable via API/UI, used by the e2e suite |
 | SEC EDGAR / GLEIF / Wikidata snapshot replay | **Wired, off by default, synthetic-tested only**: operator-enabled `snapshot.*` provider rows answer from a local JSON snapshot; registry sources bind only on the account's exact website host (GLEIF abstains), no live calls and no real snapshot ships; see `docs/architecture/snapshot-replay-providers.md` |
 | Salesforce | **Designed only** — interface parallel to HubSpot, see roadmap |
@@ -208,8 +208,10 @@ read -rs HUBSPOT_TOKEN && export HUBSPOT_TOKEN
 # if a run is interrupted: .venv/bin/python -m relayiq.scripts.hubspot_e2e --confirm-live --cleanup-only <run id>
 ```
 
-Status: all five checks pass against the fake server. **Live verification is pending a
-run** against a HubSpot developer test account. Known gaps in the fake: it does not
+Status: all five checks pass against the fake server and, on 2026-12-05, against a HubSpot
+developer test portal (20 contacts, 16 written, cleanup verified; the 503 and 429 were injected
+by the harness, not real outages). This is one run on one test portal, not production use.
+Known gaps in the fake: it does not
 model HubSpot's search-index lag (the harness polls for it on a live run), its email
 validation approximates HubSpot's, and HubSpot's real error bodies may differ. Delete is
 HubSpot's archive call (archived contacts stay restorable for 90 days), not a GDPR delete.
@@ -241,8 +243,8 @@ OAuth substitute and this build has **not** had an external security review.
   scores slightly better than rules-v1's raw Brier (0.1642); that baseline uses the outcomes it is
   scored on, so it is a leakage reference, not a deployable comparator
   ([details](docs/benchmarks/calibration.md)). The learned-model path is designed, not built.
-- Live Clay verification, Salesforce, and multi-region are not implemented. Live HubSpot
-  verification is pending a run of the end-to-end harness against a real account.
+- Live Clay verification, Salesforce, and multi-region are not implemented. HubSpot was verified
+  once, end to end, against a developer test portal (contacts only), not against production.
 - Load-test numbers in `docs/benchmarks/` are from a development laptop.
 - Auth is JWT + seeded users (a documented OAuth substitute) — wire your IdP before exposing
   this to an organization; no external security audit has been performed.
