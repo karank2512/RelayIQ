@@ -55,6 +55,21 @@ def _reviewer_decisions(session: Session, tenant_id: str, entity_type: str, enti
     return {r.field_name: r.status for r in rows if r.field_name}
 
 
+def _open_review_fields(session: Session, tenant_id: str, entity_type: str, entity_id: str) -> set[str]:
+    rows = session.execute(
+        select(ReviewTask.field_name).where(
+            ReviewTask.tenant_id == tenant_id,
+            ReviewTask.entity_type == entity_type,
+            ReviewTask.entity_id == entity_id,
+            ReviewTask.status.in_([
+                ReviewTaskStatus.PENDING.value, ReviewTaskStatus.IN_REVIEW.value,
+                ReviewTaskStatus.DEFERRED.value,
+            ]),
+        )
+    ).scalars().all()
+    return {f for f in rows if f}
+
+
 def sync_entity(
     session: Session,
     tenant_id: str,
@@ -110,8 +125,12 @@ def sync_entity(
             CrmSyncAttempt.tenant_id == tenant_id, CrmSyncAttempt.idempotency_key == idem_key
         )
     ).scalar_one_or_none()
-    if prior is not None and prior.status in (SyncStatus.SUCCESS.value, SyncStatus.SKIPPED.value):
-        return prior  # identical value-set already synced — no duplicate write
+    if prior is not None and prior.status in (
+        SyncStatus.SUCCESS.value, SyncStatus.SKIPPED.value, SyncStatus.FAILED.value
+    ):
+        # Identical value-set already synced (or permanently rejected by the CRM): no
+        # duplicate write. A RETRYING/PENDING prior falls through and is re-driven below.
+        return prior
 
     external = session.execute(
         select(ExternalIdentifier).where(
@@ -128,11 +147,10 @@ def sync_entity(
     crm_props = crm_read.properties or {}
     crm_stamps = crm_read.property_updated_at or {}
     reviewer = _reviewer_decisions(session, tenant_id, entity_type, entity.id)
-    unresolved = {
-        r.field_name
-        for r in canon_rows
-        if r.field_name in reviewer and reviewer[r.field_name] == ReviewTaskStatus.REJECTED.value
-    }
+    # An open review task means a provider conflict is still unresolved (ADR-008 step 3):
+    # the field must not reach the CRM, even if an older canonical value or an older
+    # reviewer decision exists for it.
+    unresolved = _open_review_fields(session, tenant_id, entity_type, entity.id)
 
     decisions = []
     field_changes: dict[str, dict] = {}
@@ -158,7 +176,7 @@ def sync_entity(
                 has_unresolved_conflict=row.field_name in unresolved,
                 reconciliation_outcome=None,
                 staleness_state=state,
-                reviewer_decision=reviewer.get(row.field_name),
+                reviewer_decision=None if row.field_name in unresolved else reviewer.get(row.field_name),
                 manually_locked=row.locked,
                 crm_value=str(crm_val) if crm_val is not None else None,
                 crm_value_updated_at=stamp,
@@ -181,30 +199,58 @@ def sync_entity(
                                   {row.field_name: row.normalized_value or row.value})
             mapped_now.update({f"relayiq_suggested_{k}": v for k, v in prop.items()})
 
-    attempt = CrmSyncAttempt(
-        tenant_id=tenant_id,
-        connection_id=connection.id,
-        job_id=job_id,
-        entity_type=entity_type,
-        entity_id=entity.id,
-        external_id=crm_read.external_id,
-        field_changes=field_changes,
-        gate_summary=gate_summary(decisions),
-        dry_run=dry_run,
-        status=SyncStatus.PENDING.value,
-        idempotency_key=idem_key,
-        trace_id=trace_id,
-    )
-    session.add(attempt)
-    try:
+    if prior is not None:
+        # Retry of a transiently failed attempt for the same value-set: re-drive the SAME
+        # attempt row (the idempotency key is unique, so inserting a second row would
+        # collide and the retry would never reach the CRM).
+        attempt = prior
+        attempt.job_id = job_id or prior.job_id
+        attempt.external_id = crm_read.external_id or prior.external_id
+        attempt.field_changes = field_changes
+        attempt.gate_summary = {
+            **gate_summary(decisions),
+            "attempt_number": int((prior.gate_summary or {}).get("attempt_number", 1)) + 1,
+        }
+        attempt.dry_run = dry_run
+        attempt.status = SyncStatus.PENDING.value
+        attempt.error = None
+        attempt.trace_id = trace_id or prior.trace_id
         session.flush()
-    except IntegrityError:
-        session.rollback()  # concurrent identical sync: return the winner's attempt
-        return session.execute(
-            select(CrmSyncAttempt).where(
-                CrmSyncAttempt.tenant_id == tenant_id, CrmSyncAttempt.idempotency_key == idem_key
-            )
-        ).scalar_one_or_none()
+    else:
+        attempt = CrmSyncAttempt(
+            tenant_id=tenant_id,
+            connection_id=connection.id,
+            job_id=job_id,
+            entity_type=entity_type,
+            entity_id=entity.id,
+            external_id=crm_read.external_id,
+            field_changes=field_changes,
+            gate_summary={**gate_summary(decisions), "attempt_number": 1},
+            dry_run=dry_run,
+            status=SyncStatus.PENDING.value,
+            idempotency_key=idem_key,
+            trace_id=trace_id,
+        )
+        session.add(attempt)
+        try:
+            session.flush()
+        except IntegrityError:
+            session.rollback()  # concurrent identical sync: return the winner's attempt
+            return session.execute(
+                select(CrmSyncAttempt).where(
+                    CrmSyncAttempt.tenant_id == tenant_id, CrmSyncAttempt.idempotency_key == idem_key
+                )
+            ).scalar_one_or_none()
+
+    if external is None and crm_read.found and crm_read.external_id and not dry_run:
+        # The CRM already holds this entity (found by natural key): remember the mapping so
+        # later syncs read it by id instead of depending on the CRM's search index.
+        external = ExternalIdentifier(
+            tenant_id=tenant_id, entity_type=entity_type, entity_id=entity.id,
+            system=connection.system, external_id=crm_read.external_id,
+        )
+        session.add(external)
+        session.flush()
 
     if not mapped_now:
         attempt.status = SyncStatus.SKIPPED.value

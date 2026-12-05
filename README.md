@@ -164,10 +164,61 @@ make load-test         # locust, 25 users / 60s — local-machine numbers only
 |---|---|
 | Provider Alpha / Beta | **Simulated** — deterministic personalities behind the real adapter SDK |
 | Clay | **Contract implemented, not live-tested** — sidecar HTTP contract matches Clay's generic HTTP-API column; see `docs/architecture/clay-integration.md` for unverified assumptions |
-| HubSpot | **Adapter implemented + fixture-tested** (v3 objects API, rate-limit/retry handling, dry-run); **live sync not verified** — set `HUBSPOT_ACCESS_TOKEN` and a `hubspot` CRM connection to try it |
+| HubSpot | **Adapter implemented, fixture-tested, and run end to end against a local fake HubSpot server** (v3 contacts API, rate-limit/retry handling, dry-run). **Verified against a HubSpot developer test portal on 2026-12-05:** the end-to-end harness below passed 5/5 checks there (contacts only; every created contact was deleted afterwards) |
 | CRM simulator | **Fully working** — inspectable via API/UI, used by the e2e suite |
 | SEC EDGAR / GLEIF / Wikidata snapshot replay | **Wired, off by default, synthetic-tested only**: operator-enabled `snapshot.*` provider rows answer from a local JSON snapshot; registry sources bind only on the account's exact website host (GLEIF abstains), no live calls and no real snapshot ships; see `docs/architecture/snapshot-replay-providers.md` |
 | Salesforce | **Designed only** — interface parallel to HubSpot, see roadmap |
+
+## HubSpot end-to-end harness
+
+`apps/api/relayiq/scripts/hubspot_e2e.py` pushes 20 synthetic contacts through the real
+sync path (`crm_sync.sync_entity`, the ADR-008 field gate, `HubSpotCrmAdapter`) into a
+HubSpot account, checks the result, then deletes what it created. It checks:
+
+- (a) idempotent writes: duplicate deliveries leave one HubSpot contact, including a
+  redelivery after RelayIQ's own attempt rows were deleted;
+- (b) retries: a forced transient failure (503, then 429) is retried to success on the
+  same attempt row; an invalid email (400) fails once and is not retried;
+- (c) hold-back: low-confidence records are never written;
+- (d) ledger agreement: cost entries, sync decisions and field lineage match what HubSpot
+  holds (ids, values, held fields absent);
+- (e) cleanup: every contact the run created is deleted and verified gone.
+
+Planted faults: duplicate deliveries, a forced HubSpot failure (injected client-side so it
+also works against the real API), a stale answer, a conflicting answer with an open review
+task, low-confidence and invalid-email records.
+
+Safety rules: the token is read only from `HUBSPOT_TOKEN` and is never printed or written
+to the ledger, report or logs; without it the harness exits 2 before any request. The
+target comes from `HUBSPOT_BASE_URL` (default `https://api.hubapi.com`); anything other than
+that host or the local fake server is refused, a live target also needs `--confirm-live`,
+and the target is printed before any write. Contacts only, built-in properties only, emails
+`relayiq-e2e-<run id>-NN@example.com`.
+
+```bash
+cd apps/api
+# CI / local: the stdlib fake server in tests/fakes/ (covered by make test)
+.venv/bin/python tests/fakes/hubspot_server.py --port 8765 &
+HUBSPOT_TOKEN=local-fake HUBSPOT_BASE_URL=http://127.0.0.1:8765 .venv/bin/python -m relayiq.scripts.hubspot_e2e
+
+# Live, against a HubSpot developer test account (private app token with
+# crm.objects.contacts.read and crm.objects.contacts.write):
+read -rs HUBSPOT_TOKEN && export HUBSPOT_TOKEN
+.venv/bin/python -m relayiq.scripts.hubspot_e2e --confirm-live
+# if a run is interrupted: .venv/bin/python -m relayiq.scripts.hubspot_e2e --confirm-live --cleanup-only <run id>
+```
+
+Status: all five checks pass against the fake server and, on 2026-12-05, against a HubSpot
+developer test portal (20 contacts, 16 written, cleanup verified; the 503 and 429 were injected
+by the harness, not real outages). This is one run on one test portal, not production use.
+Known gaps in the fake: it does not
+model HubSpot's search-index lag (the harness polls for it on a live run), its email
+validation approximates HubSpot's, and HubSpot's real error bodies may differ. Delete is
+HubSpot's archive call (archived contacts stay restorable for 90 days), not a GDPR delete.
+Building the harness surfaced and fixed three sync bugs: retries of a transiently failed
+write never reached the CRM (unique idempotency key collision), an open review task did
+not hold back a field that already had a canonical value, and adapter reads did not
+request the gated properties, so the gate compared against empty CRM values.
 
 ## Security
 
@@ -192,7 +243,8 @@ OAuth substitute and this build has **not** had an external security review.
   scores slightly better than rules-v1's raw Brier (0.1642); that baseline uses the outcomes it is
   scored on, so it is a leakage reference, not a deployable comparator
   ([details](docs/benchmarks/calibration.md)). The learned-model path is designed, not built.
-- Live Clay/HubSpot verification, Salesforce, and multi-region are not implemented.
+- Live Clay verification, Salesforce, and multi-region are not implemented. HubSpot was verified
+  once, end to end, against a developer test portal (contacts only), not against production.
 - Load-test numbers in `docs/benchmarks/` are from a development laptop.
 - Auth is JWT + seeded users (a documented OAuth substitute) — wire your IdP before exposing
   this to an organization; no external security audit has been performed.

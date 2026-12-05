@@ -166,11 +166,22 @@ class HubSpotCrmAdapter(CrmAdapter):
     def _object_path(object_type: str) -> str:
         return "companies" if object_type == "company" else "contacts"
 
+    @staticmethod
+    def _read_properties(object_type: str) -> list[str]:
+        # HubSpot returns only a few default properties unless the read names the ones it
+        # wants; without this the gate would compare against an empty CRM value and could
+        # overwrite a fresh CRM value it never saw.
+        table = HUBSPOT_COMPANY_PROPERTIES if object_type == "company" else HUBSPOT_CONTACT_PROPERTIES
+        return sorted(set(table.values()))
+
     def read(self, session, tenant_id, object_type, external_id, lookup) -> CrmReadResult:
         path = self._object_path(object_type)
+        props = self._read_properties(object_type)
         try:
             if external_id:
-                resp = self._client.get(f"/crm/v3/objects/{path}/{external_id}")
+                resp = self._client.get(
+                    f"/crm/v3/objects/{path}/{external_id}", params={"properties": ",".join(props)}
+                )
                 if resp.status_code == 200:
                     doc = resp.json()
                     return CrmReadResult(True, doc.get("id"), doc.get("properties", {}), {})
@@ -182,7 +193,8 @@ class HubSpotCrmAdapter(CrmAdapter):
                 resp = self._client.post(
                     f"/crm/v3/objects/{path}/search",
                     json={"filterGroups": [{"filters": [
-                        {"propertyName": prop, "operator": "EQ", "value": key}]}], "limit": 1},
+                        {"propertyName": prop, "operator": "EQ", "value": key}]}],
+                        "properties": props, "limit": 1},
                 )
                 resp.raise_for_status()
                 results = resp.json().get("results", [])
