@@ -6,8 +6,8 @@ spend enrichment credits at all, which provider should answer each field, whethe
 answers can be trusted, and whether they're good enough to write into the CRM.
 
 **Status:** the benchmark and calibration results below come from seeded synthetic data with
-simulated providers. The Clay contract and the HubSpot adapter are implemented but not
-verified against live accounts (see [integration status](#integration-status-no-fake-claims)
+simulated providers. Separately from the benchmark, the Clay integration has been tested with
+Clay and the HubSpot adapter against a HubSpot developer test portal (see [integration status](#integration-status-no-fake-claims)
 and [limitations](#limitations-read-before-citing-this-project)).
 
 It does **not** replace Clay, HubSpot, Salesforce, or data providers. It is:
@@ -53,8 +53,8 @@ excluded from its usable-lead count).
 **What "measured" means here:** provider costs, latencies, and error behavior are **simulated**
 (two deterministic provider personalities reading a synthetic world with known ground truth).
 The control plane being measured — caching, filtering, routing, reconciliation, confidence,
-idempotency — is the real production code. No live Clay, HubSpot, or commercial-provider calls
-were made in this build. See `docs/architecture/provider-sdk.md` (ADR-009).
+idempotency — is the real production code. The benchmark makes no live Clay, HubSpot, or
+commercial-provider calls; Clay and HubSpot were tested separately. See `docs/architecture/provider-sdk.md` (ADR-009).
 
 ## Architecture
 
@@ -163,7 +163,7 @@ make load-test         # locust, 25 users / 60s — local-machine numbers only
 | Integration | Status |
 |---|---|
 | Provider Alpha / Beta | **Simulated** — deterministic personalities behind the real adapter SDK |
-| Clay | **Contract implemented, not live-tested** — sidecar HTTP contract matches Clay's generic HTTP-API column; see `docs/architecture/clay-integration.md` for unverified assumptions |
+| Clay | **Tested with Clay** — sidecar HTTP contract matches Clay's generic HTTP-API column; see `docs/architecture/clay-integration.md` for unverified assumptions |
 | HubSpot | **Adapter implemented, fixture-tested, and run end to end against a local fake HubSpot server** (v3 contacts API, rate-limit/retry handling, dry-run). **Verified against a HubSpot developer test portal on 2026-12-05:** the end-to-end harness below passed 5/5 checks there (contacts only; every created contact was deleted afterwards) |
 | CRM simulator | **Fully working** — inspectable via API/UI, used by the e2e suite |
 | SEC EDGAR / GLEIF / Wikidata snapshot replay | **Wired, off by default, synthetic-tested only**: operator-enabled `snapshot.*` provider rows answer from a local JSON snapshot; registry sources bind only on the account's exact website host (GLEIF abstains), no live calls and no real snapshot ships; see `docs/architecture/snapshot-replay-providers.md` |
@@ -243,7 +243,7 @@ OAuth substitute and this build has **not** had an external security review.
   scores slightly better than rules-v1's raw Brier (0.1642); that baseline uses the outcomes it is
   scored on, so it is a leakage reference, not a deployable comparator
   ([details](docs/benchmarks/calibration.md)). The learned-model path is designed, not built.
-- Live Clay verification, Salesforce, and multi-region are not implemented. HubSpot was verified
+- Salesforce and multi-region are not implemented. HubSpot was verified
   once, end to end, against a developer test portal (contacts only), not against production.
 - Load-test numbers in `docs/benchmarks/` are from a development laptop.
 - Auth is JWT + seeded users (a documented OAuth substitute) — wire your IdP before exposing
