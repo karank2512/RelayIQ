@@ -8,9 +8,14 @@ on:
     # Weekly re-scan so new advisories against pinned deps still surface.
     - cron: "17 6 * * 1"
 
+concurrency:
+  group: security-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   pip-audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     # Advisory-only: new CVEs in transitive dependencies should be triaged, not
     # instantly break every PR. Findings are visible in the job log / summary.
     continue-on-error: true
@@ -34,6 +39,7 @@ jobs:
 
   secret-scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,6 +54,7 @@ jobs:
 
   trivy-image-scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     # Advisory-only: base-image CVEs without upstream fixes would otherwise
     # permanently red the pipeline. Results still appear in the job log.
     continue-on-error: true
