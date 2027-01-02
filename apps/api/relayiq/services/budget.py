@@ -49,7 +49,8 @@ def get_active_budget(session: Session, tenant_id: str, campaign_id: str | None)
 
 
 def _rollover_if_needed(session: Session, budget: Budget) -> None:
-    """Daily budgets reset spent/reserved when the UTC day rolls over."""
+    """Daily budgets reset spent when the UTC day rolls over. Holds stay: they belong to jobs
+    that are still running and will settle against the new day."""
     if budget.period != BudgetPeriod.DAILY.value:
         return
     now = datetime.now(UTC)
@@ -60,7 +61,7 @@ def _rollover_if_needed(session: Session, budget: Budget) -> None:
         session.execute(
             update(Budget)
             .where(Budget.id == budget.id, Budget.period_start == budget.period_start)
-            .values(spent_credits=0, reserved_credits=0, period_start=now.replace(hour=0, minute=0, second=0, microsecond=0))  # noqa: E501
+            .values(spent_credits=0, period_start=now.replace(hour=0, minute=0, second=0, microsecond=0))
         )
         session.commit()
         session.refresh(budget)

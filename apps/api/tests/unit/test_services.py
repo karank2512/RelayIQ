@@ -5,6 +5,7 @@ import time
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from freezegun import freeze_time
 
 from relayiq.enums import (
     CacheStatus,
@@ -144,6 +145,25 @@ class TestBudget:
         monkeypatch.setattr(session, "commit", lambda: commits.append("commit"))
         account.charge(3)
         assert len(commits) == 1  # even a bill above the hold never splits the settlement
+
+    def test_daily_rollover_keeps_the_holds_of_running_jobs(self, session, tenant):
+        with freeze_time("2026-03-01 23:59:00", tz_offset=0) as clock:
+            b = make_budget(session, tenant, limit=2)
+            b.period = "daily"
+            b.period_start = datetime(2026, 3, 1, tzinfo=UTC)
+            session.commit()
+            before, after = (budget_service.JobBudget(session, b) for _ in range(2))
+            assert before.ensure(2).allowed
+
+            clock.move_to("2026-03-02 00:01:00")
+            assert not after.ensure(2).allowed  # the whole limit is still held
+            before.charge(2)
+            assert budget_row(session, b) == (2.0, 0.0)
+            assert not after.ensure(2).allowed
+
+            clock.move_to("2026-03-03 00:01:00")  # a day with nothing in flight starts at zero
+            assert after.ensure(2).allowed
+            assert budget_row(session, b) == (0.0, 2.0)
 
     def test_job_budget_without_a_budget_allows_everything(self, session):
         account = budget_service.JobBudget(session)

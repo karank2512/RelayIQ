@@ -47,6 +47,13 @@ the orchestrator follows three rules.
 For a hard budget, `spent + reserved` therefore grows only inside the guarded `UPDATE`.
 Settling moves credits between the two columns and releasing lowers the sum.
 
+A daily budget starts each UTC day with `spent_credits` at zero, but keeps `reserved_credits`.
+Those holds belong to jobs that are still running, so a job that started before midnight takes
+its share of the new day's limit until it settles or gives the credits back. The first budget
+check or hold after midnight starts the new day; a call settled before that counts toward the
+day that reserved it. Either way every credit counts in exactly one day, and no day passes the
+limit.
+
 Refused calls are part of the decision trail. `result_summary.budget_skips` lists what was
 skipped (`primary`, `fallback` or `stale_cross_check`), the provider, the fields, the credits
 needed and the reason. Each skip also adds a line to `decision_reasons`, and a skipped second
@@ -84,6 +91,7 @@ of 3 it buys both.
 - A tight cap can leave a stale answer without a second opinion, or a field unfilled. Such a
   field is not cached as known-empty, so a later job with more budget can still buy it.
 - More commits per job: one per hold that needs new credits and one per call.
+- Jobs running across midnight leave less of a daily budget for the jobs after them.
 - No schema change. Soft budgets are still not capped.
 
 ## Risks
@@ -93,14 +101,13 @@ of 3 it buys both.
   `result_summary.budget_overrun_credits` and logged, and further holds are refused. Ledger
   rows keep the declared price per field, so for such a provider they read lower than the
   budget. This is the one way past a hard limit. None of the built-in adapters does it.
-- **A process killed between a hold and its release** leaves credits in `reserved_credits`.
-  Daily budgets clear them at the next rollover; lifetime budgets need a manual correction.
-  Cleaning up automatically needs holds that are persisted per job.
+- **A process killed between a hold and its release** leaves credits in `reserved_credits`, on
+  daily and lifetime budgets alike. They shrink the usable limit until someone corrects the
+  row: the rollover cannot tell a leaked hold from a running job. Cleaning up automatically
+  needs holds that are persisted per job.
 - **An interrupted call.** If the process or the transaction dies after the provider answered
   but before the call is settled, its rows roll back together. The records agree with each
   other but miss a charge the provider may have made (see ADR-001).
-- **A daily rollover in the middle of a job** resets `reserved_credits` while the job still
-  counts its hold. The existing clamp keeps the column from going negative.
 
 ## Revisit conditions
 
