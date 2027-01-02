@@ -18,7 +18,7 @@ from relayiq.db import get_db
 from relayiq.engines import decision as decision_engine
 from relayiq.engines.orchestrator import run_enrichment_job
 from relayiq.enums import EntityType, JobStatus
-from relayiq.models import Campaign, EnrichmentJob
+from relayiq.models import Account, Campaign, Contact, EnrichmentJob
 from relayiq.providers.registry import get_registry
 from relayiq.schemas.common import Page
 from relayiq.schemas.enrichment import (
@@ -30,7 +30,12 @@ from relayiq.schemas.enrichment import (
 )
 from relayiq.services import budget as budget_service
 from relayiq.services import idempotency
-from relayiq.services.entities import match_or_create_account, match_or_create_contact
+from relayiq.services.entities import (
+    find_account,
+    find_contact,
+    match_or_create_account,
+    match_or_create_contact,
+)
 from relayiq.services.ssrf import validate_callback_url
 
 router = APIRouter(prefix="/v1/enrichment", tags=["enrichment"])
@@ -41,6 +46,14 @@ def _resolve_entity(db: Session, tenant_id: str, body: EnrichmentRequestIn):
     if body.entity_type == EntityType.CONTACT.value:
         return match_or_create_contact(db, tenant_id, data)
     return match_or_create_account(db, tenant_id, data)
+
+
+def _find_entity(db: Session, tenant_id: str, body: EnrichmentRequestIn) -> Contact | Account | None:
+    """The stored record this row refers to, if there is one. Never creates it."""
+    data = body.entity.model_dump(exclude_none=True)
+    if body.entity_type == EntityType.CONTACT.value:
+        return find_contact(db, tenant_id, data)[0]
+    return find_account(db, tenant_id, data)[0]
 
 
 def _check_callback(url: str | None) -> None:
@@ -70,11 +83,11 @@ def decide(
     principal: Principal = Depends(require_operator),
     db: Session = Depends(get_db),
 ) -> DecideOut:
-    """Dry-run decision: would RelayIQ enrich this row, and what would it cost?
-    Spends nothing, creates no job."""
+    """Quote: would RelayIQ enrich this row, and what would it cost?
+    Spends nothing, creates no job and no record, writes nothing."""
     _check_callback(body.callback_url)
     campaign = _campaign(db, principal, body.campaign_id)
-    entity, _, _ = _resolve_entity(db, principal.tenant_id, body)
+    entity = _find_entity(db, principal.tenant_id, body)
     registry = get_registry(db, refresh=True)
     est = sum(
         min(
@@ -85,19 +98,23 @@ def decide(
         for f in body.requested_fields
     )
     budget = budget_service.get_active_budget(db, principal.tenant_id, body.campaign_id)
-    bstate = budget_service.check(db, budget, est)
+    bstate = budget_service.check(db, budget, est, apply_rollover=False)
     identifiers = body.entity.model_dump(exclude_none=True)
     out = decision_engine.decide(
         db,
         decision_engine.DecisionInput(
-            tenant_id=principal.tenant_id, entity_type=body.entity_type, entity_id=entity.id,
+            tenant_id=principal.tenant_id, entity_type=body.entity_type,
+            entity_id=entity.id if entity else None,
             requested_fields=body.requested_fields, identifiers=identifiers,
             campaign=campaign, budget_state=bstate,
-            providers_available=any(registry.available(k) for k in registry.all()),
-            estimated_min_cost=est,
+            providers_available=any(registry.reachable(k) for k in registry.all()),
+            estimated_min_cost=est, record_policy_decision=False,
         ),
     )
-    db.commit()
+    # A quote keeps nothing. Detach before rolling back: the process-wide registry holds the
+    # provider rows loaded here, and a rollback would expire them under a job that is running.
+    db.expunge_all()
+    db.rollback()
     return DecideOut(
         decision=out.decision.value, reasons=out.reasons,
         fields_to_enrich=out.fields_to_enrich, fields_from_cache=out.fields_from_cache,

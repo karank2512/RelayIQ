@@ -64,13 +64,32 @@ def _rollover_if_needed(session: Session, budget: Budget) -> None:
         session.refresh(budget)
 
 
-def check(session: Session, budget: Budget | None, amount: float) -> BudgetState:
-    """Non-reserving availability check (used by dry-run / decide)."""
+def _rollover_due(budget: Budget) -> bool:
+    """Whether a daily budget is past its day, without resetting it."""
+    if budget.period != BudgetPeriod.DAILY.value:
+        return False
+    start = budget.period_start
+    if start is None:
+        return True
+    if start.tzinfo is None:
+        start = start.replace(tzinfo=UTC)
+    return datetime.now(UTC) - start >= timedelta(days=1)
+
+
+def check(session: Session, budget: Budget | None, amount: float, *,
+          apply_rollover: bool = True) -> BudgetState:
+    """Non-reserving availability check. With `apply_rollover=False` it writes nothing: when a
+    daily reset is due it answers as if yesterday's spend were gone, and leaves the reset to the
+    next job. Holds count either way, they belong to jobs that are still running."""
     if budget is None:
         return BudgetState(None, allowed=True)
-    _rollover_if_needed(session, budget)
+    spent = Decimal(0)
+    if apply_rollover:
+        _rollover_if_needed(session, budget)
+    if apply_rollover or not _rollover_due(budget):
+        spent = Decimal(str(budget.spent_credits))
     limit = Decimal(str(budget.limit_credits))
-    used = Decimal(str(budget.spent_credits)) + Decimal(str(budget.reserved_credits))
+    used = spent + Decimal(str(budget.reserved_credits))
     would = used + Decimal(str(amount))
     warning = limit > 0 and (would / limit) >= Decimal(str(budget.warning_threshold))
     if would > limit and budget.kind == BudgetKind.HARD.value:

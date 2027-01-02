@@ -55,6 +55,34 @@ class TestBudget:
         state = budget_service.reserve(session, b, 5)
         assert not state.allowed and "per-record" in state.reason
 
+    def test_check_can_look_past_a_due_daily_reset_without_applying_it(self, session, tenant):
+        b = make_budget(session, tenant, limit=10)
+        day = (datetime.now(UTC) - timedelta(days=2)).replace(hour=0, minute=0, second=0, microsecond=0)
+        b.period, b.period_start, b.spent_credits, b.reserved_credits = "daily", day, 9, 1
+        session.commit()
+
+        assert budget_service.check(session, b, 5, apply_rollover=False).allowed
+        # Only yesterday's spend is set aside; the running job's hold of 1 still counts.
+        assert not budget_service.check(session, b, 9.5, apply_rollover=False).allowed
+        assert not session.dirty
+        session.refresh(b)
+        assert (float(b.spent_credits), float(b.reserved_credits)) == (9.0, 1.0)
+        assert b.period_start.replace(tzinfo=UTC) == day
+
+        assert budget_service.check(session, b, 5).allowed  # the default still resets the day
+        session.refresh(b)
+        assert float(b.spent_credits) == 0.0
+        assert b.period_start.replace(tzinfo=UTC) > day
+
+    def test_check_without_rollover_still_counts_the_current_day(self, session, tenant):
+        b = make_budget(session, tenant, limit=10)
+        b.period, b.period_start, b.spent_credits = "daily", datetime.now(UTC), 9
+        session.commit()
+        assert not budget_service.check(session, b, 2, apply_rollover=False).allowed
+        b.period, b.period_start = "lifetime", datetime.now(UTC) - timedelta(days=90)
+        session.commit()
+        assert not budget_service.check(session, b, 2, apply_rollover=False).allowed
+
     def test_commit_spend_releases_remainder(self, session, tenant):
         b = make_budget(session, tenant, limit=10)
         budget_service.reserve(session, b, 6)
@@ -290,6 +318,51 @@ class TestDecisionEngine:
         assert decide(session, make_decision_input(tenant)).decision == PreDecision.SKIP
         assert decide(session, make_decision_input(
             tenant, current_job_id=job.id)).decision == PreDecision.ENRICH
+
+    def test_quote_for_an_unstored_record_leaves_no_trace(self, session, tenant):
+        from relayiq.engines.decision import decide
+        from relayiq.models import PolicyDecision
+
+        out = decide(session, make_decision_input(tenant, entity_id=None, record_policy_decision=False))
+        assert out.decision == PreDecision.ENRICH
+        assert (out.fields_to_enrich, out.fields_from_cache) == (["job_title"], {})
+        assert not session.new
+
+        decide(session, make_decision_input(tenant))  # a job's decision is still on record
+        assert [type(row) for row in session.new] == [PolicyDecision]
+
+
+# ── Entity lookup ───────────────────────────────────────────────────────────
+
+class TestEntityLookup:
+    def test_find_contact_matches_or_returns_none_without_creating(self, session, tenant):
+        from relayiq.services.entities import find_contact, match_or_create_contact
+
+        payload = {"work_email": "Ada@Corp.test", "external_crm_id": "crm-1", "full_name": "Ada B"}
+        assert find_contact(session, tenant.id, payload) == (None, 1.0)
+        assert not session.new
+
+        contact, created, certainty = match_or_create_contact(session, tenant.id, payload)
+        assert (created, certainty, contact.work_email) == (True, 1.0, "ada@corp.test")
+        assert find_contact(session, tenant.id, {"work_email": "ada@corp.test"}) == (contact, 1.0)
+        assert find_contact(session, tenant.id, {"external_crm_id": "crm-1"}) == (contact, 0.9)
+        assert find_contact(session, "another-tenant", payload) == (None, 1.0)
+        assert match_or_create_contact(session, tenant.id, payload) == (contact, False, 1.0)
+
+    def test_find_account_matches_or_returns_none_without_creating(self, session, tenant):
+        from relayiq.services.entities import find_account, match_or_create_account
+
+        payload = {"name": "Corp Inc", "website": "https://www.corp.test/about"}
+        assert find_account(session, tenant.id, payload) == (None, 1.0)
+        assert not session.new
+
+        account, created, certainty = match_or_create_account(session, tenant.id, payload)
+        assert (created, certainty, account.root_domain) == (True, 1.0, "corp.test")
+        assert find_account(session, tenant.id, {"root_domain": "corp.test"}) == (account, 1.0)
+        assert find_account(session, tenant.id, {"name": "Corp Inc"}) == (account, 0.9)
+        other_domain = {"name": "Corp Inc", "root_domain": "elsewhere.test"}
+        assert find_account(session, tenant.id, other_domain) == (account, 0.5)
+        assert match_or_create_account(session, tenant.id, other_domain) == (account, False, 0.5)
 
 
 # ── CRM gate ────────────────────────────────────────────────────────────────

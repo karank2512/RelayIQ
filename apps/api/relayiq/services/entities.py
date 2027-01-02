@@ -31,8 +31,8 @@ CONTACT_COLUMNS = {
 INT_FIELDS = {"employee_count", "annual_revenue_usd", "founded_year"}
 
 
-def match_or_create_account(session: Session, tenant_id: str, data: dict) -> tuple[Account, bool, float]:
-    """Returns (account, created, identity_match_certainty)."""
+def find_account(session: Session, tenant_id: str, data: dict) -> tuple[Account | None, float]:
+    """Read-only lookup. Returns (account or None, identity_match_certainty)."""
     domain = extract_root_domain(data.get("root_domain") or data.get("website"))
     norm_name = normalize_company_name(data.get("name") or data.get("company_name"))
     account = None
@@ -49,6 +49,12 @@ def match_or_create_account(session: Session, tenant_id: str, data: dict) -> tup
             certainty = 0.8 if domain else 0.9  # name-only match is weaker; conflicting domain weaker still
             if domain and account.root_domain and account.root_domain != domain:
                 certainty = 0.5
+    return account, certainty
+
+
+def match_or_create_account(session: Session, tenant_id: str, data: dict) -> tuple[Account, bool, float]:
+    """Returns (account, created, identity_match_certainty)."""
+    account, certainty = find_account(session, tenant_id, data)
     if account is not None:
         return account, False, certainty
 
@@ -56,16 +62,17 @@ def match_or_create_account(session: Session, tenant_id: str, data: dict) -> tup
         tenant_id=tenant_id,
         external_crm_id=data.get("external_crm_id"),
         name=data.get("name") or data.get("company_name"),
-        normalized_name=norm_name,
+        normalized_name=normalize_company_name(data.get("name") or data.get("company_name")),
         website=data.get("website"),
-        root_domain=domain,
+        root_domain=extract_root_domain(data.get("root_domain") or data.get("website")),
     )
     session.add(account)
     session.flush()
     return account, True, 1.0
 
 
-def match_or_create_contact(session: Session, tenant_id: str, data: dict) -> tuple[Contact, bool, float]:
+def find_contact(session: Session, tenant_id: str, data: dict) -> tuple[Contact | None, float]:
+    """Read-only lookup. Returns (contact or None, identity_match_certainty)."""
     email = normalize_email(data.get("work_email"))
     contact = None
     certainty = 1.0
@@ -81,6 +88,12 @@ def match_or_create_contact(session: Session, tenant_id: str, data: dict) -> tup
         ).scalars().first()
         if contact is not None:
             certainty = 0.9
+    return contact, certainty
+
+
+def match_or_create_contact(session: Session, tenant_id: str, data: dict) -> tuple[Contact, bool, float]:
+    """Returns (contact, created, identity_match_certainty)."""
+    contact, certainty = find_contact(session, tenant_id, data)
     if contact is not None:
         return contact, False, certainty
 
@@ -93,7 +106,7 @@ def match_or_create_contact(session: Session, tenant_id: str, data: dict) -> tup
         first_name=data.get("first_name"),
         last_name=data.get("last_name"),
         full_name=full_name,
-        work_email=email,
+        work_email=normalize_email(data.get("work_email")),
         company_name=data.get("company_name"),
         company_domain=extract_root_domain(data.get("company_domain") or data.get("website")),
         country=data.get("country"),
