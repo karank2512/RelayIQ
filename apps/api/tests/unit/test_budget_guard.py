@@ -201,6 +201,7 @@ def test_bill_above_the_declared_price_is_reported(session, pipeline, redis_clie
     assert summary["budget_overrun_credits"] == 0.5
     assert summary["authorized_max_credits"] == 2.0
     assert summary["providers_used"] == ["beta"]
+    assert [s["reason"] for s in summary["budget_skips"]] == ["budget overrun recorded"]
 
 
 def _raise(*args, **kwargs):

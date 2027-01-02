@@ -8,12 +8,13 @@ after the call, give back the rest (ADR-014).
 Soft budgets never block but flip into a degradation mode past the warning threshold.
 """
 
+import math
 from contextlib import suppress
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
-from sqlalchemy import select, update
+from sqlalchemy import case, select, update
 from sqlalchemy.orm import Session
 
 from relayiq.enums import BudgetKind, BudgetPeriod
@@ -147,23 +148,31 @@ def _refresh_after_commit(session: Session, budget: Budget) -> None:
 
 def commit_spend(session: Session, budget: Budget | None, reserved: float, actual: float) -> None:
     """Convert a hold into actual spend; release the unspent remainder."""
+    _commit_spend(session, budget, reserved, actual)
+
+
+def _commit_spend(session: Session, budget: Budget | None, reserved: float,
+                  actual: float) -> tuple[Decimal, Decimal] | None:
+    """commit_spend() that also tells what its UPDATE left behind, as (spent, reserved). The
+    figures come from the statement itself, so no other session can have changed them yet."""
     if budget is None:
-        return
+        return None
     res = Decimal(str(round(reserved, 4)))
     act = Decimal(str(round(actual, 4)))
-    session.execute(
+    row = session.execute(
         update(Budget)
         .where(Budget.id == budget.id)
         .values(
             spent_credits=Budget.spent_credits + act,
-            reserved_credits=Budget.reserved_credits - res,
+            # Clamp at zero defensively (double release under crash-retry).
+            reserved_credits=case(
+                (Budget.reserved_credits < res, Decimal(0)), else_=Budget.reserved_credits - res
+            ),
         )
-    )
-    # Clamp reserved at zero defensively (double release under crash-retry).
-    session.execute(
-        update(Budget).where(Budget.id == budget.id, Budget.reserved_credits < 0).values(reserved_credits=0)
-    )
+        .returning(Budget.spent_credits, Budget.reserved_credits)
+    ).one_or_none()
     session.commit()
+    return None if row is None else (Decimal(str(row[0])), Decimal(str(row[1])))
 
 
 def release(session: Session, budget: Budget | None, reserved: float) -> None:
@@ -181,7 +190,8 @@ class JobBudget:
     `charge(actual)` turns held credits into spend once a provider call has finished, and
     `release()` gives back the rest. Under a hard budget, spent + reserved therefore only
     grows through the guarded UPDATE in `reserve()` and cannot pass the limit, as long as a
-    call never bills more than was held for it.
+    call never bills more than was held for it. Once one has (`overrun`), the job gets no
+    further holds, whatever room other jobs leave.
     """
 
     def __init__(self, session: Session, budget: Budget | None = None):
@@ -201,6 +211,10 @@ class JobBudget:
 
     def ensure(self, amount: float) -> BudgetState:
         """Hold at least `amount` unspent credits. A refusal changes nothing."""
+        if self.budget is not None and self.overrun > 0:
+            BUDGET_BLOCKS.labels(kind="hard" if self.hard else "per_record_max").inc()
+            return BudgetState(self.budget, allowed=False, warning=True, reason="budget overrun recorded",
+                               degradation_mode=self.budget.degradation_mode)
         need = _credits(amount) - self.held
         if self.budget is None or need <= 0:
             return BudgetState(self.budget, allowed=True)
@@ -217,30 +231,30 @@ class JobBudget:
 
         A bill above the hold means the provider broke its own price list. The credits are
         gone, so they are recorded as spent; whatever does not fit the limits is counted in
-        `overrun`."""
+        `overrun`. A bill that is no amount at all (negative, infinite, NaN) is an error: it
+        would hand out credits or poison the balance."""
+        if not (math.isfinite(actual) and actual >= 0):
+            raise ValueError(f"provider billed an unusable amount: {actual}")
         act = _credits(actual)
         if self.budget is None:
             self.session.commit()
             self.spent += act
             return
-        from_hold = max(Decimal(0), min(act, self.held))
-        commit_spend(self.session, self.budget, float(from_hold), float(act))
+        limit = Decimal(str(self.budget.limit_credits)) if self.hard else None
+        record_max = self.budget.per_record_max
+        from_hold = min(act, self.held)
+        settled = _commit_spend(self.session, self.budget, float(from_hold), float(act))
         self.held -= from_hold
         self.spent += act
-        if act > from_hold:
-            self.overrun += min(act - from_hold, self._over_limit(self.budget))
+        beyond_hold = act - from_hold
+        if beyond_hold > 0:
+            over = Decimal(0)  # how far the budget or this record is past its limit
+            if limit is not None and settled is not None:
+                over = max(over, sum(settled) - limit)
+            if record_max is not None:
+                over = max(over, self.spent + self.held - Decimal(str(record_max)))
+            self.overrun += min(beyond_hold, over)
             self.authorized = max(self.authorized, self.spent + self.held - self.overrun)
-
-    def _over_limit(self, budget: Budget) -> Decimal:
-        """How far the budget (if hard) or this record is past its limit right now."""
-        self.session.refresh(budget)
-        over = Decimal(0)
-        if self.hard:
-            used = Decimal(str(budget.spent_credits)) + Decimal(str(budget.reserved_credits))
-            over = max(over, used - Decimal(str(budget.limit_credits)))
-        if budget.per_record_max is not None:
-            over = max(over, self.spent + self.held - Decimal(str(budget.per_record_max)))
-        return over
 
     def release(self) -> None:
         """Give back whatever is still held. Safe to call more than once."""

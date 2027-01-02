@@ -150,6 +150,46 @@ class TestBudget:
         account.charge(3)
         assert len(commits) == 1  # even a bill above the hold never splits the settlement
 
+    def test_job_budget_overrun_survives_a_concurrent_release(self, session, tenant, monkeypatch):
+        """Another job gives credits back right after the settlement commits. The overrun was
+        real at that moment, and the freed credits are not for the job that caused it."""
+        b = make_budget(session, tenant, limit=4)
+        overbilled, other, later = (budget_service.JobBudget(session, b) for _ in range(3))
+        assert overbilled.ensure(2).allowed and other.ensure(2).allowed
+        commit = session.commit
+
+        def commit_then_release_other():
+            monkeypatch.setattr(session, "commit", commit)
+            commit()
+            other.release()
+
+        monkeypatch.setattr(session, "commit", commit_then_release_other)
+        overbilled.charge(3)
+        assert budget_row(session, b) == (3.0, 0.0)
+        assert overbilled.overrun == 1
+
+        for amount in (1, 0):
+            state = overbilled.ensure(amount)
+            assert not state.allowed and state.reason == "budget overrun recorded"
+        assert budget_row(session, b) == (3.0, 0.0)
+        assert later.ensure(1).allowed  # the room is there for everyone else
+
+    def test_commit_spend_clamps_a_double_release(self, session, tenant):
+        b = make_budget(session, tenant, limit=10)
+        budget_service.reserve(session, b, 2)
+        budget_service.commit_spend(session, b, reserved=3, actual=1)
+        assert budget_row(session, b) == (1.0, 0.0)
+
+    @pytest.mark.parametrize("bill", [-1.0, float("inf"), float("nan")])
+    def test_job_budget_rejects_a_bill_that_is_no_amount(self, session, tenant, bill):
+        b = make_budget(session, tenant, limit=10)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        with pytest.raises(ValueError, match="unusable amount"):
+            account.charge(bill)
+        account.release()
+        assert budget_row(session, b) == (0.0, 0.0)
+
     def test_hold_is_tracked_when_the_row_cannot_be_read_back(self, session, tenant, monkeypatch):
         b = make_budget(session, tenant, limit=2)
         account = budget_service.JobBudget(session, b)
