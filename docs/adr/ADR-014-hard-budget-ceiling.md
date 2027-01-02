@@ -113,6 +113,9 @@ of 3 it buys both.
 - **An interrupted call.** If the process or the transaction dies after the provider answered
   but before the call is settled, its rows roll back together. The records agree with each
   other but miss a charge the provider may have made (see ADR-001).
+- **Prices finer than four decimals.** Each ledger row stores its field price rounded to four
+  decimals, while job and budget round the total of a call, so such prices can add up to
+  differences of 0.0001 per rounding. This was already the case before this decision.
 
 ## Revisit conditions
 
