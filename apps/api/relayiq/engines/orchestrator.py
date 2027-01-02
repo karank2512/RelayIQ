@@ -3,10 +3,13 @@
 Pipeline (see docs/architecture): pre-decision → routing → cache → budget reserve →
 provider calls (+fallbacks) → observations → reconciliation → confidence → acceptance/
 review → CRM gate & sync → finalize. Each step is persisted as a WorkflowStep; work
-committed at step boundaries survives partial failures. Runs inline (sync API path) or
-inside a Celery task — same code.
+committed at step boundaries survives partial failures. Within the provider-call step every
+call is held against the budget before it is made and settled together with its ledger rows
+right after, so a fallback or second opinion can never pass a hard budget (ADR-014). Runs
+inline (sync API path) or inside a Celery task — same code.
 """
 
+import math
 import time
 from datetime import UTC, datetime, timedelta
 
@@ -266,9 +269,17 @@ def run_enrichment_job(session: Session, job_id: str, *, cache: FieldCache | Non
         }
 
     # ── 4. Budget reservation ─────────────────────────────────────────────
+    guard = budget_service.JobBudget(session)
+    guard.bind(budget)
+    budget_skips: list[dict] = []
     with steps.run("budget_reserve") as step:
-        expected_total = sum(r.expected_cost for r in routes if r.selected)
-        reserve_state = budget_service.reserve(session, budget, expected_total)
+        expected_total = 0.0
+        for provider_key, pfields in routing_engine.group_by_provider(routes).items():
+            planned = registry.get(provider_key)
+            if planned is not None:
+                expected_total += _call_ceiling(planned, job.entity_type, pfields) or 0.0
+        expected_total = round(expected_total, 4)
+        reserve_state = guard.ensure(expected_total)
         if not reserve_state.allowed:
             job.status = JobStatus.BLOCKED_BUDGET.value
             job.decision_reasons = [*job.decision_reasons, f"budget: {reserve_state.reason}"]
@@ -299,6 +310,10 @@ def run_enrichment_job(session: Session, job_id: str, *, cache: FieldCache | Non
                     _reroute(remaining, pfields, provider_key, attempted_pairs, next_plan)
                     continue
                 attempted_pairs.update((provider_key, f) for f in pfields)
+                kind = "primary" if round_no == 1 else "fallback"
+                if not _authorize_call(guard, adapter, job.entity_type, pfields, kind, budget_skips):
+                    _reroute(remaining, pfields, provider_key, attempted_pairs, next_plan)
+                    continue
                 result, req = execute_with_retries(
                     session, registry, adapter,
                     tenant_id=job.tenant_id, job_id=job.id, entity_type=job.entity_type,
@@ -341,6 +356,8 @@ def run_enrichment_job(session: Session, job_id: str, *, cache: FieldCache | Non
                         actual_cost=0.0, outcome=result.outcome.value,
                         cache_status=CacheStatus.MISS.value, trace_id=job.trace_id,
                     )
+                job.actual_cost_credits = round(actual_cost, 4)
+                guard.charge(result.cost_credits)  # commits the call, its ledger rows and its cost
                 missing = [f for f in pfields if f not in returned]
                 if missing:
                     _reroute(remaining, missing, provider_key, attempted_pairs, next_plan)
@@ -353,7 +370,7 @@ def run_enrichment_job(session: Session, job_id: str, *, cache: FieldCache | Non
             policy.get("defaults", {}).get("cross_check_stale_fields", ["job_title"])
         )
         cross_checked: list[str] = []
-        for f in cross_fields & set(observations_by_field):
+        for f in sorted(cross_fields & set(observations_by_field)):  # stable order: credits may run out
             obs_list = observations_by_field[f]
             if len(obs_list) != 1:
                 continue
@@ -371,6 +388,16 @@ def run_enrichment_job(session: Session, job_id: str, *, cache: FieldCache | Non
                 continue
             adapter2 = registry.get(candidates[0])
             if adapter2 is None:
+                continue
+            if not _authorize_call(
+                guard, adapter2, job.entity_type, [f], "stale_cross_check", budget_skips
+            ):
+                route_row = route_rows.get(f)
+                if route_row is not None:
+                    route_row.fallback_detail = {
+                        **(route_row.fallback_detail or {}),
+                        "stale_cross_check_skipped": budget_skips[-1],
+                    }
                 continue
             result2, req2 = execute_with_retries(
                 session, registry, adapter2,
@@ -401,16 +428,33 @@ def run_enrichment_job(session: Session, job_id: str, *, cache: FieldCache | Non
                         "stale_cross_check": candidates[0],
                         "primary_age_days": round(age, 1),
                     }
+            job.actual_cost_credits = round(actual_cost, 4)
+            guard.charge(result2.cost_credits)
+
+        # No billable call happens after this point: give back whatever is still held.
+        guard.release()
+        if guard.budget is not None:
+            summary["authorized_max_credits"] = float(guard.authorized)
+        if guard.overrun:
+            summary["budget_overrun_credits"] = float(guard.overrun)
+            log.warning("provider billed past the budget", job_id=job.id,
+                        overrun_credits=float(guard.overrun))
+        if budget_skips:
+            summary["budget_skips"] = budget_skips
+            job.decision_reasons = [*job.decision_reasons, *(_skip_reason(s) for s in budget_skips)]
 
         # Fields nobody could fill → negative cache (avoid re-buying known-empty lookups).
+        # A field left unfilled because a call was refused for budget is not known to be empty.
+        unaffordable = {f for s in budget_skips if s["kind"] != "stale_cross_check" for f in s["fields"]}
         for f in remaining:  # noqa: B007 — key iteration
-            if f not in observations_by_field:
+            if f not in observations_by_field and f not in unaffordable:
                 cache.set_negative(job.tenant_id, job.entity_type, entity_key, f)
         step.detail = {
             "fields_returned": sorted(observations_by_field),
             "actual_cost_credits": round(actual_cost, 4),
             "fallback_rounds": round_no - 1,
             "stale_cross_checked": cross_checked,
+            "budget_skips": budget_skips,
         }
         summary["providers_used"] = sorted({
             o.provider_key for obs in observations_by_field.values() for o in obs
@@ -564,7 +608,7 @@ def run_enrichment_job(session: Session, job_id: str, *, cache: FieldCache | Non
         summary["crm_sync"] = sync_status
         step.detail = {"sync_status": sync_status}
 
-    # ── 9. Finalize: ledger acceptance, budget commit, job bookkeeping ────
+    # ── 9. Finalize: ledger acceptance, job bookkeeping ───────────────────
     with steps.run("finalize") as step:
         accepted_by_provider: dict[str, bool] = {}
         for obs_list in observations_by_field.values():
@@ -573,7 +617,6 @@ def run_enrichment_job(session: Session, job_id: str, *, cache: FieldCache | Non
                     accepted_by_provider.get(o.provider_key, False) or o.is_selected
                 )
         ledger.mark_acceptance(session, job.id, accepted_by_provider)
-        budget_service.commit_spend(session, budget, expected_total, actual_cost)
         job.actual_cost_credits = actual_cost
         filled = len(accepted_fields) + len(summary.get("served_from_cache", []))
         summary["fields_filled"] = filled
@@ -611,6 +654,50 @@ def _cheapest_cost(registry, entity_type: str, field_name: str) -> float:
         if a.supports(entity_type, field_name)
     ]
     return min(costs) if costs else 0.0
+
+
+def _call_ceiling(adapter, entity_type: str, fields: list[str]) -> float | None:
+    """The most one call can cost at the adapter's declared per-field prices, or None when a
+    requested field has no usable price (unsupported, negative or not a finite number)."""
+    total = 0.0
+    for f in fields:
+        if not adapter.supports(entity_type, f):
+            return None
+        try:
+            cost = float(adapter.field_cost(entity_type, f))
+        except Exception:  # noqa: BLE001 - an adapter that cannot price a field is simply unpriced
+            return None
+        if not math.isfinite(cost) or cost < 0:
+            return None
+        total += cost
+    return round(total, 4)
+
+
+def _authorize_call(guard: budget_service.JobBudget, adapter, entity_type: str, fields: list[str],
+                    kind: str, skips: list[dict]) -> bool:
+    """Hold the call's ceiling before it is made. On refusal the call must not happen; what
+    was refused and why is appended to `skips`."""
+    ceiling = _call_ceiling(adapter, entity_type, fields)
+    if ceiling is None:
+        if not guard.hard:
+            return True
+        reason = "no declared price under a hard budget"
+    else:
+        state = guard.ensure(ceiling)
+        if state.allowed:
+            return True
+        reason = state.reason
+    skips.append({"kind": kind, "provider": adapter.key, "fields": list(fields),
+                  "needed_credits": ceiling, "reason": reason})
+    return False
+
+
+def _skip_reason(skip: dict) -> str:
+    """One readable line for the job's decision reasons."""
+    what = {"primary": "call", "fallback": "fallback", "stale_cross_check": "stale cross-check"}[skip["kind"]]
+    need = "" if skip["needed_credits"] is None else f" (needs {skip['needed_credits']:.2f} credits)"
+    return (f"budget: skipped {what} to {skip['provider']} for {', '.join(sorted(skip['fields']))}: "
+            f"{skip['reason']}{need}")
 
 
 def _reroute(remaining, failed_fields, failed_provider, attempted_pairs, next_plan) -> None:

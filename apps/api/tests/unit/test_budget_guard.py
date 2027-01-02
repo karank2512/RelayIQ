@@ -1,0 +1,203 @@
+"""The pipeline under a budget, end to end but hermetic (SQLite, fakeredis, simulators).
+
+Nico Ellery is the worked example from ADR-014. With seed 42, Beta sells a 200-day-old job
+title for 2.0 credits; that is past the freshness window, so the pipeline wants a second
+opinion from Alpha for another 1.0. All amounts are simulator credits.
+"""
+
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+from sqlalchemy import select
+
+from relayiq.engines.orchestrator import run_enrichment_job
+from relayiq.models import (
+    Budget,
+    Campaign,
+    Contact,
+    CostLedgerEntry,
+    EnrichmentJob,
+    ProviderConfig,
+    ProviderRequest,
+    RoutingDecision,
+    RoutingPolicy,
+)
+from relayiq.providers.registry import reset_registry
+from relayiq.providers.simulators import SimulatedProvider
+from relayiq.services.cache import FieldCache
+
+WORLD = str(Path(__file__).resolve().parents[2] / "data" / "synthetic_world.json")
+
+ALPHA_FIRST = {
+    "version": 1,
+    "defaults": {"strategy": "balanced", "fallback": True, "max_candidates": 3},
+    "fields": {"contact.job_title": {"providers": ["alpha", "beta"], "strategy": "cheapest_capable"}},
+}
+
+
+@pytest.fixture(autouse=True)
+def _fresh_registry():
+    reset_registry()
+    yield
+    reset_registry()
+
+
+@pytest.fixture()
+def pipeline(session, tenant, redis_client):
+    """Build one Nico job, run it, and check the accounting every budgeted run must satisfy."""
+
+    def build(*, cap=None, kind="hard", per_record=None, alpha=None, beta=None, policy=None):
+        for key, prior, config in (("alpha", 0.86, alpha), ("beta", 0.9, beta)):
+            session.add(ProviderConfig(
+                key=key, display_name=key.title(), adapter=f"simulator.{key}", reliability_prior=prior,
+                config={"world_path": WORLD, "seed": 42, **(config or {})},
+            ))
+        if policy:
+            session.add(RoutingPolicy(tenant_id=tenant.id, name="test", document=policy, is_active=True))
+        campaign = Campaign(tenant_id=tenant.id, name="Capped", filters={}, required_fields=[])
+        contact = Contact(
+            tenant_id=tenant.id, work_email="nico.ellery@larkspursecurity.test",
+            full_name="Nico Ellery", company_domain="larkspursecurity.test",
+        )
+        session.add_all([campaign, contact])
+        session.flush()
+        budget = None
+        if cap is not None:
+            budget = Budget(tenant_id=tenant.id, campaign_id=campaign.id, name="Cap", kind=kind,
+                            period="lifetime", limit_credits=cap, per_record_max=per_record)
+            session.add(budget)
+        job = EnrichmentJob(
+            tenant_id=tenant.id, campaign_id=campaign.id, entity_type="contact", entity_id=contact.id,
+            requested_fields=["job_title"], status="received",
+        )
+        session.add(job)
+        session.commit()
+        return job, budget
+
+    def observe(job, budget):
+        session.rollback()  # what counts is what was committed
+        session.refresh(job)
+        paid = [
+            (e.provider_key, float(e.actual_cost_credits))
+            for e in session.execute(
+                select(CostLedgerEntry).where(CostLedgerEntry.job_id == job.id)
+            ).scalars()
+            if e.provider_key and float(e.actual_cost_credits)
+        ]
+        spent = None
+        if budget is not None:
+            session.refresh(budget)
+            spent, reserved = float(budget.spent_credits), float(budget.reserved_credits)
+            if budget.kind == "hard":
+                assert spent + reserved <= float(budget.limit_credits)
+            assert reserved == 0
+            assert spent == sum(c for _, c in paid) == float(job.actual_cost_credits)
+        return SimpleNamespace(
+            job=job, spent=spent, paid=sorted(paid), actual=float(job.actual_cost_credits),
+            summary=job.result_summary, skips=job.result_summary.get("budget_skips"),
+        )
+
+    def run(**setup):
+        job, budget = build(**setup)
+        run_enrichment_job(session, job.id, cache=FieldCache(client=redis_client))
+        return observe(job, budget)
+
+    return SimpleNamespace(build=build, observe=observe, run=run)
+
+
+def test_nico_hard_cap_2_stops_at_the_cap(session, pipeline):
+    r = pipeline.run(cap=2)
+    skip = {"kind": "stale_cross_check", "provider": "alpha", "fields": ["job_title"],
+            "needed_credits": 1.0, "reason": "hard budget exceeded"}
+    assert r.spent == r.actual == 2.0
+    assert r.paid == [("beta", 2.0)]
+    assert r.skips == [skip]
+    assert r.summary["authorized_max_credits"] == 2.0
+    assert r.summary["providers_used"] == ["beta"]
+    assert any("stale cross-check to alpha" in reason for reason in r.job.decision_reasons)
+    route = session.execute(
+        select(RoutingDecision).where(RoutingDecision.job_id == r.job.id)
+    ).scalar_one()
+    assert route.fallback_detail["stale_cross_check_skipped"] == skip
+
+
+def test_nico_hard_cap_3_buys_the_second_opinion(pipeline):
+    r = pipeline.run(cap=3)
+    assert r.spent == r.actual == 3.0
+    assert r.paid == [("alpha", 1.0), ("beta", 2.0)]
+    assert r.skips is None
+    assert r.summary["authorized_max_credits"] == 3.0
+
+
+def test_fallback_reuses_credits_already_held(pipeline):
+    """Beta is down. Its 2.0 hold pays for Alpha; the second opinion from Beta does not fit."""
+    r = pipeline.run(cap=2, beta={"outage": True})
+    assert r.spent == 1.0
+    assert r.paid == [("alpha", 1.0)]
+    assert [(s["kind"], s["provider"], s["needed_credits"]) for s in r.skips] == [
+        ("stale_cross_check", "beta", 2.0)
+    ]
+
+
+@pytest.mark.parametrize(("cap", "paid", "skipped"), [
+    (1.5, [], ("fallback", "beta", 2.0)),
+    (2, [("beta", 2.0)], ("stale_cross_check", "alpha", 1.0)),
+])
+def test_pricier_fallback_needs_an_incremental_hold(pipeline, redis_client, cap, paid, skipped):
+    """Alpha is planned (1.0) but down; falling back to Beta costs more than was held."""
+    r = pipeline.run(cap=cap, policy=ALPHA_FIRST, alpha={"outage": True})
+    assert r.paid == paid
+    assert [(s["kind"], s["provider"], s["needed_credits"]) for s in r.skips] == [skipped]
+    # Unaffordable is not the same as known-empty: the lookup must stay possible later.
+    assert not list(redis_client.scan_iter("*:neg:*"))
+
+
+def test_unpriced_call_is_refused_under_a_hard_cap(session, pipeline):
+    r = pipeline.run(cap=3, beta={"field_costs": {"job_title": -1.0}})
+    called = session.execute(select(ProviderRequest.provider_key)).scalars().all()
+    assert called == ["alpha"]
+    assert r.spent == 1.0
+    assert {(s["needed_credits"], s["reason"]) for s in r.skips} == {
+        (None, "no declared price under a hard budget")
+    }
+
+
+def test_soft_budget_is_not_capped(pipeline):
+    r = pipeline.run(cap=2, kind="soft")
+    assert r.spent == 3.0
+    assert r.skips is None
+
+
+def test_per_record_max_covers_the_whole_job(pipeline):
+    r = pipeline.run(cap=10, per_record=2)
+    assert r.spent == 2.0
+    assert len(r.skips) == 1 and "per-record" in r.skips[0]["reason"]
+
+
+def test_no_budget_is_unrestricted(pipeline):
+    r = pipeline.run()
+    assert r.actual == 3.0
+    assert r.skips is None
+    assert "authorized_max_credits" not in r.summary
+
+
+def test_bill_above_the_declared_price_is_reported(session, pipeline, redis_client, monkeypatch):
+    """Spent credits are recorded even when a provider ignores its own price list, and the part
+    past the cap is called out. Nothing further is bought."""
+    original = SimulatedProvider.enrich
+
+    def overbill(self, *args, **kwargs):
+        result = original(self, *args, **kwargs)
+        result.cost_credits += 0.5
+        return result
+
+    monkeypatch.setattr(SimulatedProvider, "enrich", overbill)
+    job, budget = pipeline.build(cap=2)
+    summary = run_enrichment_job(session, job.id, cache=FieldCache(client=redis_client))
+    session.refresh(budget)
+    assert (float(budget.spent_credits), float(budget.reserved_credits)) == (2.5, 0.0)
+    assert float(job.actual_cost_credits) == 2.5
+    assert summary["budget_overrun_credits"] == 0.5
+    assert summary["authorized_max_credits"] == 2.0
+    assert summary["providers_used"] == ["beta"]
