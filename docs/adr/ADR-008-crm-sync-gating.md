@@ -57,7 +57,8 @@ Supporting mechanisms:
 - Sync attempts are idempotent per value-set (ADR-07) and audited
   (`relayiq/services/audit.py` record with action `crm.sync`).
 - Dry-run is first-class: `dry_run` jobs or a `dry_run`-mode connection record what
-  *would* be written (`gate_summary.would_write`) with status `skipped`.
+  *would* be written (`gate_summary.would_write`) with status `skipped`. A preview has
+  its own idempotency key, so it never suppresses the real write that follows.
 - Adapters: the built-in simulator writes to `crm_sim_records` (inspectable "CRM");
   a HubSpot v3 adapter exists and is unit-tested against recorded shapes but has
   **not** been verified live (`relayiq/services/crm.py` module docstring).
