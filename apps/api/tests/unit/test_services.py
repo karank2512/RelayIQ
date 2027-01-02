@@ -412,6 +412,56 @@ class TestLedger:
         assert m["cost_per_usable_lead"] == pytest.approx(6.0)
         assert m["cost_per_accepted_record"] == pytest.approx(3.0)
 
+    def test_field_entry_rates_are_null_without_entries(self, session, tenant):
+        assert ledger.field_entry_rates(session, tenant.id) == {
+            "cache_hit_rate": None, "redundant_call_rate": None,
+        }
+
+    def test_cache_hits_are_not_redundant_calls(self, session, tenant):
+        for provider_key, cache_status in (("alpha", "miss"), ("beta", "miss"),
+                                           (None, "hit"), (None, "stale_hit")):
+            ledger.record_entry(session, tenant_id=tenant.id, operation="enrich_field",
+                                provider_key=provider_key, cache_status=cache_status)
+        session.commit()
+        rates = ledger.field_entry_rates(session, tenant.id)
+        assert rates == {"cache_hit_rate": 0.5, "redundant_call_rate": 0.0}
+
+    def test_redundant_call_rate_counts_flagged_provider_entries(self, session, tenant):
+        for was_redundant in (True, False, False, False):
+            ledger.record_entry(session, tenant_id=tenant.id, operation="enrich_field",
+                                provider_key="alpha", cache_status="miss",
+                                was_redundant=was_redundant)
+        ledger.record_entry(session, tenant_id=tenant.id, operation="enrich_field",
+                            cache_status="hit")
+        session.commit()
+        rates = ledger.field_entry_rates(session, tenant.id)
+        assert rates == {"cache_hit_rate": 0.2, "redundant_call_rate": 0.25}
+
+    def test_redundant_call_rate_is_null_when_everything_came_from_cache(self, session, tenant):
+        ledger.record_entry(session, tenant_id=tenant.id, operation="enrich_field",
+                            cache_status="hit")
+        session.commit()
+        rates = ledger.field_entry_rates(session, tenant.id)
+        assert rates == {"cache_hit_rate": 1.0, "redundant_call_rate": None}
+
+    def test_field_entry_rates_ignore_other_operations_and_tenants(self, session, tenant):
+        from relayiq.models import Tenant
+
+        other = Tenant(name="Other Tenant", slug="other-tenant", settings={})
+        session.add(other)
+        session.flush()
+        ledger.record_entry(session, tenant_id=tenant.id, operation="enrich_field",
+                            provider_key="alpha", cache_status="miss")
+        ledger.record_entry(session, tenant_id=tenant.id, operation="enrich_call",
+                            provider_key="alpha", was_redundant=True)
+        ledger.record_entry(session, tenant_id=other.id, operation="enrich_field",
+                            cache_status="hit")
+        ledger.record_entry(session, tenant_id=other.id, operation="enrich_field",
+                            provider_key="alpha", was_redundant=True)
+        session.commit()
+        rates = ledger.field_entry_rates(session, tenant.id)
+        assert rates == {"cache_hit_rate": 0.0, "redundant_call_rate": 0.0}
+
 
 # ── Decision engine ─────────────────────────────────────────────────────────
 
