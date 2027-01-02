@@ -230,6 +230,11 @@ class ProviderRegistry:
     def available(self, key: str) -> bool:
         return self.get(key) is not None and self.breaker(key).allow()
 
+    def reachable(self, key: str) -> bool:
+        """Like available(), for callers that will not call the provider: it only looks at the
+        breaker, so the single half-open probe stays free for a real call."""
+        return self.get(key) is not None and self.breaker(key).state != "open"
+
 
 _registry: ProviderRegistry | None = None
 _registry_lock = threading.Lock()

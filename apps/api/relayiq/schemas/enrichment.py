@@ -15,6 +15,12 @@ ACCOUNT_FIELDS = [
 ]
 
 
+DRY_RUN_DESCRIPTION = (
+    "CRM preview. The enrichment still runs and is billed; what would be written to the CRM is "
+    "recorded instead of written. For an estimate without spend use POST /v1/enrichment/decide."
+)
+
+
 class EntityPayload(BaseModel):
     """The inbound row (from Clay, a CRM, or manual entry). Identifier fields only —
     everything else is what enrichment is for."""
@@ -45,7 +51,7 @@ class EnrichmentRequestIn(BaseModel):
     callback_url: str | None = Field(default=None, max_length=1000)
     metadata: dict = Field(default_factory=dict)
     mode: Literal["sync", "async"] = "sync"
-    dry_run: bool = False
+    dry_run: bool = Field(default=False, description=DRY_RUN_DESCRIPTION)
 
     @field_validator("requested_fields")
     @classmethod
@@ -74,6 +80,16 @@ class DecideOut(BaseModel):
     fields_from_cache: dict
     estimated_cost_credits: float
     budget_warning: bool = False
+    quote_min_credits: float = Field(
+        default=0.0, description="Cost of fields_to_enrich if the cheapest provider answers each one"
+    )
+    quote_max_credits: float = Field(
+        default=0.0,
+        description="Worst case for fields_to_enrich: the dearest providers, second opinions included",
+    )
+    entity_known: bool = Field(
+        default=True, description="False when no such record exists yet; a quote does not create it"
+    )
 
 
 class JobOut(BaseModel):
@@ -116,7 +132,7 @@ class BatchRequestIn(BaseModel):
     campaign_id: str | None = None
     idempotency_key: str | None = Field(default=None, max_length=128)
     callback_url: str | None = Field(default=None, max_length=1000)
-    dry_run: bool = False
+    dry_run: bool = Field(default=False, description=DRY_RUN_DESCRIPTION)
 
 
 class BatchOut(BaseModel):

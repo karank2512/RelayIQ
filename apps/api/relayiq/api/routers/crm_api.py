@@ -66,7 +66,11 @@ class ManualSyncIn(BaseModel):
     entity_type: str = Field(pattern="^(contact|account)$")
     entity_id: str
     fields: list[str] | None = None
-    dry_run: bool = False
+    dry_run: bool = Field(
+        default=False,
+        description="CRM preview: record what would be written, write nothing to the CRM. "
+                    "Syncs stored values only, so it never spends credits.",
+    )
 
 
 @router.post("/sync", status_code=status.HTTP_201_CREATED)

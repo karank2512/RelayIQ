@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { get, post } from '../lib/api'
-import type { CampaignOut, JobOut, Page } from '../lib/types'
+import type { CampaignOut, DecideOut, JobOut, Page } from '../lib/types'
 import { ACCOUNT_FIELDS, CONTACT_FIELDS, JOB_STATUSES } from '../lib/types'
 import { PageHeader } from '../components/PageHeader'
 import { DataTable, Pagination } from '../components/DataTable'
@@ -11,7 +11,7 @@ import { Drawer } from '../components/Drawer'
 import { StatusBadge, Badge } from '../components/Badge'
 import { JsonViewer } from '../components/JsonViewer'
 import { ErrorNote, KV, errorMessage } from '../components/misc'
-import { fmtCredits, fmtDate, shortId } from '../lib/format'
+import { fmtCredits, fmtDate, fmtNum, shortId } from '../lib/format'
 import { useAuth } from '../lib/auth'
 
 const PAGE_SIZE = 50
@@ -84,7 +84,7 @@ export function RequestsPage() {
     {
       key: 'dry_run',
       header: '',
-      render: (j) => (j.dry_run ? <Badge tone="accent">dry-run</Badge> : null),
+      render: (j) => (j.dry_run ? <Badge tone="accent">CRM preview</Badge> : null),
     },
     {
       key: 'created_at',
@@ -174,7 +174,7 @@ function JobDetail({ job }: { job: JobOut }) {
           ['Requested fields', job.requested_fields.join(', ')],
           ['Estimated cost', fmtCredits(job.estimated_cost_credits)],
           ['Actual cost', fmtCredits(job.actual_cost_credits)],
-          ['Dry run', job.dry_run ? 'yes' : 'no'],
+          ['CRM preview only', job.dry_run ? 'yes' : 'no'],
           ['Trace ID', <span className="mono" key="t">{job.trace_id ?? '—'}</span>],
           ['Batch ID', job.batch_id ? <span className="mono">{job.batch_id}</span> : '—'],
           ['Created', fmtDate(job.created_at)],
@@ -209,6 +209,52 @@ function JobDetail({ job }: { job: JobOut }) {
 
 // ── New enrichment form ──────────────────────────────────────
 
+/** "1.00 – 3.00 credits", one number when both ends agree. */
+function fmtQuoteRange(min: number, max: number): string {
+  const low = fmtNum(min, 2)
+  const high = fmtNum(max, 2)
+  return low === high ? `${low} credits` : `${low} – ${high} credits`
+}
+
+function QuotePanel({ quote }: { quote: DecideOut }) {
+  const buys = quote.decision === 'enrich'
+  return (
+    <section aria-label="Quote" style={{ marginTop: 16 }}>
+      <h3 style={{ margin: '0 0 6px', fontSize: 13 }}>Quote</h3>
+      <KV
+        pairs={[
+          ['Decision', <StatusBadge status={quote.decision} key="d" />],
+          [
+            'Estimated cost',
+            <strong key="c">
+              {buys ? fmtQuoteRange(quote.quote_min_credits, quote.quote_max_credits) : 'No spend'}
+            </strong>,
+          ],
+          ['Fields to buy', quote.fields_to_enrich.join(', ') || 'none'],
+          ['Fields from cache', Object.keys(quote.fields_from_cache).join(', ') || 'none'],
+        ]}
+      />
+      {quote.reasons.length > 0 && (
+        <ul style={{ margin: '8px 0 0', paddingLeft: 18 }}>
+          {quote.reasons.map((r, i) => (
+            <li key={i} className="muted">
+              {r}
+            </li>
+          ))}
+        </ul>
+      )}
+      {!quote.entity_known && (
+        <div className="info-note">New record — created only when you execute.</div>
+      )}
+      {quote.budget_warning && (
+        <div className="info-note">
+          <Badge tone="warn">budget</Badge> This request reaches the budget&rsquo;s warning threshold.
+        </div>
+      )}
+    </section>
+  )
+}
+
 const CONTACT_IDENTIFIERS: Array<{ key: string; label: string; type?: string }> = [
   { key: 'full_name', label: 'Full name' },
   { key: 'work_email', label: 'Work email', type: 'email' },
@@ -231,36 +277,42 @@ function NewEnrichmentForm() {
   const [fields, setFields] = useState<string[]>([])
   const [campaignId, setCampaignId] = useState('')
   const [mode, setMode] = useState<'sync' | 'async'>('sync')
-  const [dryRun, setDryRun] = useState(false)
+  const [crmPreview, setCrmPreview] = useState(false)
 
   const campaigns = useQuery({
     queryKey: ['campaigns'],
     queryFn: () => get<CampaignOut[]>('/v1/admin/campaigns'),
   })
 
+  const entity: Record<string, string> = {}
+  for (const [k, v] of Object.entries(identifiers)) {
+    if (v.trim()) entity[k] = v.trim()
+  }
+  const request = {
+    entity_type: entityType,
+    entity,
+    requested_fields: fields,
+    campaign_id: campaignId || null,
+  }
+
+  const quote = useMutation({
+    mutationFn: (body: typeof request) => post<DecideOut>('/v1/enrichment/decide', body),
+  })
+  // A quote answers one exact request: stop showing it once the form asks for something else.
+  const quoteIsCurrent = JSON.stringify(quote.variables) === JSON.stringify(request)
+
   const submit = useMutation({
-    mutationFn: () => {
-      const entity: Record<string, string> = {}
-      for (const [k, v] of Object.entries(identifiers)) {
-        if (v.trim()) entity[k] = v.trim()
-      }
-      return post<JobOut>('/v1/enrichment/execute', {
-        entity_type: entityType,
-        entity,
-        requested_fields: fields,
-        campaign_id: campaignId || null,
-        mode,
-        dry_run: dryRun,
-      })
-    },
+    mutationFn: () =>
+      post<JobOut>('/v1/enrichment/execute', { ...request, mode, dry_run: crmPreview }),
     onSuccess: () => {
+      quote.reset() // the stored values it was based on have changed
       queryClient.invalidateQueries({ queryKey: ['jobs'] })
     },
   })
 
   const availableFields = entityType === 'contact' ? CONTACT_FIELDS : ACCOUNT_FIELDS
   const identifierDefs = entityType === 'contact' ? CONTACT_IDENTIFIERS : ACCOUNT_IDENTIFIERS
-  const hasIdentifier = Object.values(identifiers).some((v) => v.trim())
+  const incomplete = fields.length === 0 || Object.keys(entity).length === 0
 
   return (
     <form
@@ -331,36 +383,50 @@ function NewEnrichmentForm() {
         </select>
       </div>
 
-      <div className="form-row">
-        <div className="field">
-          <label htmlFor="enrich-mode">Mode</label>
-          <select id="enrich-mode" value={mode} onChange={(e) => setMode(e.target.value as 'sync' | 'async')}>
-            <option value="sync">sync — wait for result</option>
-            <option value="async">async — queue for worker</option>
-          </select>
-        </div>
-        <div className="field" style={{ justifyContent: 'flex-end' }}>
-          <label className="checkbox-row" style={{ textTransform: 'none', letterSpacing: 0 }}>
-            <input type="checkbox" checked={dryRun} onChange={(e) => setDryRun(e.target.checked)} />
-            Dry run (no spend, no writes)
-          </label>
-        </div>
+      <div className="field">
+        <label htmlFor="enrich-mode">Mode</label>
+        <select id="enrich-mode" value={mode} onChange={(e) => setMode(e.target.value as 'sync' | 'async')}>
+          <option value="sync">sync — wait for result</option>
+          <option value="async">async — queue for worker</option>
+        </select>
+      </div>
+
+      <div className="field">
+        <label className="checkbox-row" style={{ textTransform: 'none', letterSpacing: 0 }}>
+          <input
+            type="checkbox"
+            checked={crmPreview}
+            onChange={(e) => setCrmPreview(e.target.checked)}
+          />
+          CRM preview only — enrichment still runs and spends credits; nothing is written to the CRM
+        </label>
       </div>
 
       {submit.isError && <ErrorNote error={submit.error} />}
 
-      <button
-        type="submit"
-        className="btn primary"
-        disabled={submit.isPending || fields.length === 0 || !hasIdentifier}
-      >
-        {submit.isPending ? 'Running…' : 'Execute enrichment'}
-      </button>
-      {(fields.length === 0 || !hasIdentifier) && (
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <button type="submit" className="btn primary" disabled={submit.isPending || incomplete}>
+          {submit.isPending ? 'Running…' : 'Execute enrichment'}
+        </button>
+        <button
+          type="button"
+          className="btn"
+          disabled={quote.isPending || submit.isPending || incomplete}
+          onClick={() => quote.mutate(request)}
+        >
+          {quote.isPending ? 'Getting quote…' : 'Get quote (no spend, no writes)'}
+        </button>
+      </div>
+      {incomplete && (
         <div className="field-help" style={{ marginTop: 6 }}>
           Provide at least one identifier and one requested field.
         </div>
       )}
+
+      <div aria-live="polite">
+        {quoteIsCurrent && quote.isError && <ErrorNote error={quote.error} />}
+        {quoteIsCurrent && quote.data && <QuotePanel quote={quote.data} />}
+      </div>
 
       {submit.data && (
         <div style={{ marginTop: 16 }}>

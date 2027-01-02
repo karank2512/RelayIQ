@@ -28,7 +28,7 @@ from relayiq.services.budget import BudgetState
 class DecisionInput:
     tenant_id: str
     entity_type: str
-    entity_id: str
+    entity_id: str | None  # None: no such record yet (a quote does not create one)
     requested_fields: list[str]
     identifiers: dict  # work_email / root_domain / name parts as provided
     campaign: Campaign | None
@@ -36,6 +36,7 @@ class DecisionInput:
     providers_available: bool
     estimated_min_cost: float
     current_job_id: str | None = None  # excluded from the duplicate in-flight check
+    record_policy_decision: bool = True  # a quote leaves no policy audit row behind
 
 
 @dataclass
@@ -115,6 +116,7 @@ def decide(session: Session, inp: DecisionInput) -> DecisionOutput:
         requested_fields=inp.requested_fields,
         domain=domain, email=email, company_name=company_name,
         campaign_restrictions=(inp.campaign.filters if inp.campaign else None),
+        persist=inp.record_policy_decision,
     )
     if not pol.allowed:
         return DecisionOutput(PreDecision.POLICY_BLOCK, pol.reasons, job_status=JobStatus.BLOCKED_POLICY.value)  # noqa: E501
@@ -171,24 +173,28 @@ def decide(session: Session, inp: DecisionInput) -> DecisionOutput:
         )
 
     # 5. Duplicate in-flight work on the same entity (cheap dedupe; idempotency keys
-    #    handle exact duplicates — this catches concurrent different-key submissions)
-    inflight_q = select(EnrichmentJob.id).where(
-        EnrichmentJob.tenant_id == inp.tenant_id,
-        EnrichmentJob.entity_type == inp.entity_type,
-        EnrichmentJob.entity_id == inp.entity_id,
-        EnrichmentJob.status == JobStatus.RUNNING.value,
-    )
-    if inp.current_job_id:
-        inflight_q = inflight_q.where(EnrichmentJob.id != inp.current_job_id)
-    inflight = session.execute(inflight_q.limit(1)).scalar_one_or_none()
-    if inflight:
-        return DecisionOutput(
-            PreDecision.SKIP, [*reasons, f"another enrichment job ({inflight}) is already running for this entity"],  # noqa: E501
-            job_status=JobStatus.SKIPPED.value,
+    #    handle exact duplicates — this catches concurrent different-key submissions).
+    #    A record that does not exist yet has neither running jobs nor stored values.
+    if inp.entity_id is not None:
+        inflight_q = select(EnrichmentJob.id).where(
+            EnrichmentJob.tenant_id == inp.tenant_id,
+            EnrichmentJob.entity_type == inp.entity_type,
+            EnrichmentJob.entity_id == inp.entity_id,
+            EnrichmentJob.status == JobStatus.RUNNING.value,
         )
+        if inp.current_job_id:
+            inflight_q = inflight_q.where(EnrichmentJob.id != inp.current_job_id)
+        inflight = session.execute(inflight_q.limit(1)).scalar_one_or_none()
+        if inflight:
+            return DecisionOutput(
+                PreDecision.SKIP, [*reasons, f"another enrichment job ({inflight}) is already running for this entity"],  # noqa: E501
+                job_status=JobStatus.SKIPPED.value,
+            )
 
     # 6. Existing fresh canonical fields → serve from store, enrich only the gaps
-    fresh = _fresh_canonical_fields(session, inp.tenant_id, inp.entity_type, inp.entity_id, requested)
+    fresh: dict[str, dict] = {}
+    if inp.entity_id is not None:
+        fresh = _fresh_canonical_fields(session, inp.tenant_id, inp.entity_type, inp.entity_id, requested)
     to_enrich = [f for f in requested if f not in fresh]
     if not to_enrich:
         return DecisionOutput(

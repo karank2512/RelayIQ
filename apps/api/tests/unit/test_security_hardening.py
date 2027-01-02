@@ -204,6 +204,23 @@ class TestCircuitBreakerHardening:
         assert b.allow() is True   # one probe
         assert b.allow() is False  # further traffic blocked until success/failure resolves
 
+    def test_reachable_leaves_the_half_open_probe_for_a_real_call(self):
+        from relayiq.providers.registry import ProviderRegistry
+
+        registry = ProviderRegistry()
+        b = self._breaker()
+        registry._breakers["t"] = b
+        assert not registry.reachable("t")  # no such adapter
+        registry._adapters["t"] = object()  # type: ignore[assignment]
+        assert registry.reachable("t")
+        for _ in range(3):
+            b.record_failure()
+        assert not registry.reachable("t")
+        time.sleep(0.25)
+        assert [registry.reachable("t") for _ in range(3)] == [True, True, True]
+        assert b.allow() is True  # the probe is still there
+        assert b.allow() is False
+
     def test_success_resets_local_mirror(self):
         b = self._breaker()
         for _ in range(3):

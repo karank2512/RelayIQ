@@ -1,7 +1,8 @@
 """CRM synchronization: gate every field, then write eligible ones through the adapter.
 
 Idempotent per (tenant, entity, value-set) via crm_sync_attempts.idempotency_key; retried
-deliveries reuse the recorded attempt instead of writing twice.
+deliveries reuse the recorded attempt instead of writing twice. A dry run is a preview: it is
+recorded under a key of its own and never counts as the real write.
 """
 
 import hashlib
@@ -120,16 +121,19 @@ def sync_entity(
         ).encode()
     ).hexdigest()[:24]
     idem_key = f"{entity_type}:{entity.id}:{value_fingerprint}"
+    if dry_run:
+        idem_key += ":preview"  # a preview must never stand in for the real write
     prior = session.execute(
         select(CrmSyncAttempt).where(
             CrmSyncAttempt.tenant_id == tenant_id, CrmSyncAttempt.idempotency_key == idem_key
         )
     ).scalar_one_or_none()
-    if prior is not None and prior.status in (
+    if prior is not None and not prior.dry_run and prior.status in (
         SyncStatus.SUCCESS.value, SyncStatus.SKIPPED.value, SyncStatus.FAILED.value
     ):
         # Identical value-set already synced (or permanently rejected by the CRM): no
-        # duplicate write. A RETRYING/PENDING prior falls through and is re-driven below.
+        # duplicate write. A RETRYING/PENDING prior falls through and is re-driven below, and
+        # so does a preview: nothing was written for it, whichever key it was stored under.
         return prior
 
     external = session.execute(
@@ -200,9 +204,9 @@ def sync_entity(
             mapped_now.update({f"relayiq_suggested_{k}": v for k, v in prop.items()})
 
     if prior is not None:
-        # Retry of a transiently failed attempt for the same value-set: re-drive the SAME
-        # attempt row (the idempotency key is unique, so inserting a second row would
-        # collide and the retry would never reach the CRM).
+        # Retry of a transiently failed attempt, or a preview recorded earlier, for the same
+        # value-set: re-drive the SAME attempt row (the idempotency key is unique, so
+        # inserting a second row would collide and the retry would never reach the CRM).
         attempt = prior
         attempt.job_id = job_id or prior.job_id
         attempt.external_id = crm_read.external_id or prior.external_id
