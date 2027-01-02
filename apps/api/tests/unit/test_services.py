@@ -30,6 +30,12 @@ def make_budget(session, tenant, *, limit=10, kind="hard", warning=0.8, per_reco
     return b
 
 
+def budget_row(session, budget) -> tuple[float, float]:
+    """(spent, reserved) as stored."""
+    session.refresh(budget)
+    return float(budget.spent_credits), float(budget.reserved_credits)
+
+
 class TestBudget:
     def test_hard_budget_blocks_at_limit(self, session, tenant):
         b = make_budget(session, tenant, limit=10)
@@ -69,6 +75,83 @@ class TestBudget:
         budget_service.reserve(session, b, 10)
         budget_service.release(session, b, 10)
         assert budget_service.reserve(session, b, 10).allowed
+
+    def test_job_budget_reserves_only_the_shortfall(self, session, tenant):
+        b = make_budget(session, tenant, limit=10)
+        account = budget_service.JobBudget(session, b)
+        assert account.ensure(2).allowed
+        assert account.ensure(3).allowed
+        assert budget_row(session, b) == (0.0, 3.0)
+        assert account.ensure(1).allowed  # already covered by the hold
+        assert budget_row(session, b) == (0.0, 3.0)
+        assert account.authorized == 3
+
+    def test_job_budget_charge_moves_held_to_spent(self, session, tenant):
+        b = make_budget(session, tenant, limit=10)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(3)
+        account.charge(2)
+        assert budget_row(session, b) == (2.0, 1.0)
+        account.release()
+        assert budget_row(session, b) == (2.0, 0.0)
+        account.release()  # nothing left to give back
+        assert budget_row(session, b) == (2.0, 0.0)
+        assert account.overrun == 0
+
+    def test_job_budget_refuses_a_hold_past_the_hard_limit(self, session, tenant):
+        b = make_budget(session, tenant, limit=2)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        account.charge(2)
+        state = account.ensure(1)
+        assert not state.allowed and state.reason == "hard budget exceeded"
+        assert budget_row(session, b) == (2.0, 0.0)
+        assert account.held == 0
+
+    def test_job_budget_per_record_max_counts_earlier_spend(self, session, tenant):
+        b = make_budget(session, tenant, limit=10, per_record=2)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        account.charge(2)
+        state = account.ensure(1)
+        assert not state.allowed and "per-record" in state.reason
+        assert budget_row(session, b) == (2.0, 0.0)
+
+    def test_job_budget_records_an_overrun_it_cannot_cover(self, session, tenant):
+        b = make_budget(session, tenant, limit=2)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        account.charge(3)
+        assert budget_row(session, b) == (3.0, 0.0)
+        assert account.overrun == 1
+        assert account.authorized == 2
+        assert not account.ensure(0.5).allowed
+
+    def test_job_budget_absorbs_a_higher_bill_that_still_fits(self, session, tenant):
+        b = make_budget(session, tenant, limit=10)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        account.charge(3)
+        assert budget_row(session, b) == (3.0, 0.0)
+        assert account.overrun == 0
+        assert account.authorized == 3
+
+    def test_job_budget_settles_in_the_callers_transaction(self, session, tenant, monkeypatch):
+        b = make_budget(session, tenant, limit=2)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        commits = []
+        monkeypatch.setattr(session, "commit", lambda: commits.append("commit"))
+        account.charge(3)
+        assert len(commits) == 1  # even a bill above the hold never splits the settlement
+
+    def test_job_budget_without_a_budget_allows_everything(self, session):
+        account = budget_service.JobBudget(session)
+        assert account.ensure(1_000).allowed
+        account.charge(1_000)
+        account.release()
+        assert account.spent == 1_000
+        assert account.held == 0 and not account.hard
 
 
 # ── Idempotency ─────────────────────────────────────────────────────────────

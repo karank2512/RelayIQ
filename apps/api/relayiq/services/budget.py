@@ -3,6 +3,8 @@
 Reservation pattern: reserve() atomically holds credits before provider calls via a single
 guarded UPDATE (spent + reserved + X <= limit evaluated in the database, not in Python),
 then commit_spend() converts the hold into actual spend and releases the remainder.
+JobBudget applies that pattern to every provider call of one job: hold first, settle right
+after the call, give back the rest (ADR-014).
 Soft budgets never block but flip into a degradation mode past the warning threshold.
 """
 
@@ -83,14 +85,18 @@ def check(session: Session, budget: Budget | None, amount: float) -> BudgetState
                        degradation_mode=budget.degradation_mode if warning else None)
 
 
-def reserve(session: Session, budget: Budget | None, amount: float) -> BudgetState:
+def reserve(session: Session, budget: Budget | None, amount: float, *,
+            already_authorized: float = 0.0) -> BudgetState:
     """Atomically hold `amount` credits. The guard runs inside one UPDATE statement, so
-    concurrent reservations can never jointly exceed a hard limit."""
+    concurrent reservations can never jointly exceed a hard limit. `already_authorized` is
+    what the same record has already spent or holds, so the per-record maximum covers the
+    whole record and not each hold on its own."""
     if budget is None:
         return BudgetState(None, allowed=True)
     _rollover_if_needed(session, budget)
     amt = Decimal(str(round(amount, 4)))
-    if budget.per_record_max is not None and amt > Decimal(str(budget.per_record_max)):
+    record_total = amt + Decimal(str(round(already_authorized, 4)))
+    if budget.per_record_max is not None and record_total > Decimal(str(budget.per_record_max)):
         BUDGET_BLOCKS.labels(kind="per_record_max").inc()
         return BudgetState(budget, allowed=False, reason="per-record maximum exceeded",
                            degradation_mode=budget.degradation_mode)
@@ -143,3 +149,82 @@ def commit_spend(session: Session, budget: Budget | None, reserved: float, actua
 
 def release(session: Session, budget: Budget | None, reserved: float) -> None:
     commit_spend(session, budget, reserved, 0.0)
+
+
+def _credits(amount: float) -> Decimal:
+    return Decimal(str(round(float(amount), 4)))
+
+
+class JobBudget:
+    """One job's running account against its budget (ADR-014).
+
+    `ensure(x)` holds whatever is missing so that at least `x` unspent credits are held,
+    `charge(actual)` turns held credits into spend once a provider call has finished, and
+    `release()` gives back the rest. Under a hard budget, spent + reserved therefore only
+    grows through the guarded UPDATE in `reserve()` and cannot pass the limit, as long as a
+    call never bills more than was held for it.
+    """
+
+    def __init__(self, session: Session, budget: Budget | None = None):
+        self.session = session
+        self.budget = budget
+        self.held = Decimal(0)
+        self.spent = Decimal(0)
+        self.authorized = Decimal(0)  # the most this job was ever allowed to cost
+        self.overrun = Decimal(0)     # billed beyond the hold and past a limit
+
+    def bind(self, budget: Budget | None) -> None:
+        self.budget = budget
+
+    @property
+    def hard(self) -> bool:
+        return self.budget is not None and self.budget.kind == BudgetKind.HARD.value
+
+    def ensure(self, amount: float) -> BudgetState:
+        """Hold at least `amount` unspent credits. A refusal changes nothing."""
+        need = _credits(amount) - self.held
+        if self.budget is None or need <= 0:
+            return BudgetState(self.budget, allowed=True)
+        state = reserve(self.session, self.budget, float(need),
+                        already_authorized=float(self.spent + self.held))
+        if state.allowed:
+            self.held += need
+            self.authorized = max(self.authorized, self.spent + self.held)
+        return state
+
+    def charge(self, actual: float) -> None:
+        """Settle one finished call. The budget row is committed together with everything the
+        caller has pending (ledger rows, provider request, job cost), in one transaction.
+
+        A bill above the hold means the provider broke its own price list. The credits are
+        gone, so they are recorded as spent; whatever does not fit the limits is counted in
+        `overrun`."""
+        act = _credits(actual)
+        if self.budget is None:
+            self.session.commit()
+            self.spent += act
+            return
+        from_hold = max(Decimal(0), min(act, self.held))
+        commit_spend(self.session, self.budget, float(from_hold), float(act))
+        self.held -= from_hold
+        self.spent += act
+        if act > from_hold:
+            self.overrun += min(act - from_hold, self._over_limit(self.budget))
+            self.authorized = max(self.authorized, self.spent + self.held - self.overrun)
+
+    def _over_limit(self, budget: Budget) -> Decimal:
+        """How far the budget (if hard) or this record is past its limit right now."""
+        self.session.refresh(budget)
+        over = Decimal(0)
+        if self.hard:
+            used = Decimal(str(budget.spent_credits)) + Decimal(str(budget.reserved_credits))
+            over = max(over, used - Decimal(str(budget.limit_credits)))
+        if budget.per_record_max is not None:
+            over = max(over, self.spent + self.held - Decimal(str(budget.per_record_max)))
+        return over
+
+    def release(self) -> None:
+        """Give back whatever is still held. Safe to call more than once."""
+        if self.budget is not None and self.held > 0:
+            commit_spend(self.session, self.budget, float(self.held), 0.0)
+        self.held = Decimal(0)
