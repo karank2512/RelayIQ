@@ -31,6 +31,10 @@ def make_budget(session, tenant, *, limit=10, kind="hard", warning=0.8, per_reco
     return b
 
 
+def broken_refresh(*args, **kwargs):
+    raise RuntimeError("connection lost")
+
+
 def budget_row(session, budget) -> tuple[float, float]:
     """(spent, reserved) as stored."""
     session.refresh(budget)
@@ -145,6 +149,20 @@ class TestBudget:
         monkeypatch.setattr(session, "commit", lambda: commits.append("commit"))
         account.charge(3)
         assert len(commits) == 1  # even a bill above the hold never splits the settlement
+
+    def test_hold_is_tracked_when_the_row_cannot_be_read_back(self, session, tenant, monkeypatch):
+        b = make_budget(session, tenant, limit=2)
+        account = budget_service.JobBudget(session, b)
+        with monkeypatch.context() as m:
+            m.setattr(session, "refresh", broken_refresh)
+            state = account.ensure(2)
+            assert state.allowed and state.warning  # judged from the row the UPDATE returned
+            refused = budget_service.JobBudget(session, b).ensure(1)
+            assert not refused.allowed and refused.reason == "hard budget exceeded"
+        assert account.held == 2
+        assert budget_row(session, b) == (0.0, 2.0)
+        account.release()
+        assert budget_row(session, b) == (0.0, 0.0)
 
     def test_daily_rollover_keeps_the_holds_of_running_jobs(self, session, tenant):
         with freeze_time("2026-03-01 23:59:00", tz_offset=0) as clock:

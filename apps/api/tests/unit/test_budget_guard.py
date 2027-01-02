@@ -229,3 +229,28 @@ def test_failed_call_releases_its_hold(session, pipeline, redis_client, monkeypa
     r = pipeline.observe(job, budget)
     assert r.spent == r.actual == 0.0
     assert r.job.status == "failed"
+
+
+@pytest.mark.parametrize("call_fails", [True, False])
+def test_hold_survives_a_failed_read_back(session, pipeline, redis_client, monkeypatch, call_fails):
+    """The hold is committed, then re-reading the budget row fails. The job must still know that
+    it holds credits: it carries on, and gives them back if a later step raises."""
+    job, budget = pipeline.build(cap=2)
+    refresh = session.refresh
+
+    def refresh_all_but_budgets(obj, *args, **kwargs):
+        if isinstance(obj, Budget):
+            raise RuntimeError("connection lost")
+        refresh(obj, *args, **kwargs)
+
+    with monkeypatch.context() as m:
+        m.setattr(session, "refresh", refresh_all_but_budgets)
+        if call_fails:
+            m.setattr("relayiq.engines.orchestrator.execute_with_retries", _raise)
+            with pytest.raises(RuntimeError, match="injected failure"):
+                run_enrichment_job(session, job.id, cache=FieldCache(client=redis_client))
+        else:
+            run_enrichment_job(session, job.id, cache=FieldCache(client=redis_client))
+    r = pipeline.observe(job, budget)  # asserts reserved == 0
+    assert r.spent == (0.0 if call_fails else 2.0)
+    assert r.job.status == ("failed" if call_fails else "completed")

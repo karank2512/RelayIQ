@@ -8,6 +8,7 @@ after the call, give back the rest (ADR-014).
 Soft budgets never block but flip into a degradation mode past the warning threshold.
 """
 
+from contextlib import suppress
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
@@ -16,8 +17,11 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from relayiq.enums import BudgetKind, BudgetPeriod
+from relayiq.logging_setup import get_logger
 from relayiq.models import Budget
 from relayiq.observability.metrics import BUDGET_BLOCKS
+
+log = get_logger("budget")
 
 
 @dataclass
@@ -91,7 +95,10 @@ def reserve(session: Session, budget: Budget | None, amount: float, *,
     """Atomically hold `amount` credits. The guard runs inside one UPDATE statement, so
     concurrent reservations can never jointly exceed a hard limit. `already_authorized` is
     what the same record has already spent or holds, so the per-record maximum covers the
-    whole record and not each hold on its own."""
+    whole record and not each hold on its own.
+
+    Everything the answer needs is read before the commit. Once credits are held, nothing may
+    raise any more, or the caller would never learn that it has something to give back."""
     if budget is None:
         return BudgetState(None, allowed=True)
     _rollover_if_needed(session, budget)
@@ -102,29 +109,40 @@ def reserve(session: Session, budget: Budget | None, amount: float, *,
         return BudgetState(budget, allowed=False, reason="per-record maximum exceeded",
                            degradation_mode=budget.degradation_mode)
 
+    degradation_mode = budget.degradation_mode
+    warning_threshold = Decimal(str(budget.warning_threshold))
     stmt = (
         update(Budget)
         .where(Budget.id == budget.id)
         .values(reserved_credits=Budget.reserved_credits + amt)
+        .returning(Budget.spent_credits, Budget.reserved_credits, Budget.limit_credits)
     )
     if budget.kind == BudgetKind.HARD.value:
         stmt = stmt.where(
             Budget.spent_credits + Budget.reserved_credits + amt <= Budget.limit_credits
         )
-    result = session.execute(stmt)
-    rowcount = int(getattr(result, "rowcount", 0))  # CursorResult at runtime; Result in stubs
+    row = session.execute(stmt).one_or_none()
     session.commit()
-    if rowcount == 0:
+    _refresh_after_commit(session, budget)
+    if row is None:
         BUDGET_BLOCKS.labels(kind="hard").inc()
-        session.refresh(budget)
         return BudgetState(budget, allowed=False, warning=True, reason="hard budget exceeded",
-                           degradation_mode=budget.degradation_mode)
-    session.refresh(budget)
-    limit = Decimal(str(budget.limit_credits))
-    used = Decimal(str(budget.spent_credits)) + Decimal(str(budget.reserved_credits))
-    warning = limit > 0 and (used / limit) >= Decimal(str(budget.warning_threshold))
+                           degradation_mode=degradation_mode)
+    spent, reserved, limit = (Decimal(str(v)) for v in row)
+    warning = limit > 0 and ((spent + reserved) / limit) >= warning_threshold
     return BudgetState(budget, allowed=True, warning=warning,
-                       degradation_mode=budget.degradation_mode if warning else None)
+                       degradation_mode=degradation_mode if warning else None)
+
+
+def _refresh_after_commit(session: Session, budget: Budget) -> None:
+    """Bring the in-memory row up to date. Only a convenience: the outcome is already committed,
+    so a failure is logged and the row is left to load again on next use."""
+    try:
+        session.refresh(budget)
+    except Exception:  # noqa: BLE001 - must not hide a committed hold from the caller
+        log.warning("budget row not refreshed after commit", exc_info=True)
+        with suppress(Exception):
+            session.rollback()  # nothing is pending; this expires the row and frees the connection
 
 
 def commit_spend(session: Session, budget: Budget | None, reserved: float, actual: float) -> None:
