@@ -682,3 +682,39 @@ def _field_confidence(session, job, field_name, chosen, recon_result, provider_p
         score=result.score, components=result.components,
     ))
     return result.score
+
+
+def usable_field_cost(adapter, entity_type: str, field_name: str) -> float | None:
+    """The adapter's price for one field, or None when there is nothing to quote: it does not
+    support the field, asking raises, or the answer is negative or not a finite number."""
+    if not adapter.supports(entity_type, field_name):
+        return None
+    try:
+        cost = float(adapter.field_cost(entity_type, field_name))
+    except Exception:  # noqa: BLE001 - one provider without a price must not fail the quote
+        return None
+    return cost if 0 <= cost < float("inf") else None
+
+
+def quote_cost_range(session: Session, tenant_id: str, campaign: Campaign | None, entity_type: str,
+                     fields: list[str], registry) -> tuple[float, float]:
+    """What buying `fields` can cost under the active routing policy, as (cheapest, worst case).
+
+    Cheapest: every field is answered by its lowest-priced candidate. Worst case: by its dearest
+    one, plus the next dearest when a stale answer to that field would be cross-checked. A
+    provider bills returned fields only, so nothing else adds to it. Candidates without a usable
+    price are left out."""
+    policy = _active_policy(session, tenant_id, campaign)
+    cross_checked = set(policy.get("defaults", {}).get("cross_check_stale_fields", ["job_title"]))
+    adapters = registry.all()
+    low = high = 0.0
+    for f in fields:
+        spec = policy.get("fields", {}).get(f"{entity_type}.{f}", {})
+        candidates = [adapters[k] for k in dict.fromkeys(spec.get("providers") or adapters) if k in adapters]
+        costs = sorted(
+            cost for a in candidates if (cost := usable_field_cost(a, entity_type, f)) is not None
+        )
+        if costs:
+            low += costs[0]
+            high += sum(costs[-2:]) if f in cross_checked else costs[-1]
+    return round(low, 4), round(high, 4)

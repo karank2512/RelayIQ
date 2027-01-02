@@ -70,10 +70,14 @@ Note that enriched **values** land in RelayIQ's canonical store and CRM (through
 sync gate) — the sidecar response reports decisions and quality, and values can be
 fetched via `GET /v1/contacts/...` if a values-in-Clay flow is wanted.
 
-**Dry-run / cost preview:** `POST /v1/enrichment/decide` with the same body returns
-`{decision, reasons, fields_to_enrich, fields_from_cache, estimated_cost_credits,
-budget_warning}` and spends nothing — usable as a first Clay column to skip rows
-RelayIQ would reject.
+**Quote:** `POST /v1/enrichment/decide` with the same body returns `{decision, reasons,
+fields_to_enrich, fields_from_cache, estimated_cost_credits, budget_warning,
+quote_min_credits, quote_max_credits, entity_known}`. It spends nothing and writes
+nothing: a row RelayIQ has not seen comes back with `entity_known: false` and is not
+created. `quote_min_credits` to `quote_max_credits` is the cost range for
+`fields_to_enrich`, second opinions on stale answers included. Usable as a first Clay
+column to skip rows RelayIQ would reject. `dry_run: true` on `/execute` is something
+else: that enrichment runs and is billed, only its CRM write becomes a preview.
 
 **Batch alternative:** `POST /v1/enrichment/batch` (≤500 rows, async, one job per
 row under a `batch_id`).

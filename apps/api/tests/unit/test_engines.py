@@ -5,9 +5,10 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from relayiq.engines import confidence, routing
+from relayiq.engines.orchestrator import quote_cost_range
 from relayiq.engines.reconciliation import reconcile_field
 from relayiq.enums import ReconciliationOutcome, StalenessState
-from relayiq.models import FieldObservation, StalenessPolicy
+from relayiq.models import FieldObservation, RoutingPolicy, StalenessPolicy
 from relayiq.providers.registry import ProviderRegistry
 from relayiq.providers.simulators import make_alpha, make_beta
 from relayiq.services import staleness
@@ -252,3 +253,52 @@ class TestRouting:
         grouped = routing.group_by_provider(routes)
         assert sum(len(v) for v in grouped.values()) == 3
         assert set(grouped) <= {"alpha", "beta"}
+
+
+# ── Quote range ─────────────────────────────────────────────────────────────
+
+class TestQuoteCostRange:
+    """Declared simulator prices: Alpha job_title 1.0 / seniority 0.5, Beta 2.0 / 1.2."""
+
+    def _quote(self, session, tenant, registry, requested, /, **policy):
+        if policy:
+            session.add(RoutingPolicy(tenant_id=tenant.id, name="p", document=policy, is_active=True))
+            session.commit()
+        return quote_cost_range(session, tenant.id, None, "contact", requested, registry)
+
+    @pytest.mark.parametrize("fields,expected", [
+        (["job_title"], (1.0, 3.0)),               # cross-checked: both providers may be paid
+        (["seniority"], (0.5, 1.2)),               # one answer is bought, from either provider
+        (["job_title", "seniority"], (1.5, 4.2)),
+        ([], (0.0, 0.0)),
+    ])
+    def test_default_policy(self, session, tenant, world_file, fields, expected):
+        assert self._quote(session, tenant, _registry(world_file), fields) == expected
+
+    def test_only_the_policys_providers_count(self, session, tenant, world_file):
+        fields = {"contact.job_title": {"providers": ["beta", "not-enabled", "beta"]}}
+        quote = self._quote(session, tenant, _registry(world_file), ["job_title"], version=1, fields=fields)
+        assert quote == (2.0, 2.0)
+
+    def test_policy_decides_which_fields_are_cross_checked(self, session, tenant, world_file):
+        quote = self._quote(
+            session, tenant, _registry(world_file), ["job_title", "seniority"],
+            version=1, defaults={"cross_check_stale_fields": ["seniority"]},
+        )
+        assert quote == (1.5, 3.7)
+
+    @pytest.mark.parametrize("price", [-1.0, float("nan"), float("inf"), None, RuntimeError("no price list")])
+    def test_candidates_without_a_usable_price_are_left_out(
+        self, session, tenant, world_file, monkeypatch, price
+    ):
+        registry = _registry(world_file)
+
+        def field_cost(entity_type, field_name):
+            if isinstance(price, Exception):
+                raise price
+            return price
+
+        monkeypatch.setattr(registry.get("beta"), "field_cost", field_cost)
+        assert self._quote(session, tenant, registry, ["job_title"]) == (1.0, 1.0)
+        monkeypatch.setattr(registry.get("alpha"), "field_cost", field_cost)
+        assert self._quote(session, tenant, registry, ["job_title"]) == (0.0, 0.0)
