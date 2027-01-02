@@ -37,7 +37,7 @@ Login used throughout: `operator@demo.relayiq.test` / `relayiq-demo-password`
 
 - Lands on `http://localhost:5173/` (Overview).
 - Mouse across the stat cards: **Cost / usable lead**, **Fill rate**,
-  **Redundant-call rate**, **Conflict rate**, **Review acceptance**, **CRM sync failure
+  **Cache hit rate**, **Conflict rate**, **Review acceptance**, **CRM sync failure
   rate**, **Total spend**.
 - Say: *"Every number is derived from persisted decision records — nothing hardcoded."*
 

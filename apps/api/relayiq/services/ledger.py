@@ -6,7 +6,7 @@ Metric definitions live in docs/benchmarks/metric-definitions.md; the SQL here i
 
 from decimal import Decimal
 
-from sqlalchemy import case, func, select
+from sqlalchemy import and_, case, func, select
 from sqlalchemy.orm import Session
 
 from relayiq.models import CostLedgerEntry, EnrichmentJob
@@ -105,6 +105,36 @@ def cost_summary(session: Session, tenant_id: str, campaign_id: str | None = Non
         "spend_on_stale_credits": _dec(stale),
         "spend_on_rejected_records_credits": _dec(rejected),
         "ledger_entries": int(entries),
+    }
+
+
+def field_entry_rates(session: Session, tenant_id: str) -> dict:
+    """Two rates over the per-field entries (operation = enrich_field).
+
+    cache_hit_rate: entries served from cache (hit or stale hit) / all per-field entries.
+    redundant_call_rate: provider entries flagged was_redundant / all provider entries,
+    a provider entry being one with a provider_key. Nothing in the pipeline sets the flag
+    today, so this reads 0 once a provider entry exists, like redundant_spend_credits.
+    A zero denominator yields None."""
+    cache_hit = CostLedgerEntry.cache_status.in_(["hit", "stale_hit"])
+    from_provider = CostLedgerEntry.provider_key.isnot(None)
+    redundant = and_(from_provider, CostLedgerEntry.was_redundant)
+    total, cache_hits, provider_entries, redundant_entries = session.execute(
+        select(
+            func.count(CostLedgerEntry.id),
+            func.coalesce(func.sum(case((cache_hit, 1), else_=0)), 0),
+            func.coalesce(func.sum(case((from_provider, 1), else_=0)), 0),
+            func.coalesce(func.sum(case((redundant, 1), else_=0)), 0),
+        ).where(CostLedgerEntry.tenant_id == tenant_id,
+                CostLedgerEntry.operation == "enrich_field")
+    ).one()
+
+    def rate(part, whole) -> float | None:
+        return round(int(part) / int(whole), 4) if whole else None
+
+    return {
+        "cache_hit_rate": rate(cache_hits, total),
+        "redundant_call_rate": rate(redundant_entries, provider_entries),
     }
 
 

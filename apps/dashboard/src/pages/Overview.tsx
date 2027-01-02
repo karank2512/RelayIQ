@@ -47,8 +47,8 @@ export function OverviewPage() {
           hint="Fields actually filled divided by fields requested, over jobs where the decision engine chose to enrich."
         />
         <StatCard
-          label="Redundant-call rate"
-          value={overview.isPending ? '…' : fmtPct(m?.redundant_call_rate)}
+          label="Cache hit rate"
+          value={overview.isPending ? '…' : fmtPct(m?.cache_hit_rate)}
           hint="Share of per-field ledger entries served from cache (hit or stale hit) instead of a fresh paid provider call. Higher is cheaper."
           sub={m ? `${fmtCredits(m.redundant_cost_avoided_credits)} avoided` : undefined}
         />

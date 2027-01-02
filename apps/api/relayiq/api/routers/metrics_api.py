@@ -1,12 +1,12 @@
 """Cost & quality analytics endpoints — every number is derived from persisted rows."""
 
 from fastapi import APIRouter, Depends
-from sqlalchemy import case, func, select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from relayiq.api.deps import Principal, require_analyst
 from relayiq.db import get_db
-from relayiq.models import CostLedgerEntry, EnrichmentJob, ProviderRequest
+from relayiq.models import EnrichmentJob, ProviderRequest
 from relayiq.services import ledger as ledger_service
 from relayiq.services import quality as quality_service
 from relayiq.services import review as review_service
@@ -20,24 +20,14 @@ def overview(
     principal: Principal = Depends(require_analyst),
     db: Session = Depends(get_db),
 ) -> dict:
-    """The primary product metrics: cost per usable lead, fill rate, redundant-call rate,
+    """The primary product metrics: cost per usable lead, fill rate, cache hit rate,
     conflict rate, reviewer acceptance, p95 latency, CRM sync failure rate."""
     tenant = principal.tenant_id
     cost = ledger_service.cost_per(db, tenant)
     summary = ledger_service.cost_summary(db, tenant)
     q = quality_service.quality_summary(db, tenant)
     review = review_service.queue_metrics(db, tenant)
-
-    total_entries, cache_hits = db.execute(
-        select(
-            func.count(CostLedgerEntry.id),
-            func.coalesce(
-                func.sum(
-                    case((CostLedgerEntry.cache_status.in_(["hit", "stale_hit"]), 1), else_=0)
-                ), 0),
-        ).where(CostLedgerEntry.tenant_id == tenant,
-                CostLedgerEntry.operation == "enrich_field")
-    ).one()
+    rates = ledger_service.field_entry_rates(db, tenant)
 
     latencies = [
         r for (r,) in db.execute(
@@ -51,8 +41,6 @@ def overview(
     def pct(p: float) -> float | None:
         return latencies[min(len(latencies) - 1, int(p * len(latencies)))] if latencies else None
 
-    total_entries = int(total_entries or 0)
-    cache_hits = int(cache_hits or 0)
     return {
         "records_processed": cost["attempted_records"],
         "accepted_records": cost["accepted_records"],
@@ -61,8 +49,8 @@ def overview(
         "cost_per_usable_lead": cost["cost_per_usable_lead"],
         "cost_per_accepted_record": cost["cost_per_accepted_record"],
         "fill_rate": q["fill_rate"],
-        "cache_hit_rate": round(cache_hits / total_entries, 4) if total_entries else None,
-        "redundant_call_rate": round(cache_hits / total_entries, 4) if total_entries else None,
+        "cache_hit_rate": rates["cache_hit_rate"],
+        "redundant_call_rate": rates["redundant_call_rate"],
         "redundant_cost_avoided_credits": summary["redundant_cost_avoided_credits"],
         "conflict_rate": q["conflict_rate"],
         "review_acceptance_rate": review["acceptance_rate"],
