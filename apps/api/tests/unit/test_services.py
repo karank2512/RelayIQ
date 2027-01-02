@@ -62,8 +62,7 @@ class TestBudget:
         session.commit()
 
         assert budget_service.check(session, b, 5, apply_rollover=False).allowed
-        # Only yesterday's spend is set aside; the running job's hold of 1 still counts.
-        assert not budget_service.check(session, b, 9.5, apply_rollover=False).allowed
+        assert not budget_service.check(session, b, 10.5, apply_rollover=False).allowed
         assert not session.dirty
         session.refresh(b)
         assert (float(b.spent_credits), float(b.reserved_credits)) == (9.0, 1.0)
@@ -73,6 +72,18 @@ class TestBudget:
         session.refresh(b)
         assert float(b.spent_credits) == 0.0
         assert b.period_start.replace(tzinfo=UTC) > day
+
+    def test_check_sets_yesterdays_holds_aside_like_the_reset_does(self, session, tenant):
+        b = make_budget(session, tenant, limit=10)
+        day = (datetime.now(UTC) - timedelta(days=2)).replace(hour=0, minute=0, second=0, microsecond=0)
+        b.period, b.period_start, b.reserved_credits = "daily", day, 10
+        session.commit()
+
+        state = budget_service.check(session, b, 1, apply_rollover=False)
+        assert (state.allowed, state.warning) == (True, False)
+        session.refresh(b)
+        assert (float(b.spent_credits), float(b.reserved_credits)) == (0.0, 10.0)
+        assert b.period_start.replace(tzinfo=UTC) == day
 
     def test_check_without_rollover_still_counts_the_current_day(self, session, tenant):
         b = make_budget(session, tenant, limit=10)

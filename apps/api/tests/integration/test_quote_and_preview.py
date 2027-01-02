@@ -102,21 +102,25 @@ def test_quote_for_an_unknown_account_changes_nothing(client, fresh_env, helpers
     assert (quote["decision"], quote["entity_known"]) == ("enrich", False)
 
 
-def test_quote_leaves_a_due_budget_reset_to_the_next_job(client, fresh_env, helpers):
+@pytest.mark.parametrize("spent,reserved", [(10, 0), (0, 10)])
+def test_quote_leaves_a_due_budget_reset_to_the_next_job(client, fresh_env, helpers, spent, reserved):
     headers = fresh_env.headers("admin")
     campaign = client.post("/v1/admin/campaigns", json={"name": "Daily"}, headers=headers).json()
     day = (datetime.now(UTC) - timedelta(days=2)).replace(hour=0, minute=0, second=0, microsecond=0)
     with helpers.session() as session:
         budget = Budget(
             tenant_id=fresh_env.tenant_id, campaign_id=campaign["id"], name="Daily cap", kind="hard",
-            period="daily", period_start=day, limit_credits=10, spent_credits=10,
+            period="daily", period_start=day, limit_credits=10, spent_credits=spent,
+            reserved_credits=reserved,
         )
         session.add(budget)
         session.commit()
         quote = _quote(client, fresh_env, NICO, ["job_title"], campaign_id=campaign["id"])
-        assert quote["decision"] == "enrich"  # yesterday's spend does not block today
+        assert quote["decision"] == "enrich"  # yesterday's credits do not block today
+        assert (quote["quote_min_credits"], quote["quote_max_credits"]) == (1.0, 3.0)
         session.refresh(budget)
-        assert (float(budget.spent_credits), budget.period_start) == (10.0, day)
+        stored = (float(budget.spent_credits), float(budget.reserved_credits), budget.period_start)
+        assert stored == (spent, reserved, day)
 
 
 def test_quote_keeps_the_shared_provider_rows_usable(client, fresh_env):

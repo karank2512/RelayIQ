@@ -79,17 +79,16 @@ def _rollover_due(budget: Budget) -> bool:
 def check(session: Session, budget: Budget | None, amount: float, *,
           apply_rollover: bool = True) -> BudgetState:
     """Non-reserving availability check. With `apply_rollover=False` it writes nothing: when a
-    daily reset is due it answers as if yesterday's spend were gone, and leaves the reset to the
-    next job. Holds count either way, they belong to jobs that are still running."""
+    daily reset is due it answers as if the reset had happened, and leaves the reset itself to
+    the next job."""
     if budget is None:
         return BudgetState(None, allowed=True)
-    spent = Decimal(0)
     if apply_rollover:
         _rollover_if_needed(session, budget)
-    if apply_rollover or not _rollover_due(budget):
-        spent = Decimal(str(budget.spent_credits))
     limit = Decimal(str(budget.limit_credits))
-    used = spent + Decimal(str(budget.reserved_credits))
+    used = Decimal(str(budget.spent_credits)) + Decimal(str(budget.reserved_credits))
+    if not apply_rollover and _rollover_due(budget):
+        used = Decimal(0)  # what _rollover_if_needed() would leave
     would = used + Decimal(str(amount))
     warning = limit > 0 and (would / limit) >= Decimal(str(budget.warning_threshold))
     if would > limit and budget.kind == BudgetKind.HARD.value:
