@@ -11,7 +11,7 @@ Notation: jobs `J`, ledger entries `L`, observations `O`, reconciliation decisio
 campaign-scoped) in the production metrics; the benchmark computes the same
 quantities in memory against synthetic ground truth.
 
-## Cost metrics (`services/ledger.py::cost_per`, `cost_summary`)
+## Cost metrics (`services/ledger.py::cost_per`, `cost_summary`, `field_entry_rates`)
 
 Let `attempted = { j ∈ J : j.status ≠ "received" }` (jobs that reached the pipeline)
 and `C = Σ_{j ∈ attempted} j.actual_cost_credits`.
@@ -25,6 +25,8 @@ and `C = Σ_{j ∈ attempted} j.actual_cost_credits`.
 | **total spend** | `Σ L.actual_cost_credits` |
 | **redundant cost avoided** | `Σ L.avoided_cost_credits` — written on cache-hit entries with the avoided cost measured from the live cheapest provider price (`orchestrator.py`), so avoidance is *measured*, not estimated |
 | **redundant spend** | `Σ L.actual_cost_credits where L.was_redundant` |
+| **cache hit rate** | `count(F where cache_status ∈ {hit, stale_hit}) / count(F)`, with `F` the per-field entries (`L.operation = "enrich_field"`) |
+| **redundant call rate** | `count(P where was_redundant) / count(P)`, with `P` the entries of `F` bought from a provider (`L.provider_key` set). No pipeline path sets `was_redundant` today, so this is 0 whenever `P` is non-empty, like redundant spend |
 | **spend on stale data** | `Σ L.actual_cost_credits where L.spent_on_stale` (source age > 180 days at purchase time) |
 | **spend on later-rejected records** | `Σ L.actual_cost_credits where L.record_rejected_later` |
 
@@ -87,7 +89,10 @@ simulated).
 stream that a strategy re-buys. In the seeded run (`docs/benchmarks/results.json`)
 the stream is 495 submissions over 431 unique contacts (15% duplicate deliveries);
 naive makes 990 provider calls vs 862 with caching — the ledger's `was_redundant` /
-`avoided_cost_credits` fields carry the production equivalent per entry.
+`avoided_cost_credits` fields carry the production equivalent per entry. The Overview
+card shows the **cache hit rate** defined above; `redundant_call_rate` in
+`GET /v1/metrics/overview` is the ledger-side rate from the same table, not a second
+name for the cache hit rate.
 
 ## Review metrics (`services/review.py::queue_metrics`)
 
