@@ -72,7 +72,7 @@ Dashboard Playwright specs live in `apps/dashboard/e2e/` (`npx playwright test` 
 ## ADR process
 
 Architecture decisions live in `docs/adr/` as `ADR-NNN-short-slug.md`, numbered
-sequentially (currently ADR-001 through ADR-013). Write one when a change: picks between infrastructure
+sequentially (currently ADR-001 through ADR-014). Write one when a change: picks between infrastructure
 alternatives, changes a durability/consistency guarantee, alters the schema's role, or
 reverses a previous ADR. Use the existing structure — Status, Date, Context, Decision,
 Alternatives considered, Consequences, Risks, and (encouraged) explicit **Revisit

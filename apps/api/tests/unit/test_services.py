@@ -5,6 +5,7 @@ import time
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from freezegun import freeze_time
 
 from relayiq.enums import (
     CacheStatus,
@@ -28,6 +29,16 @@ def make_budget(session, tenant, *, limit=10, kind="hard", warning=0.8, per_reco
     session.add(b)
     session.commit()
     return b
+
+
+def broken_refresh(*args, **kwargs):
+    raise RuntimeError("connection lost")
+
+
+def budget_row(session, budget) -> tuple[float, float]:
+    """(spent, reserved) as stored."""
+    session.refresh(budget)
+    return float(budget.spent_credits), float(budget.reserved_credits)
 
 
 class TestBudget:
@@ -69,6 +80,156 @@ class TestBudget:
         budget_service.reserve(session, b, 10)
         budget_service.release(session, b, 10)
         assert budget_service.reserve(session, b, 10).allowed
+
+    def test_job_budget_reserves_only_the_shortfall(self, session, tenant):
+        b = make_budget(session, tenant, limit=10)
+        account = budget_service.JobBudget(session, b)
+        assert account.ensure(2).allowed
+        assert account.ensure(3).allowed
+        assert budget_row(session, b) == (0.0, 3.0)
+        assert account.ensure(1).allowed  # already covered by the hold
+        assert budget_row(session, b) == (0.0, 3.0)
+        assert account.authorized == 3
+
+    def test_job_budget_charge_moves_held_to_spent(self, session, tenant):
+        b = make_budget(session, tenant, limit=10)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(3)
+        account.charge(2)
+        assert budget_row(session, b) == (2.0, 1.0)
+        account.release()
+        assert budget_row(session, b) == (2.0, 0.0)
+        account.release()  # nothing left to give back
+        assert budget_row(session, b) == (2.0, 0.0)
+        assert account.overrun == 0
+
+    def test_job_budget_refuses_a_hold_past_the_hard_limit(self, session, tenant):
+        b = make_budget(session, tenant, limit=2)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        account.charge(2)
+        state = account.ensure(1)
+        assert not state.allowed and state.reason == "hard budget exceeded"
+        assert budget_row(session, b) == (2.0, 0.0)
+        assert account.held == 0
+
+    def test_job_budget_per_record_max_counts_earlier_spend(self, session, tenant):
+        b = make_budget(session, tenant, limit=10, per_record=2)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        account.charge(2)
+        state = account.ensure(1)
+        assert not state.allowed and "per-record" in state.reason
+        assert budget_row(session, b) == (2.0, 0.0)
+
+    def test_job_budget_records_an_overrun_it_cannot_cover(self, session, tenant):
+        b = make_budget(session, tenant, limit=2)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        account.charge(3)
+        assert budget_row(session, b) == (3.0, 0.0)
+        assert account.overrun == 1
+        assert account.authorized == 2
+        assert not account.ensure(0.5).allowed
+
+    def test_job_budget_absorbs_a_higher_bill_that_still_fits(self, session, tenant):
+        b = make_budget(session, tenant, limit=10)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        account.charge(3)
+        assert budget_row(session, b) == (3.0, 0.0)
+        assert account.overrun == 0
+        assert account.authorized == 3
+
+    def test_job_budget_settles_in_the_callers_transaction(self, session, tenant, monkeypatch):
+        b = make_budget(session, tenant, limit=2)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        commits = []
+        monkeypatch.setattr(session, "commit", lambda: commits.append("commit"))
+        account.charge(3)
+        assert len(commits) == 1  # even a bill above the hold never splits the settlement
+
+    def test_job_budget_overrun_survives_a_concurrent_release(self, session, tenant, monkeypatch):
+        """Another job gives credits back right after the settlement commits. The overrun was
+        real at that moment, and the freed credits are not for the job that caused it."""
+        b = make_budget(session, tenant, limit=4)
+        overbilled, other, later = (budget_service.JobBudget(session, b) for _ in range(3))
+        assert overbilled.ensure(2).allowed and other.ensure(2).allowed
+        commit = session.commit
+
+        def commit_then_release_other():
+            monkeypatch.setattr(session, "commit", commit)
+            commit()
+            other.release()
+
+        monkeypatch.setattr(session, "commit", commit_then_release_other)
+        overbilled.charge(3)
+        assert budget_row(session, b) == (3.0, 0.0)
+        assert overbilled.overrun == 1
+
+        for amount in (1, 0):
+            state = overbilled.ensure(amount)
+            assert not state.allowed and state.reason == "budget overrun recorded"
+        assert budget_row(session, b) == (3.0, 0.0)
+        assert later.ensure(1).allowed  # the room is there for everyone else
+
+    def test_commit_spend_clamps_a_double_release(self, session, tenant):
+        b = make_budget(session, tenant, limit=10)
+        budget_service.reserve(session, b, 2)
+        budget_service.commit_spend(session, b, reserved=3, actual=1)
+        assert budget_row(session, b) == (1.0, 0.0)
+
+    @pytest.mark.parametrize("bill", [-1.0, float("inf"), float("nan")])
+    def test_job_budget_rejects_a_bill_that_is_no_amount(self, session, tenant, bill):
+        b = make_budget(session, tenant, limit=10)
+        account = budget_service.JobBudget(session, b)
+        account.ensure(2)
+        with pytest.raises(ValueError, match="unusable amount"):
+            account.charge(bill)
+        account.release()
+        assert budget_row(session, b) == (0.0, 0.0)
+
+    def test_hold_is_tracked_when_the_row_cannot_be_read_back(self, session, tenant, monkeypatch):
+        b = make_budget(session, tenant, limit=2)
+        account = budget_service.JobBudget(session, b)
+        with monkeypatch.context() as m:
+            m.setattr(session, "refresh", broken_refresh)
+            state = account.ensure(2)
+            assert state.allowed and state.warning  # judged from the row the UPDATE returned
+            refused = budget_service.JobBudget(session, b).ensure(1)
+            assert not refused.allowed and refused.reason == "hard budget exceeded"
+        assert account.held == 2
+        assert budget_row(session, b) == (0.0, 2.0)
+        account.release()
+        assert budget_row(session, b) == (0.0, 0.0)
+
+    def test_daily_rollover_keeps_the_holds_of_running_jobs(self, session, tenant):
+        with freeze_time("2026-03-01 23:59:00", tz_offset=0) as clock:
+            b = make_budget(session, tenant, limit=2)
+            b.period = "daily"
+            b.period_start = datetime(2026, 3, 1, tzinfo=UTC)
+            session.commit()
+            before, after = (budget_service.JobBudget(session, b) for _ in range(2))
+            assert before.ensure(2).allowed
+
+            clock.move_to("2026-03-02 00:01:00")
+            assert not after.ensure(2).allowed  # the whole limit is still held
+            before.charge(2)
+            assert budget_row(session, b) == (2.0, 0.0)
+            assert not after.ensure(2).allowed
+
+            clock.move_to("2026-03-03 00:01:00")  # a day with nothing in flight starts at zero
+            assert after.ensure(2).allowed
+            assert budget_row(session, b) == (0.0, 2.0)
+
+    def test_job_budget_without_a_budget_allows_everything(self, session):
+        account = budget_service.JobBudget(session)
+        assert account.ensure(1_000).allowed
+        account.charge(1_000)
+        account.release()
+        assert account.spent == 1_000
+        assert account.held == 0 and not account.hard
 
 
 # ── Idempotency ─────────────────────────────────────────────────────────────

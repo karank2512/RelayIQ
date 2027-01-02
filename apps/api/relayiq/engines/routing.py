@@ -19,6 +19,7 @@ selection is explainable after the fact.
 health, p95 latency — with cost; the other strategies use static priors only.
 """
 
+import math
 from dataclasses import dataclass
 from dataclasses import field as dc_field
 
@@ -62,6 +63,11 @@ FIELD_QUALITY_PRIORS: dict[str, dict[str, float]] = {
 }
 
 
+# What the score formulas assume for a provider without a usable price: too dear to win on cost,
+# so it is picked for quality only or when nobody else can answer.
+UNPRICED_SCORING_COST = 1_000.0
+
+
 @dataclass
 class Candidate:
     provider_key: str
@@ -91,6 +97,16 @@ class FieldRoute:
 def quality_prior(provider_key: str, field_name: str) -> float:
     table = FIELD_QUALITY_PRIORS.get(provider_key, {})
     return table.get(field_name, table.get("_default", 0.75))
+
+
+def declared_cost(adapter: ProviderAdapter, entity_type: str, field_name: str) -> float | None:
+    """The adapter's price for one field, or None when it has no usable one: asking raises, or
+    the answer is negative or not a finite number."""
+    try:
+        cost = float(adapter.field_cost(entity_type, field_name))
+    except Exception:  # noqa: BLE001 - an adapter that cannot price a field is simply unpriced
+        return None
+    return cost if math.isfinite(cost) and cost >= 0 else None
 
 
 def _recent_health(session: Session | None, provider_key: str) -> dict:
@@ -148,7 +164,8 @@ def score_candidate(
     tenant_id: str | None = None,
     breaker_open: bool = False,
 ) -> Candidate:
-    cost = adapter.field_cost(entity_type, field_name)
+    price = declared_cost(adapter, entity_type, field_name)
+    cost = UNPRICED_SCORING_COST if price is None else price
     quality = quality_prior(provider_key, field_name)
     health = _recent_health(session, provider_key)
     error_rate = health.get("error_rate", 0.0)
@@ -158,9 +175,11 @@ def score_candidate(
         health_penalty = 1.0
 
     factors: dict = {
-        "cost": cost, "quality_prior": quality, "error_rate": round(error_rate, 4),
+        "cost": price, "quality_prior": quality, "error_rate": round(error_rate, 4),
         "p95_latency_ms": p95, "breaker_open": breaker_open, "strategy": strategy,
     }
+    if price is None:
+        factors["unpriced"] = True
 
     if strategy == "dynamic":
         perf = _dynamic_performance(session, tenant_id, provider_key, field_name)
@@ -181,7 +200,7 @@ def score_candidate(
 
     return Candidate(
         provider_key=provider_key,
-        cost=cost,
+        cost=price or 0.0,
         quality=round(quality, 4),
         health_penalty=round(health_penalty, 4),
         p95_latency_ms=p95,
