@@ -24,7 +24,7 @@
       "filtered_rate": 0.08
     }
   },
-  "measurement_basis": "Simulated providers (deterministic personalities), real RelayIQ control-plane code, quality scored against known synthetic truth.",
+  "measurement_basis": "Simulated providers (deterministic personalities). Normalization, reconciliation, confidence scoring and staleness thresholds are the production engine code; the cache, the pre-filters and the static route table are benchmark-local stand-ins for the production services. Quality is scored against known synthetic truth.",
   "results": [
     {
       "strategy": "naive",
@@ -35,13 +35,19 @@
       "cost_credits": 2886.8,
       "fill_rate": 0.9221,
       "field_precision_vs_truth": 0.682,
+      "eligible_deliveries": 260,
+      "eligible_unique_contacts": 228,
       "claimed_usable_leads": 258,
       "true_usable_leads": 218,
+      "unique_claimed_usable": 226,
+      "unique_true_usable": 193,
       "cost_per_claimed_usable": 11.189,
       "cost_per_true_usable": 13.242,
+      "cost_per_unique_claimed_usable": 12.773,
+      "cost_per_unique_true_usable": 14.958,
       "review_records": 0,
       "filtered_records": 0,
-      "wall_seconds": 0.03,
+      "wall_seconds": 0.11,
       "notes": ""
     },
     {
@@ -53,13 +59,19 @@
       "cost_credits": 2514.6,
       "fill_rate": 0.9221,
       "field_precision_vs_truth": 0.682,
+      "eligible_deliveries": 260,
+      "eligible_unique_contacts": 228,
       "claimed_usable_leads": 258,
       "true_usable_leads": 218,
+      "unique_claimed_usable": 226,
+      "unique_true_usable": 193,
       "cost_per_claimed_usable": 9.747,
       "cost_per_true_usable": 11.535,
+      "cost_per_unique_claimed_usable": 11.127,
+      "cost_per_unique_true_usable": 13.029,
       "review_records": 0,
       "filtered_records": 0,
-      "wall_seconds": 0.02,
+      "wall_seconds": 0.06,
       "notes": ""
     },
     {
@@ -71,13 +83,19 @@
       "cost_credits": 1318.6,
       "fill_rate": 0.9221,
       "field_precision_vs_truth": 0.682,
+      "eligible_deliveries": 260,
+      "eligible_unique_contacts": 228,
       "claimed_usable_leads": 258,
       "true_usable_leads": 218,
+      "unique_claimed_usable": 226,
+      "unique_true_usable": 193,
       "cost_per_claimed_usable": 5.111,
       "cost_per_true_usable": 6.049,
+      "cost_per_unique_claimed_usable": 5.835,
+      "cost_per_unique_true_usable": 6.832,
       "review_records": 0,
       "filtered_records": 235,
-      "wall_seconds": 0.01,
+      "wall_seconds": 0.04,
       "notes": ""
     },
     {
@@ -89,13 +107,19 @@
       "cost_credits": 987.8,
       "fill_rate": 0.9317,
       "field_precision_vs_truth": 0.773,
+      "eligible_deliveries": 260,
+      "eligible_unique_contacts": 228,
       "claimed_usable_leads": 255,
       "true_usable_leads": 243,
+      "unique_claimed_usable": 223,
+      "unique_true_usable": 212,
       "cost_per_claimed_usable": 3.874,
       "cost_per_true_usable": 4.065,
+      "cost_per_unique_claimed_usable": 4.43,
+      "cost_per_unique_true_usable": 4.659,
       "review_records": 4,
       "filtered_records": 235,
-      "wall_seconds": 0.04,
+      "wall_seconds": 0.31,
       "notes": ""
     },
     {
@@ -107,13 +131,19 @@
       "cost_credits": 1097.8,
       "fill_rate": 0.924,
       "field_precision_vs_truth": 0.7836,
+      "eligible_deliveries": 260,
+      "eligible_unique_contacts": 228,
       "claimed_usable_leads": 248,
       "true_usable_leads": 236,
+      "unique_claimed_usable": 216,
+      "unique_true_usable": 205,
       "cost_per_claimed_usable": 4.427,
       "cost_per_true_usable": 4.652,
+      "cost_per_unique_claimed_usable": 5.082,
+      "cost_per_unique_true_usable": 5.355,
       "review_records": 11,
       "filtered_records": 235,
-      "wall_seconds": 0.04,
+      "wall_seconds": 0.34,
       "notes": "review_records are excluded from usable leads (conservative: human review not simulated)"
     },
     {
@@ -125,13 +155,19 @@
       "cost_credits": 1329.8,
       "fill_rate": 0.9212,
       "field_precision_vs_truth": 0.7276,
+      "eligible_deliveries": 260,
+      "eligible_unique_contacts": 228,
       "claimed_usable_leads": 250,
       "true_usable_leads": 224,
+      "unique_claimed_usable": 218,
+      "unique_true_usable": 198,
       "cost_per_claimed_usable": 5.319,
       "cost_per_true_usable": 5.937,
+      "cost_per_unique_claimed_usable": 6.1,
+      "cost_per_unique_true_usable": 6.716,
       "review_records": 9,
       "filtered_records": 235,
-      "wall_seconds": 0.04,
+      "wall_seconds": 0.2,
       "notes": "",
       "warmup_records": 64,
       "learned_routes": {
@@ -142,11 +178,33 @@
       }
     }
   ],
-  "generated_at": "2026-07-12T00:09:16+00:00",
+  "ratios_vs_naive": {
+    "cache_only": {
+      "per_usable_delivery": 1.15,
+      "per_unique_usable_contact": 1.15
+    },
+    "filter_cache": {
+      "per_usable_delivery": 2.19,
+      "per_unique_usable_contact": 2.19
+    },
+    "static_routing": {
+      "per_usable_delivery": 3.26,
+      "per_unique_usable_contact": 3.21
+    },
+    "relayiq_full": {
+      "per_usable_delivery": 2.85,
+      "per_unique_usable_contact": 2.79
+    },
+    "dynamic_routing": {
+      "per_usable_delivery": 2.23,
+      "per_unique_usable_contact": 2.23
+    }
+  },
+  "generated_at": "2027-01-02T13:13:35+00:00",
   "environment": {
-    "python": "3.13.2",
-    "machine": "arm64",
-    "system": "Darwin",
-    "note": "local development laptop \u2014 not representative of production capacity"
+    "python": "3.12.3",
+    "machine": "x86_64",
+    "system": "Linux",
+    "note": "single local machine \u2014 timings are not representative of production capacity"
   }
 }
