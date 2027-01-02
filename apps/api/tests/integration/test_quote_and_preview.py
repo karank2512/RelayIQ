@@ -102,8 +102,13 @@ def test_quote_for_an_unknown_account_changes_nothing(client, fresh_env, helpers
     assert (quote["decision"], quote["entity_known"]) == ("enrich", False)
 
 
-@pytest.mark.parametrize("spent,reserved", [(10, 0), (0, 10)])
-def test_quote_leaves_a_due_budget_reset_to_the_next_job(client, fresh_env, helpers, spent, reserved):
+@pytest.mark.parametrize("spent,reserved,decision,quoted,status,cost", [
+    (9, 0, "enrich", (1.0, 3.0), "completed", 3.0),              # yesterday's spend is gone
+    (0, 10, "budget_block", (0.0, 0.0), "blocked_budget", 0.0),  # running jobs keep their holds
+])
+def test_quote_leaves_a_due_budget_reset_to_the_next_job(
+    client, fresh_env, helpers, spent, reserved, decision, quoted, status, cost
+):
     headers = fresh_env.headers("admin")
     campaign = client.post("/v1/admin/campaigns", json={"name": "Daily"}, headers=headers).json()
     day = (datetime.now(UTC) - timedelta(days=2)).replace(hour=0, minute=0, second=0, microsecond=0)
@@ -115,12 +120,21 @@ def test_quote_leaves_a_due_budget_reset_to_the_next_job(client, fresh_env, help
         )
         session.add(budget)
         session.commit()
+        before = _footprint(helpers, fresh_env.tenant_id)
         quote = _quote(client, fresh_env, NICO, ["job_title"], campaign_id=campaign["id"])
-        assert quote["decision"] == "enrich"  # yesterday's credits do not block today
-        assert (quote["quote_min_credits"], quote["quote_max_credits"]) == (1.0, 3.0)
+        assert quote["decision"] == decision
+        assert (quote["quote_min_credits"], quote["quote_max_credits"]) == quoted
+        assert _footprint(helpers, fresh_env.tenant_id) == before
         session.refresh(budget)
         stored = (float(budget.spent_credits), float(budget.reserved_credits), budget.period_start)
         assert stored == (spent, reserved, day)
+
+        r = helpers.enrich(client, fresh_env, NICO, ["job_title"], campaign_id=campaign["id"])
+        assert r.status_code == 201, r.text
+        assert (r.json()["status"], r.json()["actual_cost_credits"]) == (status, cost)
+        session.refresh(budget)  # the job did reset the day, and only the spent credits
+        assert (float(budget.spent_credits), float(budget.reserved_credits)) == (cost, reserved)
+        assert budget.period_start > day
 
 
 def test_quote_keeps_the_shared_provider_rows_usable(client, fresh_env):

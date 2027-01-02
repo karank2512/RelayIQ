@@ -84,16 +84,23 @@ class TestBudget:
         assert float(b.spent_credits) == 0.0
         assert b.period_start.replace(tzinfo=UTC) > day
 
-    def test_check_sets_yesterdays_holds_aside_like_the_reset_does(self, session, tenant):
+    @pytest.mark.parametrize("spent,reserved,allowed,reason", [
+        (5, 10, False, "hard budget exceeded"),  # running jobs still hold the whole limit
+        (9, 0, True, ""),                        # yesterday's spend is gone
+    ])
+    def test_check_keeps_active_holds_when_daily_reset_is_due(
+        self, session, tenant, spent, reserved, allowed, reason
+    ):
         b = make_budget(session, tenant, limit=10)
         day = (datetime.now(UTC) - timedelta(days=2)).replace(hour=0, minute=0, second=0, microsecond=0)
-        b.period, b.period_start, b.reserved_credits = "daily", day, 10
+        b.period, b.period_start, b.spent_credits, b.reserved_credits = "daily", day, spent, reserved
         session.commit()
 
-        state = budget_service.check(session, b, 1, apply_rollover=False)
-        assert (state.allowed, state.warning) == (True, False)
+        state = budget_service.check(session, b, 2, apply_rollover=False)
+        assert (state.allowed, state.reason) == (allowed, reason)
+        assert not session.dirty
         session.refresh(b)
-        assert (float(b.spent_credits), float(b.reserved_credits)) == (0.0, 10.0)
+        assert (float(b.spent_credits), float(b.reserved_credits)) == (spent, reserved)
         assert b.period_start.replace(tzinfo=UTC) == day
 
     def test_check_without_rollover_still_counts_the_current_day(self, session, tenant):
