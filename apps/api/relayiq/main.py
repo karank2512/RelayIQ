@@ -161,7 +161,8 @@ def create_app() -> FastAPI:
         from relayiq.services.ratelimit import get_rate_limiter
 
         client_ip = _client_ip(request, settings.trust_forwarded_for)
-        scoped = _rate_limit_scope(request.url.path)
+        # A CORS preflight is not a login or webhook attempt: it falls under the general limit.
+        scoped = None if request.method == "OPTIONS" else _rate_limit_scope(request.url.path)
         limiter = get_rate_limiter()
         if scoped is not None:
             scope, limit = scoped

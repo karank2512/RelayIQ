@@ -7,13 +7,32 @@ import type { Page } from '@playwright/test'
 
 const SHOTS = '../../docs/screenshots'
 const PASSWORD = 'relayiq-demo-password' // dev-only seeded credential
+const OPERATOR = 'operator@demo.relayiq.test'
+const AUTH_KEY = 'relayiq.auth' // same key as src/lib/api.ts
+
+// Stored session per email. One form sign-in per role keeps the suite inside the login limit.
+const sessions = new Map<string, string>()
 
 async function login(page: Page, email: string): Promise<void> {
-  await page.goto('/login')
-  await page.getByLabel(/email/i).fill(email)
-  await page.getByLabel(/password/i).fill(PASSWORD)
-  await page.getByRole('button', { name: /sign in/i }).click()
+  const saved = sessions.get(email)
+  if (saved) {
+    await page.addInitScript(
+      ([key, value]) => window.localStorage.setItem(key, value),
+      [AUTH_KEY, saved],
+    )
+    await page.goto('/')
+  } else {
+    await page.goto('/login')
+    await page.getByLabel(/email/i).fill(email)
+    await page.getByLabel(/password/i).fill(PASSWORD)
+    await page.getByRole('button', { name: /sign in/i }).click()
+  }
   await expect(page.getByText(/Cost \/ usable lead/i)).toBeVisible({ timeout: 15_000 })
+  if (!saved) {
+    const session = await page.evaluate((key) => window.localStorage.getItem(key), AUTH_KEY)
+    expect(session).toBeTruthy()
+    sessions.set(email, session!)
+  }
 }
 
 test.describe.configure({ mode: 'serial' })
@@ -21,14 +40,14 @@ test.describe.configure({ mode: 'serial' })
 test('login page renders and rejects a bad password', async ({ page }) => {
   await page.goto('/login')
   await page.screenshot({ path: `${SHOTS}/01-login.png` })
-  await page.getByLabel(/email/i).fill('operator@demo.relayiq.test')
+  await page.getByLabel(/email/i).fill(OPERATOR)
   await page.getByLabel(/password/i).fill('definitely-wrong-pass')
   await page.getByRole('button', { name: /sign in/i }).click()
   await expect(page.getByRole('alert')).toContainText(/invalid credentials/i)
 })
 
 test('overview shows the primary metrics from persisted data', async ({ page }) => {
-  await login(page, 'operator@demo.relayiq.test')
+  await login(page, OPERATOR)
   for (const label of ['Cost / usable lead', 'Fill rate', 'Conflict rate',
                        'P95 provider latency', 'CRM sync failure rate']) {
     await expect(page.getByText(label, { exact: false }).first()).toBeVisible()
@@ -37,17 +56,14 @@ test('overview shows the primary metrics from persisted data', async ({ page }) 
 })
 
 test('submit an enrichment and inspect its lineage', async ({ page, request }) => {
-  await login(page, 'operator@demo.relayiq.test')
+  await login(page, OPERATOR)
   await page.getByRole('link', { name: 'Entities' }).click()
   await expect(page.getByRole('table')).toBeVisible()
   await page.screenshot({ path: `${SHOTS}/03-entities.png` })
 
   // Deterministically pick an entity that has enriched canonical fields via the API
   const api = process.env.API_URL || 'http://localhost:8000'
-  const loginRes = await request.post(`${api}/v1/auth/login`, {
-    data: { email: 'operator@demo.relayiq.test', password: PASSWORD },
-  })
-  const token = (await loginRes.json()).access_token as string
+  const token = JSON.parse(sessions.get(OPERATOR)!).access_token as string
   const auth = { Authorization: `Bearer ${token}` }
   const contacts = await (await request.get(
     `${api}/v1/contacts?limit=100&q=jordan`, { headers: auth },
@@ -112,7 +128,7 @@ test('reviewer accepts a conflict and reverses it — history preserved', async 
 })
 
 test('analytics and CRM views render measured data', async ({ page }) => {
-  await login(page, 'operator@demo.relayiq.test')
+  await login(page, OPERATOR)
   await page.getByRole('link', { name: 'Analytics' }).click()
   await expect(page.getByText('Total spend').first()).toBeVisible()
   await page.screenshot({ path: `${SHOTS}/08-analytics.png`, fullPage: true })

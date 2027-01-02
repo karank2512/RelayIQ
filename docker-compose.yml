@@ -74,6 +74,8 @@ services:
     build:
       context: apps/dashboard
       args:
+        # Deliberately empty: the dashboard calls /v1 on its own origin and nginx
+        # proxies it to the api service. Leaving it unset would use localhost:8000.
         VITE_API_BASE_URL: ""
     ports:
       - "5173:80"

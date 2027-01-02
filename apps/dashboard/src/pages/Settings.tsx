@@ -31,7 +31,7 @@ export function SettingsPage() {
             ['Signed in as', session?.email],
             ['Role', session ? <Badge key="r" tone="accent">{session.role}</Badge> : '—'],
             ['Tenant', session?.tenant_id],
-            ['API base', <code key="a">{API_BASE}</code>],
+            ['API base', <code key="a">{API_BASE || `${window.location.origin} (same origin)`}</code>],
             ['API docs', <a key="d" href={`${API_BASE}/docs`} target="_blank" rel="noreferrer">{API_BASE}/docs</a>],
             ['Prometheus metrics', <a key="m" href={`${API_BASE}/metrics`} target="_blank" rel="noreferrer">{API_BASE}/metrics</a>],
           ]}

@@ -92,6 +92,30 @@ class TestLoginRateLimit:
         finally:
             reset_rate_limiter()  # back to the shared client / disabled-by-env limits
 
+    def test_preflights_do_not_consume_the_login_limit(self, client, env, monkeypatch):
+        settings = get_settings()
+        monkeypatch.setattr(settings, "rate_limit_login_per_minute", 3)
+        reset_rate_limiter(fakeredis.FakeRedis(decode_responses=True))
+        try:
+            for _ in range(5):
+                r = client.options("/v1/auth/login", headers={
+                    "Origin": "http://localhost:5173",
+                    "Access-Control-Request-Method": "POST",
+                    "Access-Control-Request-Headers": "content-type",
+                })
+                assert r.status_code == 200, r.text
+                assert r.headers["access-control-allow-origin"] == "http://localhost:5173"
+
+            statuses = [
+                client.post("/v1/auth/login", json={
+                    "email": f"operator@{env.slug}.relayiq.test", "password": "wrong-password-xx",
+                }).status_code
+                for _ in range(4)
+            ]
+            assert statuses == [401, 401, 401, 429]
+        finally:
+            reset_rate_limiter()
+
 
 class TestHttpHardening:
     def test_security_headers_present(self, client):
