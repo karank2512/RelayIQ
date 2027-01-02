@@ -9,10 +9,18 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import select
+from sqlalchemy.orm import Session
 
-from relayiq.models import Budget, CostLedgerEntry, ProviderHealthWindow
+from relayiq.models import (
+    Budget,
+    CostLedgerEntry,
+    ProviderHealthWindow,
+    ProviderRequest,
+    RoutingDecision,
+)
 from relayiq.providers.registry import get_registry
-from relayiq.providers.simulators import make_alpha, make_beta
+from relayiq.providers.simulators import SimulatedProvider, make_alpha, make_beta
+from relayiq.services import budget as budget_service
 from relayiq.services.provider_exec import _window_start
 
 NICO = {
@@ -35,13 +43,14 @@ def budget_env(make_env):
     return make_env("budget")
 
 
-def _capped_campaign(client, env, limit: float) -> str:
+def _capped_campaign(client, env, limit: float, period: str = "lifetime") -> str:
     r = client.post("/v1/admin/campaigns", json={"name": "Capped"}, headers=env.headers("operator"))
     assert r.status_code == 201, r.text
     campaign_id = r.json()["id"]
     r = client.post(
         "/v1/admin/budgets",
-        json={"campaign_id": campaign_id, "name": "Hard cap", "kind": "hard", "limit_credits": limit},
+        json={"campaign_id": campaign_id, "name": "Hard cap", "kind": "hard", "period": period,
+              "limit_credits": limit},
         headers=env.headers("admin"),
     )
     assert r.status_code == 201, r.text
@@ -183,3 +192,130 @@ def test_parallel_jobs_never_exceed_the_hard_cap(client, budget_env, helpers, wo
         session.close()
     assert sum(j["actual_cost_credits"] for j in jobs) == spent == ledger
     assert any(j["status"] == "blocked_budget" or j["result_summary"].get("budget_skips") for j in jobs)
+
+
+@pytest.fixture()
+def accounts(client, budget_env, helpers):
+    """Factory for job accounts on one capped budget, each with a database session of its own."""
+    sessions: list[Session] = []
+
+    def open_accounts(count: int, limit: float, period: str = "lifetime"):
+        campaign_id = _capped_campaign(client, budget_env, limit, period)
+        opened = []
+        for _ in range(count):
+            s = helpers.session()
+            sessions.append(s)
+            budget = s.execute(select(Budget).where(Budget.campaign_id == campaign_id)).scalar_one()
+            s.commit()
+            opened.append(budget_service.JobBudget(s, budget))
+        return campaign_id, opened
+
+    yield open_accounts
+    for s in sessions:
+        s.close()
+
+
+def test_daily_cap_holds_across_midnight(client, budget_env, accounts, helpers):
+    campaign_id, (before, after) = accounts(2, limit=2, period="daily")
+    assert before.ensure(2).allowed
+
+    s = helpers.session()  # midnight passes: the open day is now yesterday
+    s.execute(select(Budget).where(Budget.campaign_id == campaign_id)).scalar_one().period_start -= (
+        timedelta(days=1)
+    )
+    s.commit()
+    s.close()
+
+    after.session.refresh(after.budget)
+    assert not after.ensure(2).allowed
+    before.charge(2)
+    assert not after.ensure(2).allowed
+    budget = _budget(client, budget_env, campaign_id)
+    assert (budget["spent_credits"], budget["reserved_credits"]) == (2.0, 0.0)
+
+
+def test_overrun_is_measured_before_anyone_else_can_release(client, budget_env, accounts, monkeypatch):
+    campaign_id, (overbilled, other, later) = accounts(3, limit=4)
+    assert overbilled.ensure(2).allowed and other.ensure(2).allowed
+    commit = overbilled.session.commit
+
+    def commit_then_release_other():
+        commit()
+        other.release()
+
+    with monkeypatch.context() as m:
+        m.setattr(overbilled.session, "commit", commit_then_release_other)
+        overbilled.charge(3)  # one credit above its hold, while the other job holds the rest
+    assert overbilled.overrun == 1
+    budget = _budget(client, budget_env, campaign_id)
+    assert (budget["spent_credits"], budget["reserved_credits"]) == (3.0, 0.0)
+    assert not overbilled.ensure(1).allowed
+    assert later.ensure(1).allowed
+
+
+def test_failed_read_back_does_not_leak_the_hold(client, budget_env, helpers, monkeypatch):
+    """The hold commits, re-reading the budget row fails, and then the provider call fails."""
+    campaign_id = _capped_campaign(client, budget_env, 2)
+    refresh = Session.refresh
+
+    def refresh_all_but_budgets(self, obj, *args, **kwargs):
+        if isinstance(obj, Budget) and float(obj.reserved_credits):
+            raise RuntimeError("connection lost")
+        refresh(self, obj, *args, **kwargs)
+
+    def failing_call(*args, **kwargs):
+        raise RuntimeError("provider client crashed")
+
+    with monkeypatch.context() as m:
+        m.setattr(Session, "refresh", refresh_all_but_budgets)
+        m.setattr("relayiq.engines.orchestrator.execute_with_retries", failing_call)
+        r = helpers.enrich(client, budget_env, NICO, ["job_title"], campaign_id=campaign_id)
+    assert r.status_code == 500
+    budget = _budget(client, budget_env, campaign_id)
+    assert (budget["spent_credits"], budget["reserved_credits"]) == (0.0, 0.0)
+    (job,) = client.get("/v1/enrichment/jobs", headers=budget_env.headers("analyst")).json()["items"]
+    assert (job["status"], job["error"]) == ("failed", "provider client crashed")
+
+
+def _no_price(*args):
+    raise ValueError("no price list")
+
+
+@pytest.mark.parametrize("price", [
+    pytest.param(_no_price, id="raises"),
+    pytest.param(lambda *args: float("inf"), id="inf"),
+    pytest.param(lambda *args: float("nan"), id="nan"),
+])
+def test_unpriced_provider_is_skipped_not_fatal(client, budget_env, helpers, monkeypatch, price):
+    field_cost = SimulatedProvider.field_cost
+    monkeypatch.setattr(
+        SimulatedProvider, "field_cost",
+        lambda self, *args: price(*args) if self.key == "beta" else field_cost(self, *args),
+    )
+    campaign_id = _capped_campaign(client, budget_env, 3)
+    r = helpers.enrich(client, budget_env, NICO, ["job_title"], campaign_id=campaign_id)
+    assert r.status_code == 201, r.text
+    job = r.json()
+    assert job["status"] == "completed"
+    assert job["result_summary"]["providers_used"] == ["alpha"]
+    assert job["result_summary"]["budget_skips"][0] == {
+        "kind": "primary", "provider": "beta", "fields": ["job_title"], "needed_credits": None,
+        "reason": "no declared price under a hard budget",
+    }
+    assert _paid(helpers, job["id"]) == {"alpha": 1.0}
+    budget = _budget(client, budget_env, campaign_id)
+    assert (budget["spent_credits"], budget["reserved_credits"]) == (1.0, 0.0)
+
+    session = helpers.session()
+    try:
+        called = session.execute(
+            select(ProviderRequest.provider_key).where(ProviderRequest.workflow_id == job["id"])
+        ).scalars().all()
+        candidates = session.execute(
+            select(RoutingDecision.candidates).where(RoutingDecision.job_id == job["id"])
+        ).scalar_one()
+    finally:
+        session.close()
+    assert called == ["alpha"]
+    beta = next(c for c in candidates if c["provider"] == "beta")
+    assert beta["cost"] is None and beta["unpriced"] is True
