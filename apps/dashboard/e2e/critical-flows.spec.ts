@@ -48,10 +48,12 @@ test('login page renders and rejects a bad password', async ({ page }) => {
 
 test('overview shows the primary metrics from persisted data', async ({ page }) => {
   await login(page, OPERATOR)
-  for (const label of ['Cost / usable lead', 'Fill rate', 'Conflict rate',
+  for (const label of ['Cost / usable lead', 'Fill rate', 'Cache hit rate', 'Conflict rate',
                        'P95 provider latency', 'CRM sync failure rate']) {
     await expect(page.getByText(label, { exact: false }).first()).toBeVisible()
   }
+  // The card shows the cache hit rate; it used to carry a redundant-call label.
+  await expect(page.getByText(/redundant-call rate/i)).toHaveCount(0)
   await page.screenshot({ path: `${SHOTS}/02-overview.png`, fullPage: true })
 })
 
