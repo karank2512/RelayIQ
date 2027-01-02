@@ -133,7 +133,38 @@ def _active_policy(session: Session, tenant_id: str, campaign: Campaign | None) 
 
 
 def run_enrichment_job(session: Session, job_id: str, *, cache: FieldCache | None = None) -> dict:
-    """Execute the full pipeline for a job. Returns the job's result summary."""
+    """Execute the full pipeline for a job. Returns the job's result summary.
+
+    An exception propagates to the caller, but never with credits still held or the job still
+    marked as running."""
+    guard = budget_service.JobBudget(session)
+    try:
+        return _run_pipeline(session, job_id, cache=cache, guard=guard)
+    except Exception as exc:
+        try:
+            _fail_job(session, job_id, guard, exc)
+        except Exception:  # noqa: BLE001 - the original error is the one worth raising
+            log.exception("could not finalize failed job", job_id=job_id)
+        raise
+
+
+def _fail_job(session: Session, job_id: str, guard: budget_service.JobBudget, exc: Exception) -> None:
+    """A step raised: give back whatever the job still holds and park it as failed. Calls that
+    were already settled stay settled."""
+    session.rollback()
+    guard.release()
+    job = session.get(EnrichmentJob, job_id)
+    if job is None or job.status != JobStatus.RUNNING.value:
+        return
+    job.status = JobStatus.FAILED.value
+    job.error = str(exc)[:500]
+    job.finished_at = datetime.now(UTC)
+    JOBS.labels(status=job.status).inc()
+    session.commit()
+
+
+def _run_pipeline(session: Session, job_id: str, *, cache: FieldCache | None,
+                  guard: budget_service.JobBudget) -> dict:
     t0 = time.monotonic()
     settings = get_settings()
     job = session.get(EnrichmentJob, job_id)
@@ -269,7 +300,6 @@ def run_enrichment_job(session: Session, job_id: str, *, cache: FieldCache | Non
         }
 
     # ── 4. Budget reservation ─────────────────────────────────────────────
-    guard = budget_service.JobBudget(session)
     guard.bind(budget)
     budget_skips: list[dict] = []
     with steps.run("budget_reserve") as step:

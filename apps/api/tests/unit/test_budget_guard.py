@@ -201,3 +201,31 @@ def test_bill_above_the_declared_price_is_reported(session, pipeline, redis_clie
     assert summary["budget_overrun_credits"] == 0.5
     assert summary["authorized_max_credits"] == 2.0
     assert summary["providers_used"] == ["beta"]
+
+
+def _raise(*args, **kwargs):
+    raise RuntimeError("injected failure")
+
+
+def test_failed_step_releases_holds_and_fails_the_job(session, pipeline, redis_client, monkeypatch):
+    """Both calls were bought and settled before the step that raises."""
+    monkeypatch.setattr("relayiq.engines.orchestrator.reconcile_field", _raise)
+    job, budget = pipeline.build(cap=3)
+    with pytest.raises(RuntimeError, match="injected failure"):
+        run_enrichment_job(session, job.id, cache=FieldCache(client=redis_client))
+    r = pipeline.observe(job, budget)
+    assert r.spent == r.actual == 3.0
+    assert r.job.status == "failed"
+    assert "injected failure" in r.job.error
+    assert r.job.finished_at is not None
+
+
+def test_failed_call_releases_its_hold(session, pipeline, redis_client, monkeypatch):
+    """The first call dies with its credits still held: nothing was settled, nothing stays held."""
+    monkeypatch.setattr("relayiq.engines.orchestrator.execute_with_retries", _raise)
+    job, budget = pipeline.build(cap=3)
+    with pytest.raises(RuntimeError, match="injected failure"):
+        run_enrichment_job(session, job.id, cache=FieldCache(client=redis_client))
+    r = pipeline.observe(job, budget)
+    assert r.spent == r.actual == 0.0
+    assert r.job.status == "failed"
