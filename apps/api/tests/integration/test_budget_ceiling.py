@@ -351,3 +351,20 @@ def test_overrun_also_stops_unpriced_calls(client, budget_env, helpers, monkeypa
     ]
     budget = _budget(client, budget_env, campaign_id)
     assert (budget["spent_credits"], budget["reserved_credits"]) == (2.0, 0.0)
+
+
+def test_failed_job_still_reports_its_overrun(client, budget_env, helpers, monkeypatch):
+    def failing_step(*args, **kwargs):
+        raise RuntimeError("reconciliation crashed")
+
+    _overbilling_beta(monkeypatch, declared=2.0, billed=3.0)
+    monkeypatch.setattr("relayiq.engines.orchestrator.reconcile_field", failing_step)
+    campaign_id = _capped_campaign(client, budget_env, 2)
+    r = helpers.enrich(client, budget_env, NICO, ["job_title"], campaign_id=campaign_id)
+    assert r.status_code == 500
+    budget = _budget(client, budget_env, campaign_id)
+    assert (budget["spent_credits"], budget["reserved_credits"]) == (3.0, 0.0)
+    (job,) = client.get("/v1/enrichment/jobs", headers=budget_env.headers("analyst")).json()["items"]
+    assert (job["status"], job["error"]) == ("failed", "reconciliation crashed")
+    assert job["actual_cost_credits"] == 3.0
+    assert job["result_summary"] == {"authorized_max_credits": 2.0, "budget_overrun_credits": 1.0}

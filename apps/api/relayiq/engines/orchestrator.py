@@ -150,7 +150,7 @@ def run_enrichment_job(session: Session, job_id: str, *, cache: FieldCache | Non
 
 def _fail_job(session: Session, job_id: str, guard: budget_service.JobBudget, exc: Exception) -> None:
     """A step raised: give back whatever the job still holds and park it as failed. Calls that
-    were already settled stay settled."""
+    were already settled stay settled, and an overrun among them stays reported."""
     session.rollback()
     guard.release()
     job = session.get(EnrichmentJob, job_id)
@@ -158,6 +158,7 @@ def _fail_job(session: Session, job_id: str, guard: budget_service.JobBudget, ex
         return
     job.status = JobStatus.FAILED.value
     job.error = str(exc)[:500]
+    job.result_summary = {**(job.result_summary or {}), **_budget_summary(guard)}
     job.finished_at = datetime.now(UTC)
     JOBS.labels(status=job.status).inc()
     session.commit()
@@ -469,10 +470,8 @@ def _run_pipeline(session: Session, job_id: str, *, cache: FieldCache | None,
 
         # No billable call happens after this point: give back whatever is still held.
         guard.release()
-        if guard.budget is not None:
-            summary["authorized_max_credits"] = float(guard.authorized)
+        summary.update(_budget_summary(guard))
         if guard.overrun:
-            summary["budget_overrun_credits"] = float(guard.overrun)
             log.warning("provider billed past the budget", job_id=job.id,
                         overrun_credits=float(guard.overrun))
         if budget_skips:
@@ -718,6 +717,16 @@ def _field_costs(adapter, entity_type: str, result: EnrichmentCallResult) -> dic
         costs[f] = round(rest / n, 4)
         rest -= costs[f]
     return costs
+
+
+def _budget_summary(guard: budget_service.JobBudget) -> dict[str, float]:
+    """The budget figures a job reports, whether it finished or failed."""
+    if guard.budget is None:
+        return {}
+    figures = {"authorized_max_credits": float(guard.authorized)}
+    if guard.overrun > 0:
+        figures["budget_overrun_credits"] = float(guard.overrun)
+    return figures
 
 
 def _authorize_call(guard: budget_service.JobBudget, adapter, entity_type: str, fields: list[str],

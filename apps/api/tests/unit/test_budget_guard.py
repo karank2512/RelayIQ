@@ -336,6 +336,28 @@ def test_failed_step_releases_holds_and_fails_the_job(session, pipeline, redis_c
     assert r.job.finished_at is not None
 
 
+def test_failed_job_still_reports_its_overrun(session, pipeline, redis_client, monkeypatch):
+    original = SimulatedProvider.enrich
+
+    def overbill(self, *args, **kwargs):
+        result = original(self, *args, **kwargs)
+        result.cost_credits += 1.0
+        return result
+
+    monkeypatch.setattr(SimulatedProvider, "enrich", overbill)
+    monkeypatch.setattr("relayiq.engines.orchestrator.reconcile_field", _raise)
+    job, budget = pipeline.build(cap=2)
+    with pytest.raises(RuntimeError, match="injected failure"):
+        run_enrichment_job(session, job.id, cache=FieldCache(client=redis_client))
+    session.rollback()
+    session.refresh(job)
+    session.refresh(budget)
+    assert job.status == "failed"
+    assert (float(budget.spent_credits), float(budget.reserved_credits)) == (3.0, 0.0)
+    assert float(job.actual_cost_credits) == 3.0
+    assert job.result_summary == {"authorized_max_credits": 2.0, "budget_overrun_credits": 1.0}
+
+
 def test_failed_call_releases_its_hold(session, pipeline, redis_client, monkeypatch):
     """The first call dies with its credits still held: nothing was settled, nothing stays held."""
     monkeypatch.setattr("relayiq.engines.orchestrator.execute_with_retries", _raise)

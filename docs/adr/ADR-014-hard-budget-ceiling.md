@@ -100,11 +100,12 @@ of 3 it buys both.
 
 - **A provider that bills more than it declares.** The credits are gone, so they are recorded
   as spent even past the cap. The part that does not fit is measured by the statement that
-  settles the call, reported in `result_summary.budget_overrun_credits` and logged. The job gets
-  no further holds after that, even if other jobs free up credits. Ledger rows keep the
-  declared price per field, so for such a provider they read lower than the budget. This is the
-  one way past a hard limit. None of the built-in adapters does it. A bill that is no amount at
-  all (negative, infinite or NaN) fails the job instead: it would hand out credits.
+  settles the call and reported in `result_summary.budget_overrun_credits`, also when the job
+  fails later on. The job buys nothing after that, even if other jobs free up credits. Ledger
+  rows keep the declared price per field, so for such a provider they read lower than the
+  budget. This is the one way past a hard limit. None of the built-in adapters does it. A bill
+  that is no amount at all (negative, infinite or NaN) fails the job instead: it would hand out
+  credits.
 - **A process killed between a hold and its release** leaves credits in `reserved_credits`, on
   daily and lifetime budgets alike. They shrink the usable limit until someone corrects the
   row: the rollover cannot tell a leaked hold from a running job. Cleaning up automatically
