@@ -49,7 +49,7 @@ Login used throughout: `operator@demo.relayiq.test` / `relayiq-demo-password`
   - Fill **Full name**, **Work email**, **Company domain** with a seeded contact
     (grab one from `http://localhost:5173/entities` beforehand and keep it on a sticky note).
   - Check requested fields: `job_title`, `seniority`, `department`, `linkedin_url`.
-  - Mode: `sync — wait for result`. Leave dry-run unchecked.
+  - Mode: `sync — wait for result`. Leave **CRM preview only** unchecked.
   - Click **Execute enrichment**.
 - The drawer shows the finished job inline: status, pre-decision, estimated vs actual
   cost, and the decision-reasons list.

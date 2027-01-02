@@ -28,6 +28,19 @@ export interface JobOut {
   finished_at: string | null
 }
 
+/** A quote: what an enrichment would do and cost. Nothing is spent or written for it. */
+export interface DecideOut {
+  decision: string
+  reasons: string[]
+  fields_to_enrich: string[]
+  fields_from_cache: Record<string, unknown>
+  estimated_cost_credits: number
+  budget_warning: boolean
+  quote_min_credits: number
+  quote_max_credits: number
+  entity_known: boolean
+}
+
 export const CONTACT_FIELDS = [
   'first_name',
   'last_name',
