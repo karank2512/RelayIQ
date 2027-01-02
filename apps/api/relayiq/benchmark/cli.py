@@ -16,8 +16,10 @@ def to_markdown(report: dict) -> str:
         ("cost_credits", "Cost (credits)"),
         ("fill_rate", "Fill rate"),
         ("field_precision_vs_truth", "Precision vs truth"),
-        ("true_usable_leads", "True usable leads"),
-        ("cost_per_true_usable", "Cost / true usable"),
+        ("true_usable_leads", "True usable deliveries"),
+        ("unique_true_usable", "Unique true usable contacts"),
+        ("cost_per_true_usable", "Cost / usable delivery"),
+        ("cost_per_unique_true_usable", "Cost / unique usable contact"),
         ("review_records", "Review load"),
         ("filtered_records", "Filtered"),
     ]
@@ -37,6 +39,22 @@ def to_markdown(report: dict) -> str:
         lines.append("| " + " | ".join(str(r.get(c[0], "—")) for c in cols) + " |")
     baseline = report["results"][0]
     full = next(r for r in report["results"] if r["strategy"] == "relayiq_full")
+    lines += [
+        "",
+        f"Deliveries and contacts: the stream is {baseline['submissions']} submissions of "
+        f"{baseline['unique_records']} contacts. A contact submitted twice is two deliveries and "
+        "one contact. \"True usable deliveries\" counts every delivery; \"Unique true usable "
+        "contacts\" counts each contact once, so repeats cannot raise it.",
+        "",
+        "Cost per usable lead, naive ÷ strategy (higher is better):",
+        "",
+        "| Strategy | Per usable delivery | Per unique usable contact |",
+        "|---|---|---|",
+    ]
+    for name, ratio in report["ratios_vs_naive"].items():
+        cells = ["—" if r is None else f"{r}×"
+                 for r in (ratio["per_usable_delivery"], ratio["per_unique_usable_contact"])]
+        lines.append("| " + " | ".join([name, *cells]) + " |")
     if baseline["cost_credits"]:
         saved = 1 - full["cost_credits"] / baseline["cost_credits"]
         lines += [
@@ -68,7 +86,7 @@ def main() -> None:
         "python": platform.python_version(),
         "machine": platform.machine(),
         "system": platform.system(),
-        "note": "local development laptop — not representative of production capacity",
+        "note": "single local machine — timings are not representative of production capacity",
     }
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

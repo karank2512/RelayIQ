@@ -2,15 +2,22 @@
 vs dynamic routing — identical seeded synthetic data, real simulators, real reconciliation.
 
 WHAT THIS MEASURES (be precise when citing results):
-- Provider economics are SIMULATED (simulator personalities/costs), but the control-plane
-  behavior — caching, filtering, routing, reconciliation, confidence gating — is the real
-  RelayIQ code, and quality is scored against the synthetic world's known truth.
+- Provider economics are SIMULATED (simulator personalities/costs). Normalization,
+  reconciliation, confidence scoring and the staleness thresholds are the production engine
+  code. The cache (a dict), the pre-filters (`_is_prefiltered`) and the route table
+  (`STATIC_ROUTES`) are stand-ins written for this benchmark: they mirror the production
+  services' rules but do not run them. Quality is scored against the synthetic world's
+  known truth.
 - "true usable" = the strategy delivered a lead its own rules consider usable AND the
   delivered job_title/seniority match ground truth — filling a CRM with wrong values does
   not count.
 
 The submission stream includes duplicate submissions (like repeated webhook deliveries):
-strategies without idempotency/caching pay for them again.
+strategies without a cache pay for them again. A repeat is one more delivery of a contact
+already answered, so usable leads are reported two ways: per delivery (`true_usable_leads`,
+a contact delivered twice counts twice) and per contact (`unique_true_usable`, each contact
+counts once, however often it is delivered). A record held for review stays held when its
+answer is served again from the cache. Request idempotency is not exercised.
 """
 
 import random
@@ -58,6 +65,10 @@ class StrategyResult:
     fields_correct: int = 0
     claimed_usable: int = 0
     true_usable: int = 0
+    eligible_deliveries: int = 0
+    eligible_contacts: set[str] = field(default_factory=set)
+    claimed_usable_contacts: set[str] = field(default_factory=set)
+    true_usable_contacts: set[str] = field(default_factory=set)
     review_records: int = 0
     filtered_records: int = 0
     wall_seconds: float = 0.0
@@ -79,10 +90,16 @@ class StrategyResult:
             if self.fields_requested else None,
             "field_precision_vs_truth": round(self.fields_correct / self.fields_filled, 4)
             if self.fields_filled else None,
+            "eligible_deliveries": self.eligible_deliveries,
+            "eligible_unique_contacts": len(self.eligible_contacts),
             "claimed_usable_leads": self.claimed_usable,
             "true_usable_leads": self.true_usable,
+            "unique_claimed_usable": len(self.claimed_usable_contacts),
+            "unique_true_usable": len(self.true_usable_contacts),
             "cost_per_claimed_usable": per(self.claimed_usable),
             "cost_per_true_usable": per(self.true_usable),
+            "cost_per_unique_claimed_usable": per(len(self.claimed_usable_contacts)),
+            "cost_per_unique_true_usable": per(len(self.true_usable_contacts)),
             "review_records": self.review_records,
             "filtered_records": self.filtered_records,
             "wall_seconds": round(self.wall_seconds, 2),
@@ -155,9 +172,14 @@ def _score_delivery(contact: dict, company: dict, delivered: dict, result: Strat
                     *, usable_eligible: bool = True) -> None:
     """Fill/precision/usable metrics are computed over ELIGIBLE records only (records a
     well-configured campaign actually wants) so strategies are compared on the same
-    denominator; spend on ineligible records still shows up in cost."""
+    denominator; spend on ineligible records still shows up in cost.
+
+    Called once per delivery, so the counters count deliveries. The contact sets count each
+    contact once: a repeat of a contact already in a set adds nothing to it."""
     if _is_prefiltered(contact, company):
         return
+    result.eligible_deliveries += 1
+    result.eligible_contacts.add(contact["world_id"])
     result.fields_requested += len(CONTACT_FIELDS)
     result.fields_filled += len(delivered)
     result.fields_correct += sum(
@@ -167,6 +189,10 @@ def _score_delivery(contact: dict, company: dict, delivered: dict, result: Strat
         claimed, true = _lead_quality(contact, company, delivered)
         result.claimed_usable += int(claimed)
         result.true_usable += int(true)
+        if claimed:
+            result.claimed_usable_contacts.add(contact["world_id"])
+        if true:
+            result.true_usable_contacts.add(contact["world_id"])
 
 
 def _obs_from_call(contact_id: str, r: EnrichmentCallResult, field_name: str) -> FieldObservation | None:
@@ -217,7 +243,8 @@ def run_benchmark(
     duplicate_submission_rate: float = 0.15,
     world_path: str | None = None,
 ) -> dict:
-    """Run all strategies over identical data. Returns {config, environment, results: [...]}."""
+    """Run all strategies over identical data. Returns {config, measurement_basis,
+    results: [...], ratios_vs_naive: {strategy: {...}}}."""
     import tempfile
     from pathlib import Path
 
@@ -236,6 +263,7 @@ def run_benchmark(
         res.submissions = len(stream)
         res.unique_records = len({c["world_id"] for c in stream})
         results.append(res)
+    summaries = [r.summary() for r in results]
     return {
         "config": {
             "seed": seed, "n_companies": n_companies,
@@ -245,10 +273,30 @@ def run_benchmark(
             "world_config": world["config"],
         },
         "measurement_basis": (
-            "Simulated providers (deterministic personalities), real RelayIQ control-plane "
-            "code, quality scored against known synthetic truth."
+            "Simulated providers (deterministic personalities). Normalization, reconciliation, "
+            "confidence scoring and staleness thresholds are the production engine code; the "
+            "cache, the pre-filters and the static route table are benchmark-local stand-ins "
+            "for the production services. Quality is scored against known synthetic truth."
         ),
-        "results": [r.summary() for r in results],
+        "results": summaries,
+        "ratios_vs_naive": _ratios_vs_naive(summaries),
+    }
+
+
+def _ratios_vs_naive(summaries: list[dict]) -> dict[str, dict[str, float | None]]:
+    """How many times cheaper than naive each strategy is per usable lead, on both counts.
+    One entry per strategy, so a ratio is never quoted without saying whose it is."""
+    naive = summaries[0]
+
+    def ratio(row: dict, key: str) -> float | None:
+        return round(naive[key] / row[key], 2) if naive[key] and row[key] else None
+
+    return {
+        row["strategy"]: {
+            "per_usable_delivery": ratio(row, "cost_per_true_usable"),
+            "per_unique_usable_contact": ratio(row, "cost_per_unique_true_usable"),
+        }
+        for row in summaries[1:]
     }
 
 
@@ -271,7 +319,7 @@ def _naive(stream, companies, providers) -> StrategyResult:
 
 
 def _cache_only(stream, companies, providers) -> StrategyResult:
-    """Naive + an idempotency/cache layer: a repeated submission reuses the first answer."""
+    """Naive + a cache: a repeated submission reuses the first answer."""
     res = StrategyResult("cache_only", "naive + cache: duplicates served for free")
     cache: dict[str, dict] = {}
     for contact in stream:
@@ -315,14 +363,17 @@ def _filter_cache(stream, companies, providers) -> StrategyResult:
 def _route_and_reconcile(stream, companies, providers, res, *, routes_for, cross_check: bool):
     """Shared engine for static/full/dynamic: field-level routing + fallback +
     reconciliation + confidence gating."""
-    cache: dict[str, dict] = {}
+    # world_id -> (delivered fields, usable_eligible). The review hold is cached with the
+    # answer: a repeat of a held record is still held, and must not count as usable.
+    cache: dict[str, tuple[dict, bool]] = {}
     for contact in stream:
         company = companies[contact["company_world_id"]]
         if _is_prefiltered(contact, company):
             res.filtered_records += 1
             continue
         if contact["world_id"] in cache:
-            _score_delivery(contact, company, cache[contact["world_id"]], res)
+            cached, usable_eligible = cache[contact["world_id"]]
+            _score_delivery(contact, company, cached, res, usable_eligible=usable_eligible)
             continue
 
         # Group fields by primary provider → one call per provider
@@ -388,10 +439,10 @@ def _route_and_reconcile(stream, companies, providers, res, *, routes_for, cross
         entity_conf = score_entity(field_scores, requested_fields=CONTACT_FIELDS).score if field_scores else 0.0  # noqa: E501
         if needs_review or entity_conf < MIN_CONFIDENCE:
             res.review_records += 1
-            cache[contact["world_id"]] = delivered  # cache what we have; lead not counted usable
+            cache[contact["world_id"]] = (delivered, False)  # held: never counted usable
             _score_delivery(contact, company, delivered, res, usable_eligible=False)
             continue
-        cache[contact["world_id"]] = delivered
+        cache[contact["world_id"]] = (delivered, True)
         _score_delivery(contact, company, delivered, res)
     return res
 
