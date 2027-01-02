@@ -121,7 +121,7 @@ lineage, audit, metrics.
 ## Run it locally
 
 ```bash
-git clone <repo> && cd RelayIQ
+git clone https://github.com/karank2512/RelayIQ.git && cd RelayIQ
 cp .env.example .env          # dev defaults work out of the box
 docker compose up --build     # API :8000, dashboard :5173, Grafana :3000, Prometheus :9090
 ```
@@ -131,6 +131,8 @@ The API container applies migrations and seeds a demo tenant (127 synthetic acco
 dashboard at http://localhost:5173 with `operator@demo.relayiq.test` /
 `relayiq-demo-password` (dev-only seed users; roles: admin, operator, reviewer, analyst).
 API docs: http://localhost:8000/docs. A Bruno collection lives in `docs/api/bruno/`.
+The dashboard container serves the UI and proxies `/v1` to the API on the same origin, so
+no API URL needs configuring.
 
 Host-based development (Postgres on :5433 + Redis via `make dev-deps`):
 

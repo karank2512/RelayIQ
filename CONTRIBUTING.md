@@ -8,7 +8,7 @@ infra in `docker-compose.yml` and `infrastructure/`.
 ## Setup
 
 ```bash
-git clone <repo> && cd RelayIQ
+git clone https://github.com/karank2512/RelayIQ.git && cd RelayIQ
 cp .env.example .env      # dev defaults work out of the box
 make setup                # venv at apps/api/.venv, installs relayiq[dev] + dashboard npm deps
 make dev-deps             # docker compose up -d postgres redis
