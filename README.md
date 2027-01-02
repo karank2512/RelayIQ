@@ -31,29 +31,36 @@ makes each of those a **measured, controlled decision** instead of an accident.
 ### Measured impact (seeded synthetic benchmark — see honesty notes below)
 
 Same 495 submissions (431 unique contacts + 15% duplicate deliveries), same simulated
-providers, same ground truth:
+providers, same ground truth. A contact submitted twice is two deliveries and one contact, so
+usable leads are counted both ways:
 
-| Strategy | Cost (credits) | Field precision | True usable leads | Cost / usable lead |
-|---|---|---|---|---|
-| Naive (all providers, every record) | 2,886.8 | 0.682 | 218 | **13.24** |
-| + cache/idempotency | 2,514.6 | 0.682 | 218 | 11.54 |
-| + pre-filters | 1,318.6 | 0.682 | 218 | 6.05 |
-| + static field-level routing | 987.8 | 0.773 | 243 | **4.07** |
-| Full RelayIQ (+ staleness cross-check + confidence gating) | 1,097.8 | **0.784** | 236 | 4.65 |
-| Dynamic routing (learned) | 1,329.8 | 0.728 | 224 | 5.94 |
+| Strategy | Cost (credits) | Field precision | Usable deliveries | Unique usable contacts | Cost / usable delivery | Cost / unique usable contact |
+|---|---|---|---|---|---|---|
+| Naive (all providers, every record) | 2,886.8 | 0.682 | 218 | 193 | 13.24 | 14.96 |
+| + cache | 2,514.6 | 0.682 | 218 | 193 | 11.54 | 13.03 |
+| + pre-filters | 1,318.6 | 0.682 | 218 | 193 | 6.05 | 6.83 |
+| + static field-level routing | 987.8 | 0.773 | 243 | 212 | **4.07** | **4.66** |
+| Full RelayIQ (+ staleness cross-check + confidence gating) | 1,097.8 | **0.784** | 236 | 205 | 4.65 | 5.36 |
+| Dynamic routing (learned) | 1,329.8 | 0.728 | 224 | 198 | 5.94 | 6.72 |
 
 Reproduce with `make benchmark` (`docs/benchmarks/results.md` is regenerated from your run).
-Notable honest findings: field-level routing improved **both** cost and quality (the fresh-titles
-provider wins people fields; the cheap firmographics provider wins company fields); dynamic
+Two ratios against naive, for two different strategies: static routing (on top of the cache and
+pre-filters) is 3.26× cheaper per usable delivery (13.24 → 4.07) and 3.21× per unique usable
+contact (14.96 → 4.66). The full pipeline is 2.85× (13.24 → 4.65) and 2.79× (14.96 → 5.36): it
+buys second opinions and holds more records for review, which costs yield on this workload.
+Notable honest findings: field-level routing improved **both** cost and quality (it asks the
+fresh-titles provider first for the four contact fields benchmarked; no company fields are); dynamic
 routing **lost** to a well-tuned static policy at 2-provider scale because its warmup spend
 wasn't recouped; the full pipeline costs slightly more than static routing because it buys
-second opinions on stale answers and routes ~5% of records to human review (conservatively
-excluded from its usable-lead count).
+second opinions on stale answers and routes ~5% of eligible contacts to human review
+(conservatively excluded from its usable counts, including when a repeat is served from cache).
 
 **What "measured" means here:** provider costs, latencies, and error behavior are **simulated**
 (two deterministic provider personalities reading a synthetic world with known ground truth).
-The control plane being measured — caching, filtering, routing, reconciliation, confidence,
-idempotency — is the real production code. The benchmark makes no live Clay, HubSpot, or
+Normalization, reconciliation, confidence scoring, and the staleness thresholds are the
+production code. The cache, pre-filters, and route table are benchmark-local equivalents that
+mirror the production rules without running those services; idempotency, the API, the database,
+and the CRM gate are not exercised. The benchmark makes no live Clay, HubSpot, or
 commercial-provider calls; Clay and HubSpot were tested separately. See `docs/architecture/provider-sdk.md` (ADR-009).
 
 ## Architecture
@@ -265,10 +272,13 @@ You can't manage what you can't see: RelayIQ turns enrichment from an invoice in
 Every credit maps to a field, a provider, a decision, and an outcome — so "cost per usable
 lead" is a queryable number, not a quarterly guess. The benchmark shows the shape of the win:
 filters stop paying for leads you'd throw away, caching stops paying twice for webhooks and
-re-runs, field-level routing buys each answer from whoever is actually good at it, and the
-CRM gate keeps bad data from becoming permanent. On the synthetic workload that's a 3.3×
-improvement in cost per usable lead with **higher** field accuracy — your ratio will differ,
-which is exactly why the ledger exists.
+re-runs, and field-level routing buys each answer from whoever is actually good at it. (The CRM
+gate, which keeps bad data from becoming permanent, is not part of the benchmark.) On the
+synthetic workload the full pipeline is 2.79× cheaper per unique usable contact than calling
+every provider for every record (14.96 → 5.36 credits). Stopping at static routing, without the
+second opinions on stale answers, is 3.21× cheaper (14.96 → 4.66). Both come with **higher**
+field accuracy than that baseline — your ratio will differ, which is exactly why the ledger
+exists.
 
 ## More documentation
 

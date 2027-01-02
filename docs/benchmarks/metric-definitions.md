@@ -33,11 +33,22 @@ and `C = Σ_{j ∈ attempted} j.actual_cost_credits`.
 Denominators of zero yield `null`, never zero-division or a fabricated 0.
 
 The benchmark's cost-per variants (`benchmark/runner.py::StrategyResult.summary`)
-are the same shape over strategy-local counters:
-`cost_per_claimed_usable = cost_credits / claimed_usable_leads` and
-`cost_per_true_usable = cost_credits / true_usable_leads`. Measured values for the
-seeded run are in `docs/benchmarks/results.md` (e.g. naive 13.242 → static routing
-4.065 → full pipeline 4.652 credits per true usable lead).
+are the same shape over strategy-local counters, once per delivery and once per contact:
+
+- `cost_per_true_usable = cost_credits / true_usable_leads` counts **deliveries**. A
+  contact submitted twice and usable both times counts twice
+  (`cost_per_claimed_usable` likewise over `claimed_usable_leads`).
+- `cost_per_unique_true_usable = cost_credits / unique_true_usable` counts **contacts**.
+  Each contact counts once however often it is delivered, so duplicate submissions
+  cannot raise the count (`cost_per_unique_claimed_usable` likewise over
+  `unique_claimed_usable`).
+
+Measured values for the seeded run are in `docs/benchmarks/results.md`: naive 13.242 →
+static routing 4.065 → full pipeline 4.652 credits per usable delivery, and 14.958 →
+4.659 → 5.355 per unique usable contact. `ratios_vs_naive` in `results.json` gives
+naive ÷ strategy for every strategy on both counts (static routing 3.26× and 3.21×,
+full pipeline 2.85× and 2.79×). A ratio quoted from this benchmark names its strategy
+and its count.
 
 ## Usable-lead definition
 
@@ -72,7 +83,7 @@ Benchmark fill/precision/usable metrics are computed over **eligible** records o
 (non-pre-filtered), so strategies share a denominator; spend on ineligible records
 still counts in cost (`_score_delivery`). The full pipeline's review-queue records
 are conservatively **excluded** from its usable-lead count (human review is not
-simulated).
+simulated), and stay excluded when a repeat of the record is served from the cache.
 
 ## Quality metrics (`services/quality.py::quality_summary`)
 
