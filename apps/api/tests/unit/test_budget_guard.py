@@ -5,26 +5,32 @@ title for 2.0 credits; that is past the freshness window, so the pipeline wants 
 opinion from Alpha for another 1.0. All amounts are simulator credits.
 """
 
+import json
+import math
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 from sqlalchemy import select
 
+from relayiq.engines import orchestrator, routing
 from relayiq.engines.orchestrator import run_enrichment_job
+from relayiq.enums import ProviderOutcome
 from relayiq.models import (
     Budget,
     Campaign,
     Contact,
     CostLedgerEntry,
     EnrichmentJob,
+    FieldObservation,
     ProviderConfig,
     ProviderRequest,
     RoutingDecision,
     RoutingPolicy,
 )
+from relayiq.providers.base import EnrichmentCallResult, ProviderFieldValue
 from relayiq.providers.registry import reset_registry
-from relayiq.providers.simulators import SimulatedProvider
+from relayiq.providers.simulators import SimulatedProvider, make_alpha, make_beta
 from relayiq.services.cache import FieldCache
 
 WORLD = str(Path(__file__).resolve().parents[2] / "data" / "synthetic_world.json")
@@ -153,14 +159,96 @@ def test_pricier_fallback_needs_an_incremental_hold(pipeline, redis_client, cap,
     assert not list(redis_client.scan_iter("*:neg:*"))
 
 
-def test_unpriced_call_is_refused_under_a_hard_cap(session, pipeline):
-    r = pipeline.run(cap=3, beta={"field_costs": {"job_title": -1.0}})
-    called = session.execute(select(ProviderRequest.provider_key)).scalars().all()
-    assert called == ["alpha"]
-    assert r.spent == 1.0
-    assert {(s["needed_credits"], s["reason"]) for s in r.skips} == {
-        (None, "no declared price under a hard budget")
-    }
+def _no_price(*args):
+    raise ValueError("no price list")
+
+
+NO_USABLE_PRICE = [
+    pytest.param(_no_price, id="raises"),
+    pytest.param(lambda *args: float("inf"), id="inf"),
+    pytest.param(lambda *args: float("nan"), id="nan"),
+    pytest.param(lambda *args: -1.0, id="negative"),
+]
+
+
+@pytest.fixture()
+def unpriced_beta(monkeypatch):
+    """Break Beta's price list only: a call to Beta still answers and bills as usual."""
+    field_cost, enrich = SimulatedProvider.field_cost, SimulatedProvider.enrich
+
+    def install(price):
+        def broken(self, *args):
+            return price(*args) if self.key == "beta" else field_cost(self, *args)
+
+        def enrich_at_real_prices(self, *args, **kwargs):
+            with monkeypatch.context() as m:
+                m.setattr(SimulatedProvider, "field_cost", field_cost)
+                return enrich(self, *args, **kwargs)
+
+        monkeypatch.setattr(SimulatedProvider, "field_cost", broken)
+        monkeypatch.setattr(SimulatedProvider, "enrich", enrich_at_real_prices)
+
+    return install
+
+
+@pytest.mark.parametrize("price", NO_USABLE_PRICE)
+def test_unpriced_call_is_refused_under_a_hard_cap(session, pipeline, unpriced_beta, price):
+    unpriced_beta(price)
+    r = pipeline.run(cap=3)
+    assert r.job.status == "completed"
+    assert session.execute(select(ProviderRequest.provider_key)).scalars().all() == ["alpha"]
+    assert r.paid == [("alpha", 1.0)]
+    reason = "no declared price under a hard budget"
+    assert r.skips == [
+        {"kind": kind, "provider": "beta", "fields": ["job_title"], "needed_credits": None, "reason": reason}
+        for kind in ("primary", "stale_cross_check")
+    ]
+    route = session.execute(select(RoutingDecision)).scalar_one()
+    json.dumps(route.candidates, allow_nan=False)
+    beta = next(c for c in route.candidates if c["provider"] == "beta")
+    assert beta["cost"] is None and beta["unpriced"] is True
+    assert float(r.job.estimated_cost_credits) == 1.0
+
+
+@pytest.mark.parametrize("price", NO_USABLE_PRICE)
+def test_unpriced_call_is_booked_at_its_bill_under_a_soft_budget(session, pipeline, unpriced_beta, price):
+    unpriced_beta(price)
+    r = pipeline.run(cap=10, kind="soft")
+    assert r.spent == 3.0
+    assert r.paid == [("alpha", 1.0), ("beta", 2.0)]
+    observed = session.execute(
+        select(FieldObservation.cost_credits).where(FieldObservation.provider_key == "beta")
+    ).scalar_one()
+    assert float(observed) == 2.0
+    assert float(session.execute(select(RoutingDecision.actual_cost_credits)).scalar_one()) == 2.0
+
+
+@pytest.mark.parametrize("price", NO_USABLE_PRICE)
+@pytest.mark.parametrize("strategy", ["cheapest_capable", "quality_first", "balanced", "dynamic"])
+def test_unpriced_candidate_scores_finite_and_never_wins_on_cost(unpriced_beta, strategy, price):
+    unpriced_beta(price)
+    alpha, beta = (
+        routing.score_candidate(strategy, a.key, a, "contact", "job_title")
+        for a in (make_alpha(seed=42, world_path=WORLD), make_beta(seed=42, world_path=WORLD))
+    )
+    assert beta.cost == 0.0 and math.isfinite(beta.score)
+    assert "unpriced" not in alpha.factors
+    if strategy != "quality_first":
+        assert alpha.score > beta.score
+
+
+def test_unpriced_fields_share_what_the_bill_leaves(unpriced_beta):
+    beta = make_beta(seed=42, world_path=WORLD)
+    fields = ("job_title", "seniority", "department")
+    result = EnrichmentCallResult(
+        provider_key="beta", entity_type="contact", outcome=ProviderOutcome.SUCCESS,
+        fields={f: ProviderFieldValue(f, "x") for f in fields}, cost_credits=4.0,
+    )
+    costs = orchestrator._field_costs(beta, "contact", result)
+    assert costs == {"job_title": 2.0, "seniority": 1.2, "department": 1.0}
+    unpriced_beta(lambda entity_type, field: 2.0 if field == "job_title" else float("nan"))
+    costs = orchestrator._field_costs(beta, "contact", result)
+    assert costs == {"job_title": 2.0, "seniority": 1.0, "department": 1.0}
 
 
 def test_soft_budget_is_not_capped(pipeline):

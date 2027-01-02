@@ -9,7 +9,6 @@ right after, so a fallback or second opinion can never pass a hard budget (ADR-0
 inline (sync API path) or inside a Celery task — same code.
 """
 
-import math
 import time
 from datetime import UTC, datetime, timedelta
 
@@ -45,6 +44,7 @@ from relayiq.models import (
 )
 from relayiq.observability.metrics import JOB_DURATION, JOBS, PRE_DECISIONS, ROUTING_DECISIONS
 from relayiq.observability.tracing import current_trace_id, get_tracer
+from relayiq.providers.base import EnrichmentCallResult
 from relayiq.providers.registry import get_registry
 from relayiq.services import budget as budget_service
 from relayiq.services import ledger, quality, staleness
@@ -351,14 +351,17 @@ def _run_pipeline(session: Session, job_id: str, *, cache: FieldCache | None,
                     trace_id=job.trace_id,
                 )
                 actual_cost += result.cost_credits
+                field_costs = _field_costs(adapter, job.entity_type, result)
                 returned = set()
                 for f, fv in result.fields.items():
-                    obs = _persist_observation(session, job, entity, f, fv, provider_key, req.id)
+                    obs = _persist_observation(
+                        session, job, entity, f, fv, provider_key, req.id, field_costs[f]
+                    )
                     observations_by_field.setdefault(f, []).append(obs)
                     returned.add(f)
                     route_row = route_rows.get(f)
                     if route_row is not None:
-                        route_row.actual_cost_credits = adapter.field_cost(job.entity_type, f)
+                        route_row.actual_cost_credits = field_costs[f]
                         if route_row.selected_provider != provider_key:
                             route_row.fallback_used = True
                             route_row.fallback_detail = {
@@ -370,8 +373,8 @@ def _run_pipeline(session: Session, job_id: str, *, cache: FieldCache | None,
                         campaign_id=job.campaign_id, job_id=job.id, entity_type=job.entity_type,
                         entity_id=job.entity_id, provider_key=provider_key,
                         provider_request_id=req.id, fields_requested=[f],
-                        estimated_cost=adapter.field_cost(job.entity_type, f),
-                        actual_cost=adapter.field_cost(job.entity_type, f),
+                        estimated_cost=routing_engine.declared_cost(adapter, job.entity_type, f) or 0.0,
+                        actual_cost=field_costs[f],
                         outcome=result.outcome.value, cache_status=CacheStatus.MISS.value,
                         spent_on_stale=(fv.source_age_days or 0) > 180,
                         trace_id=job.trace_id,
@@ -382,7 +385,7 @@ def _run_pipeline(session: Session, job_id: str, *, cache: FieldCache | None,
                         campaign_id=job.campaign_id, job_id=job.id, entity_type=job.entity_type,
                         entity_id=job.entity_id, provider_key=provider_key,
                         provider_request_id=req.id, fields_requested=pfields,
-                        estimated_cost=adapter.estimate_cost(job.entity_type, pfields),
+                        estimated_cost=_call_ceiling(adapter, job.entity_type, pfields) or 0.0,
                         actual_cost=0.0, outcome=result.outcome.value,
                         cache_status=CacheStatus.MISS.value, trace_id=job.trace_id,
                     )
@@ -438,7 +441,10 @@ def _run_pipeline(session: Session, job_id: str, *, cache: FieldCache | None,
             actual_cost += result2.cost_credits
             fv2 = result2.fields.get(f)
             if fv2 is not None:
-                obs2 = _persist_observation(session, job, entity, f, fv2, candidates[0], req2.id)
+                cost2 = _field_costs(adapter2, job.entity_type, result2)[f]
+                obs2 = _persist_observation(
+                    session, job, entity, f, fv2, candidates[0], req2.id, cost2
+                )
                 observations_by_field[f].append(obs2)
                 cross_checked.append(f)
                 ledger.record_entry(
@@ -446,8 +452,8 @@ def _run_pipeline(session: Session, job_id: str, *, cache: FieldCache | None,
                     campaign_id=job.campaign_id, job_id=job.id, entity_type=job.entity_type,
                     entity_id=job.entity_id, provider_key=candidates[0],
                     provider_request_id=req2.id, fields_requested=[f],
-                    estimated_cost=adapter2.field_cost(job.entity_type, f),
-                    actual_cost=adapter2.field_cost(job.entity_type, f),
+                    estimated_cost=routing_engine.declared_cost(adapter2, job.entity_type, f) or 0.0,
+                    actual_cost=cost2,
                     outcome=result2.outcome.value, cache_status=CacheStatus.MISS.value,
                     trace_id=job.trace_id,
                 )
@@ -678,12 +684,13 @@ def _estimate_cost(job: EnrichmentJob, registry) -> float:
 
 
 def _cheapest_cost(registry, entity_type: str, field_name: str) -> float:
+    """Lowest usable price among the providers that support the field; 0 when nobody has one."""
     costs = [
-        a.field_cost(entity_type, field_name)
+        routing_engine.declared_cost(a, entity_type, field_name)
         for a in registry.all().values()
         if a.supports(entity_type, field_name)
     ]
-    return min(costs) if costs else 0.0
+    return min((c for c in costs if c is not None), default=0.0)
 
 
 def _call_ceiling(adapter, entity_type: str, fields: list[str]) -> float | None:
@@ -693,14 +700,24 @@ def _call_ceiling(adapter, entity_type: str, fields: list[str]) -> float | None:
     for f in fields:
         if not adapter.supports(entity_type, f):
             return None
-        try:
-            cost = float(adapter.field_cost(entity_type, f))
-        except Exception:  # noqa: BLE001 - an adapter that cannot price a field is simply unpriced
-            return None
-        if not math.isfinite(cost) or cost < 0:
+        cost = routing_engine.declared_cost(adapter, entity_type, f)
+        if cost is None:
             return None
         total += cost
     return round(total, 4)
+
+
+def _field_costs(adapter, entity_type: str, result: EnrichmentCallResult) -> dict[str, float]:
+    """What each returned field cost: its declared price. Fields without a usable price share
+    what the bill leaves, so the ledger still adds up to what was paid."""
+    prices = {f: routing_engine.declared_cost(adapter, entity_type, f) for f in result.fields}
+    costs = {f: p for f, p in prices.items() if p is not None}
+    unpriced = [f for f in prices if f not in costs]
+    rest = max(0.0, result.cost_credits - sum(costs.values()))
+    for n, f in zip(range(len(unpriced), 0, -1), unpriced, strict=True):
+        costs[f] = round(rest / n, 4)
+        rest -= costs[f]
+    return costs
 
 
 def _authorize_call(guard: budget_service.JobBudget, adapter, entity_type: str, fields: list[str],
@@ -743,7 +760,7 @@ def _reroute(remaining, failed_fields, failed_provider, attempted_pairs, next_pl
                 break
 
 
-def _persist_observation(session, job, entity, field_name, fv, provider_key, request_id):
+def _persist_observation(session, job, entity, field_name, fv, provider_key, request_id, cost):
     raw = str(fv.value) if fv.value is not None else None
     normalized = normalize_value(field_name, raw)
     validation = validate_field(field_name, normalized or raw)
@@ -752,15 +769,12 @@ def _persist_observation(session, job, entity, field_name, fv, provider_key, req
     state = staleness.classify(
         session, job.tenant_id, job.entity_type, field_name, age_days=fv.source_age_days
     )
-    from relayiq.providers.registry import get_registry
-
-    adapter = get_registry().get(provider_key)
     obs = FieldObservation(
         tenant_id=job.tenant_id, entity_type=job.entity_type, entity_id=job.entity_id,
         field_name=field_name, raw_value=raw, normalized_value=normalized,
         provider_key=provider_key, provider_request_id=request_id,
         source_timestamp=source_ts, retrieved_at=now,
-        cost_credits=adapter.field_cost(job.entity_type, field_name) if adapter else 0,
+        cost_credits=cost,
         provider_latency_ms=None, provider_confidence=fv.provider_confidence,
         staleness_state=state.value, validation_results=validation,
         trace_id=job.trace_id, workflow_id=job.id,

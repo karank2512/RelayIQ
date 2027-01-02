@@ -64,9 +64,11 @@ Two details follow from the rules:
 
 - `per_record_max` covers everything a job spends, not each hold on its own. This applies to
   soft budgets too.
-- A call without a usable declared price (unsupported field, negative or non-finite price)
-  cannot be held for, so a hard budget refuses it. Soft budgets and jobs without a budget make
-  the call as before.
+- A call without a usable declared price (unsupported field, a price lookup that raises, a
+  negative or non-finite price) cannot be held for, so a hard budget refuses it and the field
+  goes to the next candidate. Soft budgets and jobs without a budget make the call and record
+  what the provider bills. Routing marks such a provider `unpriced` and scores it as very
+  expensive, so it never wins on cost.
 
 With the cap of 2, Nico's job now buys Beta's answer, skips Alpha and reports why. With a cap
 of 3 it buys both.
