@@ -287,6 +287,21 @@ class TestQuoteCostRange:
         )
         assert quote == (1.5, 3.7)
 
+    @pytest.mark.parametrize("defaults,spec,expected", [
+        ({"max_candidates": 1}, {}, (1.0, 2.0)),   # no second candidate, no second opinion
+        ({}, {"max_candidates": 1}, (1.0, 2.0)),
+        ({"max_candidates": 1}, {"max_candidates": 2}, (1.0, 3.0)),  # the field's own limit wins
+        ({"max_candidates": 2}, {}, (1.0, 3.0)),
+    ])
+    def test_second_opinion_needs_a_second_candidate(
+        self, session, tenant, world_file, defaults, spec, expected
+    ):
+        quote = self._quote(
+            session, tenant, _registry(world_file), ["job_title"],
+            version=1, defaults=defaults, fields={"contact.job_title": spec},
+        )
+        assert quote == expected
+
     @pytest.mark.parametrize("price", [-1.0, float("nan"), float("inf"), None, RuntimeError("no price list")])
     def test_candidates_without_a_usable_price_are_left_out(
         self, session, tenant, world_file, monkeypatch, price

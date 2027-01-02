@@ -143,6 +143,25 @@ def test_execute_stays_inside_the_quoted_range(client, fresh_env, helpers):
     assert (again["quote_min_credits"], again["quote_max_credits"]) == (0.0, 0.0)
 
 
+def test_quote_leaves_out_the_second_opinion_a_policy_rules_out(client, fresh_env, helpers):
+    policy = {
+        "version": 1,
+        "defaults": {"max_candidates": 1},
+        "fields": {"contact.job_title": {"providers": ["beta", "alpha"], "strategy": "quality_first"}},
+    }
+    r = client.post(
+        "/v1/admin/routing-policies", json={"name": "single", "document": policy, "activate": True},
+        headers=fresh_env.headers("operator"),
+    )
+    assert r.status_code == 201, r.text
+    quote = _quote(client, fresh_env, NICO, ["job_title"])
+    assert (quote["quote_min_credits"], quote["quote_max_credits"]) == (1.0, 2.0)
+
+    r = helpers.enrich(client, fresh_env, NICO, ["job_title"])
+    assert r.status_code == 201, r.text
+    assert r.json()["actual_cost_credits"] == 2.0  # Beta's answer is stale, but nobody else is asked
+
+
 def test_crm_preview_does_not_suppress_the_real_sync(client, fresh_env, helpers, contact_pool):
     for _ in range(30):
         payload = helpers.contact_payload(next(contact_pool))

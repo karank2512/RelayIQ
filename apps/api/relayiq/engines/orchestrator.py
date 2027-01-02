@@ -701,11 +701,12 @@ def quote_cost_range(session: Session, tenant_id: str, campaign: Campaign | None
     """What buying `fields` can cost under the active routing policy, as (cheapest, worst case).
 
     Cheapest: every field is answered by its lowest-priced candidate. Worst case: by its dearest
-    one, plus the next dearest when a stale answer to that field would be cross-checked. A
-    provider bills returned fields only, so nothing else adds to it. Candidates without a usable
-    price are left out."""
+    one, plus the next dearest when a stale answer to that field would be cross-checked, which
+    takes a policy that keeps a second candidate (`max_candidates`). A provider bills returned
+    fields only, so nothing else adds to it. Candidates without a usable price are left out."""
     policy = _active_policy(session, tenant_id, campaign)
-    cross_checked = set(policy.get("defaults", {}).get("cross_check_stale_fields", ["job_title"]))
+    defaults = policy.get("defaults", {})
+    cross_checked = set(defaults.get("cross_check_stale_fields", ["job_title"]))
     adapters = registry.all()
     low = high = 0.0
     for f in fields:
@@ -714,7 +715,9 @@ def quote_cost_range(session: Session, tenant_id: str, campaign: Campaign | None
         costs = sorted(
             cost for a in candidates if (cost := usable_field_cost(a, entity_type, f)) is not None
         )
-        if costs:
+        # Routing keeps the best-scored ones. Which those are is its call; how many is known here.
+        kept = len(costs[:spec.get("max_candidates", defaults.get("max_candidates", 3))])
+        if kept:
             low += costs[0]
-            high += sum(costs[-2:]) if f in cross_checked else costs[-1]
+            high += sum(costs[-2:]) if kept > 1 and f in cross_checked else costs[-1]
     return round(low, 4), round(high, 4)
