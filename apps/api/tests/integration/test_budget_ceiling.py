@@ -43,14 +43,13 @@ def budget_env(make_env):
     return make_env("budget")
 
 
-def _capped_campaign(client, env, limit: float, period: str = "lifetime") -> str:
+def _capped_campaign(client, env, limit: float, **budget) -> str:
     r = client.post("/v1/admin/campaigns", json={"name": "Capped"}, headers=env.headers("operator"))
     assert r.status_code == 201, r.text
     campaign_id = r.json()["id"]
     r = client.post(
         "/v1/admin/budgets",
-        json={"campaign_id": campaign_id, "name": "Hard cap", "kind": "hard", "period": period,
-              "limit_credits": limit},
+        json={"campaign_id": campaign_id, "name": "Cap", "kind": "hard", "limit_credits": limit, **budget},
         headers=env.headers("admin"),
     )
     assert r.status_code == 201, r.text
@@ -199,8 +198,8 @@ def accounts(client, budget_env, helpers):
     """Factory for job accounts on one capped budget, each with a database session of its own."""
     sessions: list[Session] = []
 
-    def open_accounts(count: int, limit: float, period: str = "lifetime"):
-        campaign_id = _capped_campaign(client, budget_env, limit, period)
+    def open_accounts(count: int, limit: float, **budget_fields):
+        campaign_id = _capped_campaign(client, budget_env, limit, **budget_fields)
         opened = []
         for _ in range(count):
             s = helpers.session()
@@ -319,3 +318,36 @@ def test_unpriced_provider_is_skipped_not_fatal(client, budget_env, helpers, mon
     assert called == ["alpha"]
     beta = next(c for c in candidates if c["provider"] == "beta")
     assert beta["cost"] is None and beta["unpriced"] is True
+
+
+def _overbilling_beta(monkeypatch, *, declared: float, billed: float) -> None:
+    """Beta bills more than its price list says. Alpha still answers, but has no usable price."""
+    enrich = SimulatedProvider.enrich
+
+    def enrich_at_fixed_bill(self, *args, **kwargs):
+        result = enrich(self, *args, **kwargs)
+        result.cost_credits = billed if self.key == "beta" else 1.0
+        return result
+
+    monkeypatch.setattr(SimulatedProvider, "field_cost",
+                        lambda self, *args: declared if self.key == "beta" else float("nan"))
+    monkeypatch.setattr(SimulatedProvider, "enrich", enrich_at_fixed_bill)
+
+
+def test_overrun_also_stops_unpriced_calls(client, budget_env, helpers, monkeypatch):
+    """Soft budget with a per-record maximum of 1: Beta overruns it, so the unpriced second
+    opinion from Alpha is not bought."""
+    _overbilling_beta(monkeypatch, declared=1.0, billed=2.0)
+    campaign_id = _capped_campaign(client, budget_env, 10, kind="soft", per_record_max=1)
+    r = helpers.enrich(client, budget_env, NICO, ["job_title"], campaign_id=campaign_id)
+    assert r.status_code == 201, r.text
+    job = r.json()
+    summary = job["result_summary"]
+    assert job["actual_cost_credits"] == 2.0
+    assert summary["providers_used"] == ["beta"]
+    assert (summary["authorized_max_credits"], summary["budget_overrun_credits"]) == (1.0, 1.0)
+    assert [(s["provider"], s["needed_credits"], s["reason"]) for s in summary["budget_skips"]] == [
+        ("alpha", None, "budget overrun recorded")
+    ]
+    budget = _budget(client, budget_env, campaign_id)
+    assert (budget["spent_credits"], budget["reserved_credits"]) == (2.0, 0.0)

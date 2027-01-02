@@ -292,6 +292,33 @@ def test_bill_above_the_declared_price_is_reported(session, pipeline, redis_clie
     assert [s["reason"] for s in summary["budget_skips"]] == ["budget overrun recorded"]
 
 
+def test_overrun_also_stops_unpriced_calls(session, pipeline, redis_client, monkeypatch):
+    """A soft budget lets unpriced calls through, but not once the job passed its per-record
+    maximum: Beta declares 1.0 and bills 2.0, so Alpha is not asked for a second opinion."""
+    original = SimulatedProvider.enrich
+
+    def fixed_bill(self, *args, **kwargs):
+        result = original(self, *args, **kwargs)
+        result.cost_credits = {"alpha": 1.0, "beta": 2.0}[self.key]
+        return result
+
+    monkeypatch.setattr(SimulatedProvider, "enrich", fixed_bill)
+    job, budget = pipeline.build(
+        cap=10, kind="soft", per_record=1,
+        alpha={"field_costs": {"job_title": -1.0}}, beta={"field_costs": {"job_title": 1.0}},
+    )
+    summary = run_enrichment_job(session, job.id, cache=FieldCache(client=redis_client))
+    session.refresh(budget)
+    assert session.execute(select(ProviderRequest.provider_key)).scalars().all() == ["beta"]
+    assert (float(budget.spent_credits), float(budget.reserved_credits)) == (2.0, 0.0)
+    assert summary["budget_overrun_credits"] == 1.0
+    assert summary["authorized_max_credits"] == 1.0
+    assert summary["budget_skips"] == [
+        {"kind": "stale_cross_check", "provider": "alpha", "fields": ["job_title"],
+         "needed_credits": None, "reason": "budget overrun recorded"},
+    ]
+
+
 def _raise(*args, **kwargs):
     raise RuntimeError("injected failure")
 

@@ -723,9 +723,12 @@ def _field_costs(adapter, entity_type: str, result: EnrichmentCallResult) -> dic
 def _authorize_call(guard: budget_service.JobBudget, adapter, entity_type: str, fields: list[str],
                     kind: str, skips: list[dict]) -> bool:
     """Hold the call's ceiling before it is made. On refusal the call must not happen; what
-    was refused and why is appended to `skips`."""
+    was refused and why is appended to `skips`. After an overrun nothing more is bought, priced
+    or not."""
     ceiling = _call_ceiling(adapter, entity_type, fields)
-    if ceiling is None:
+    if guard.overrun > 0:
+        reason = guard.ensure(ceiling or 0.0).reason  # refuses whatever the amount
+    elif ceiling is None:
         if not guard.hard:
             return True
         reason = "no declared price under a hard budget"
