@@ -1,7 +1,12 @@
 /** Minimal typed API client. Attaches the bearer token and normalizes errors. */
 
-export const API_BASE: string =
-  (import.meta.env.VITE_API_BASE_URL as string | undefined) || 'http://localhost:8000'
+/**
+ * Build-time API origin. Unset: the local dev default. Set but empty: same origin, so the
+ * bundle calls /v1 on the host that served it (the nginx image proxies it to the API).
+ */
+export const API_BASE: string = (
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? 'http://localhost:8000'
+).replace(/\/+$/, '')
 
 const AUTH_KEY = 'relayiq.auth'
 
@@ -86,7 +91,11 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
       body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
     })
   } catch {
-    throw new ApiError(0, `Cannot reach the API at ${API_BASE}. Is the backend running?`, null)
+    throw new ApiError(
+      0,
+      `Cannot reach the API at ${API_BASE || window.location.origin}. Is the backend running?`,
+      null,
+    )
   }
 
   if (res.status === 401 && !path.includes('/auth/login')) {
